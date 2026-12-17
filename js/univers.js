@@ -66,6 +66,10 @@ export async function renderUnivers(container) {
       <p class="greeting-date">Une clé pour mieux comprendre ce qui compte profondément pour chacun — sans case à cocher ni tableau de performance.</p>
     </div>
 
+    <div class="card garden-placeholder" style="padding:14px;">
+      <img src="./assets/images/deux-arbres.png" alt="Nos deux arbres" class="hero-trees" style="max-width:190px; margin-bottom:0;" />
+    </div>
+
     <h3 class="section-heading">Nos besoins respectifs</h3>
     <div class="dual-universe-grid">
       <div class="universe-col universe-sage">
@@ -151,7 +155,10 @@ export async function renderUnivers(container) {
     <h3 class="section-heading">Aperçu des cartes de préférences</h3>
     ${prefs.slice(0, 6).map((p) => `
       <div class="card">
-        <div class="card-kicker">${p.id} • ${p.familyLabel || p.family}</div>
+        <div class="family-header">
+          <img src="./assets/images/famille-${(p.family || 'par').toLowerCase()}.png" alt="${p.family}" class="family-icon" />
+          <div class="card-kicker" style="margin-bottom:0;">${p.id} • ${p.familyLabel || p.family}</div>
+        </div>
         <p class="card-text" style="margin-bottom:0;">${p.text}</p>
       </div>
     `).join('')}

@@ -65,6 +65,10 @@ export async function renderSouvenirs(container) {
       `).join('')}
     </div>
 
+    <div class="card card-with-img" style="padding:12px 16px;">
+      <img src="./assets/images/nav-polaroids.png" alt="Souvenirs photo" class="card-thumb" style="width:56px; height:56px;" />
+      <p class="helper-note" style="margin-bottom:0;">Seuls les contenus volontairement partagés viennent alimenter votre histoire commune.</p>
+    </div>
     <div id="histoire-body"></div>
   `;
 

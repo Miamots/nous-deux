@@ -185,19 +185,34 @@ export async function renderAccueil(container, { navigate }) {
       </div>
     </div>
 
-    <div class="card card-terracotta">
-      <div class="card-kicker">Nouveauté</div>
-      <h2 class="card-title">Une enveloppe vous attend</h2>
-      <p class="card-text">Chacun répond de son côté; les réponses sont révélées ensemble seulement avec vos deux accords.</p>
-      <button id="btn-open-env" class="btn">Découvrir les enveloppes</button>
+    <div class="card card-terracotta card-with-img">
+      <img src="./assets/images/nav-enveloppes.png" alt="Enveloppe" class="card-thumb" />
+      <div>
+        <div class="card-kicker">Nouveauté</div>
+        <h2 class="card-title">Une enveloppe vous attend</h2>
+        <p class="card-text" style="margin-bottom:10px;">Chacun répond de son côté; les réponses sont révélées ensemble seulement avec vos deux accords.</p>
+        <button id="btn-open-env" class="btn">Découvrir les enveloppes</button>
+      </div>
     </div>
 
     <h3 class="section-heading">Tes intentions</h3>
     <div class="intent-grid">
-      <button class="intent-tile intent-sage" data-go="univers">Lui faire plaisir</button>
-      <button class="intent-tile intent-ochre" data-go="accueil">Passer un moment</button>
-      <button class="intent-tile intent-slate" data-go="enveloppes">Mieux nous connaître</button>
-      <button class="intent-tile intent-terracotta" data-go="souvenirs">Notre histoire</button>
+      <button class="intent-tile intent-sage intent-tile-img" data-go="univers">
+        <img src="./assets/images/jardin-bouquet.png" alt="" class="intent-thumb" />
+        <span>Lui faire plaisir</span>
+      </button>
+      <button class="intent-tile intent-ochre intent-tile-img" data-go="accueil">
+        <img src="./assets/images/famille-tem.png" alt="" class="intent-thumb" />
+        <span>Passer un moment</span>
+      </button>
+      <button class="intent-tile intent-slate intent-tile-img" data-go="enveloppes">
+        <img src="./assets/images/nav-enveloppes.png" alt="" class="intent-thumb" />
+        <span>Mieux nous connaître</span>
+      </button>
+      <button class="intent-tile intent-terracotta intent-tile-img" data-go="souvenirs">
+        <img src="./assets/images/nav-polaroids.png" alt="" class="intent-thumb" />
+        <span>Notre histoire</span>
+      </button>
     </div>
   `;
 
