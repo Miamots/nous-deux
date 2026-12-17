@@ -74,3 +74,34 @@ export function mediaHTML(item, esc) {
   if (item.audioUrl) h += `<div class="share-audio"><span aria-hidden="true">🎙️</span><audio controls preload="none" src="${esc(item.audioUrl)}"></audio>${item.audioDur ? `<span class="helper-note">${fmtDur(item.audioDur)}</span>` : ''}</div>`;
   return h;
 }
+
+/* ---------- Dictée vocale (reconnaissance de la parole du navigateur, sans IA ajoutée) ---------- */
+const SpeechRec = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+export const dictationSupported = () => !!SpeechRec();
+
+/**
+ * Dicte dans un champ texte : ce qui est dit s'ajoute à la suite de ce qui est déjà écrit.
+ * Renvoie { stop() }. onEnd est appelé quand la dictée s'arrête (fin, silence ou erreur).
+ */
+export function startDictation(field, { onEnd, onError, singleLine = false } = {}) {
+  const R = SpeechRec();
+  const rec = new R();
+  rec.lang = 'fr-CA';
+  rec.interimResults = true;
+  rec.continuous = true;
+  const base = field.value.trim() ? field.value.replace(/\s*$/, ' ') : '';
+  rec.onresult = (e) => {
+    let said = '';
+    for (const r of e.results) said += r[0].transcript;
+    said = said.trim();
+    if (singleLine) said = said.replace(/\s*\n\s*/g, ' ');
+    // Majuscule au début, comme on l'écrirait.
+    if (!base && said) said = said.charAt(0).toUpperCase() + said.slice(1);
+    field.value = base + said;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  rec.onerror = (e) => onError?.(e.error);
+  rec.onend = () => onEnd?.();
+  rec.start();
+  return { stop: () => { try { rec.stop(); } catch {} } };
+}

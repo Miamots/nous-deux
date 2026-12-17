@@ -106,6 +106,7 @@ Cette v15 est gelée pour la première semaine d'utilisation. Noter les irritant
 - Suggestions : les familles et petits gestes liés à ce que l'autre a partagé ont environ 2 à 3 fois plus de chances (jamais d'après la météo; « Être seul(e) » reste prioritaire).
 - DECO03 réapparaît quand l'autre a partagé des cartes ou ses familles du quiz; BES01 et la suite « Nos univers » de BES03, quand l'autre a partagé au moins un besoin.
 - Le quiz n'est plus interrompu par une synchronisation (`data-no-refresh`).
+- Créer un besoin : « Mon besoin » puis « En quelques mots » (obligatoire), écrits ou dictés (bouton Dicter, reconnaissance vocale du navigateur, `fr-CA`; masqué si non disponible). « Partir d'une dimension » et « Partir d'un exemple » sont des menus facultatifs, fermés par défaut; ils ne remplissent que ce qui est encore vide.
 
 ## Note de la phase précédente (réalisée en v16)
 **Partager Nos univers entre les deux comptes.** C'est une idée fondatrice de l'appli : apprendre à mieux connaître l'autre et recevoir des suggestions personnalisées en conséquence. Aujourd'hui, les préférences et les trois besoins essentiels restent sur chaque compte; l'autre ne les voit pas.

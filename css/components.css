@@ -951,3 +951,9 @@ img.img-failed { display: none; }
 .pref-choice input { margin-top: 3px; flex: 0 0 auto; }
 .sheet-actions { position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); background: var(--surface-card); padding: 12px 0 4px; margin-top: 12px; }
 #ton-univers { scroll-margin-top: 12px; }
+.dictate-row { display: flex; gap: 8px; align-items: flex-start; }
+.dictate-row .text-input { flex: 1 1 auto; min-width: 0; }
+.mic-btn { flex: 0 0 auto; white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+.editor-menu { border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.6); padding: 10px 12px; margin: 10px 0; }
+.editor-menu > summary { cursor: pointer; font-weight: 500; list-style-position: inside; }
+.editor-menu[open] > summary { margin-bottom: 8px; }

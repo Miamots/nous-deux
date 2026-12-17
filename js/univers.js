@@ -11,6 +11,7 @@ import { esc, loadData, loadJSON, saveJSON, toast } from './utils.js';
 import { NEED_REFLECTION_QUESTIONS } from './assistant-ia.js';
 import { isLinked, getPartner, partnerItems } from './sync.js';
 import { markSeen, feedKey } from './nouveautes.js';
+import { dictationSupported, startDictation } from './media.js';
 
 const NEEDS_KEY = 'nous_deux_essential_needs';
 const UNIVERS_KEY = 'nous_deux_univers'; // { cards: [], sharedCards: {}, sharedAt: {}, quizShared, quizSharedAt }
@@ -68,6 +69,12 @@ const lines = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boo
 let expandedNeedId = null;
 let pendingIntent = null;
 let editing = null;   // brouillon d'un besoin : { id?, dimension, title, description, self, couple, elsewhere, understanding }
+let editorMenus = { dim: false, ex: false }; // menus « Partir d'une dimension / d'un exemple » : fermés par défaut
+let dictation = null; // { field, ctl } : dictée en cours
+
+const micBtn = (field) => dictationSupported()
+  ? `<button type="button" class="btn mic-btn" data-dictate="${field}" aria-label="Dicter">${dictation?.field === field ? '■ Arrêter' : '🎙️ Dicter'}</button>`
+  : '';
 let showBank = false;
 let showQuestions = false;
 
@@ -78,31 +85,49 @@ export function setUniversIntent(intent) {
 
 function needEditorHTML(partnerName) {
   const d = editing;
+  const ex = EXAMPLES.findIndex((e) => e.title === d.fromExample);
   return `
-    <div class="card card-sage" id="need-editor">
+    <div class="card card-sage" id="need-editor" data-no-refresh>
       <h2 class="card-title">${d.id ? 'Modifier ce besoin' : 'Choisir un besoin essentiel'}</h2>
-      ${!d.id ? `
-        <p class="field-label">Partir d’une dimension <span class="helper-note">(facultatif)</span></p>
-        <div class="chips-wrap">
-          ${DIMENSIONS_BANK.map((b) => `<button type="button" class="chip ${d.dimension === b.dimension ? 'selected' : ''}" data-dim="${esc(b.dimension)}" aria-pressed="${d.dimension === b.dimension}">${esc(b.dimension)}</button>`).join('')}
-        </div>
-        <p class="field-label">Ou d’un exemple</p>
-        <div class="chips-wrap">
-          ${EXAMPLES.map((e, i) => `<button type="button" class="chip" data-example="${i}">${esc(e.title)}</button>`).join('')}
-        </div>` : ''}
+
       <label class="field-label" for="ne-title">Mon besoin</label>
-      <input id="ne-title" class="text-input" type="text" maxlength="120" value="${esc(d.title || '')}" placeholder="Ex. Me sentir en sécurité" />
-      <label class="field-label" for="ne-desc">En quelques mots <span class="helper-note">(facultatif)</span></label>
-      <textarea id="ne-desc" class="text-input" rows="2" maxlength="600">${esc(d.description || '')}</textarea>
-      <label class="field-label" for="ne-couple">Ce qui me fait du bien dans notre relation <span class="helper-note">(une idée par ligne)</span></label>
-      <textarea id="ne-couple" class="text-input" rows="3">${esc((d.couple || []).join('\n'))}</textarea>
-      <label class="field-label" for="ne-self">Ce que je peux cultiver moi-même <span class="helper-note">(une idée par ligne)</span></label>
-      <textarea id="ne-self" class="text-input" rows="2">${esc((d.self || []).join('\n'))}</textarea>
-      <label class="field-label" for="ne-else">Ce que je peux nourrir ailleurs dans ma vie <span class="helper-note">(une idée par ligne)</span></label>
-      <textarea id="ne-else" class="text-input" rows="2">${esc((d.elsewhere || []).join('\n'))}</textarea>
-      <label class="field-label" for="ne-und">Ce que j’aimerais que ${esc(partnerName || 'tu')} comprenne${partnerName ? '' : 's'} <span class="helper-note">(facultatif)</span></label>
-      <textarea id="ne-und" class="text-input" rows="2" maxlength="600">${esc(d.understanding || '')}</textarea>
-      <p class="helper-note">Privé par défaut. Tu choisiras ensuite si tu le partages.</p>
+      <div class="dictate-row">
+        <input id="ne-title" class="text-input" type="text" maxlength="120" value="${esc(d.title || '')}" placeholder="Ex. Me sentir en sécurité" />
+        ${micBtn('ne-title')}
+      </div>
+
+      <label class="field-label" for="ne-desc">En quelques mots</label>
+      <div class="dictate-row">
+        <textarea id="ne-desc" class="text-input" rows="2" maxlength="600" placeholder="Écris ou dis-le à ta façon : ce que ce besoin veut dire pour toi.">${esc(d.description || '')}</textarea>
+        ${micBtn('ne-desc')}
+      </div>
+
+      ${!d.id ? `
+        <details class="editor-menu" data-menu="dim" ${editorMenus.dim ? 'open' : ''}>
+          <summary>Partir d’une dimension <span class="helper-note">(facultatif)</span>${d.dimension ? ` · <strong>${esc(d.dimension)}</strong>` : ''}</summary>
+          <div class="chips-wrap">
+            ${DIMENSIONS_BANK.map((b) => `<button type="button" class="chip ${d.dimension === b.dimension ? 'selected' : ''}" data-dim="${esc(b.dimension)}" aria-pressed="${d.dimension === b.dimension}">${esc(b.dimension)}</button>`).join('')}
+          </div>
+          <p class="helper-note">${d.dimension ? esc(DIMENSIONS_BANK.find((b) => b.dimension === d.dimension)?.examples || '') : 'Une dimension aide à situer ton besoin. Elle remplit seulement ce qui est encore vide.'}</p>
+        </details>
+        <details class="editor-menu" data-menu="ex" ${editorMenus.ex ? 'open' : ''}>
+          <summary>Partir d’un exemple <span class="helper-note">(facultatif)</span>${ex >= 0 ? ` · <strong>${esc(EXAMPLES[ex].title)}</strong>` : ''}</summary>
+          <div class="chips-wrap">
+            ${EXAMPLES.map((e, i) => `<button type="button" class="chip ${i === ex ? 'selected' : ''}" data-example="${i}">${esc(e.title)}</button>`).join('')}
+          </div>
+          <p class="helper-note">L’exemple complète ce qui est encore vide; tu peux tout modifier ensuite.</p>
+        </details>` : ''}
+
+      <label class="field-label" for="ne-couple">Ce qui me fait du bien dans notre relation <span class="helper-note">(facultatif, une idée par ligne)</span></label>
+      <div class="dictate-row"><textarea id="ne-couple" class="text-input" rows="3">${esc((d.couple || []).join('\n'))}</textarea>${micBtn('ne-couple')}</div>
+      <label class="field-label" for="ne-self">Ce que je peux cultiver moi-même <span class="helper-note">(facultatif, une idée par ligne)</span></label>
+      <div class="dictate-row"><textarea id="ne-self" class="text-input" rows="2">${esc((d.self || []).join('\n'))}</textarea>${micBtn('ne-self')}</div>
+      <label class="field-label" for="ne-else">Ce que je peux nourrir ailleurs dans ma vie <span class="helper-note">(facultatif, une idée par ligne)</span></label>
+      <div class="dictate-row"><textarea id="ne-else" class="text-input" rows="2">${esc((d.elsewhere || []).join('\n'))}</textarea>${micBtn('ne-else')}</div>
+      <label class="field-label" for="ne-und">Ce que j’aimerais que ${esc(partnerName || 'l’autre')} comprenne <span class="helper-note">(facultatif)</span></label>
+      <div class="dictate-row"><textarea id="ne-und" class="text-input" rows="2" maxlength="600">${esc(d.understanding || '')}</textarea>${micBtn('ne-und')}</div>
+
+      <p class="helper-note">Privé par défaut. Tu choisiras ensuite si tu le partages.${dictationSupported() ? ' La dictée utilise la reconnaissance vocale de ton téléphone.' : ''}</p>
       <div class="btn-row">
         <button class="btn btn-primary" id="ne-save">Enregistrer</button>
         <button class="btn" id="ne-cancel">Annuler</button>
@@ -317,7 +342,30 @@ export async function renderUnivers(container) {
       understanding: $('#ne-und')?.value.trim() || ''
     });
   };
+  const stopDictation = () => { dictation?.ctl.stop(); dictation = null; };
+  container.querySelectorAll('[data-dictate]').forEach((b) => b.addEventListener('click', async () => {
+    const field = b.dataset.dictate;
+    const wasThis = dictation?.field === field;
+    stopDictation();
+    readEditor();
+    if (wasThis) { rerender(); return; }
+    await rerender();
+    const el = container.querySelector(`#${field}`);
+    try {
+      const ctl = startDictation(el, {
+        singleLine: field === 'ne-title',
+        onEnd: () => { if (dictation?.field === field) { dictation = null; readEditor(); rerender(); } },
+        onError: (err) => toast(err === 'not-allowed' ? 'Le micro n’est pas autorisé pour cette appli.' : 'La dictée s’est arrêtée. Tu peux réessayer ou écrire.')
+      });
+      dictation = { field, ctl };
+      container.querySelector(`[data-dictate="${field}"]`).textContent = '■ Arrêter';
+      el.focus({ preventScroll: true });
+    } catch { toast('La dictée n’est pas disponible ici. Le micro du clavier fonctionne aussi.'); }
+  }));
+  container.querySelectorAll('.editor-menu').forEach((m) => m.addEventListener('toggle', () => { editorMenus[m.dataset.menu] = m.open; }));
+
   $('#btn-add-need')?.addEventListener('click', () => {
+    editorMenus = { dim: false, ex: false };
     editing = { dimension: '', title: '', description: '', couple: [], self: [], elsewhere: [], understanding: '' };
     rerender();
     requestAnimationFrame(() => $('#need-editor')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
@@ -327,17 +375,26 @@ export async function renderUnivers(container) {
     const dim = DIMENSIONS_BANK.find((d) => d.dimension === b.dataset.dim);
     editing.dimension = dim.dimension;
     if (!editing.title) editing.title = dim.title;
-    if (!editing.description) editing.description = dim.examples + '.';
+    editorMenus.dim = false; // le menu se referme; on peut le rouvrir
     rerender();
   }));
   container.querySelectorAll('[data-example]').forEach((b) => b.addEventListener('click', () => {
-    editing = { ...structuredClone(EXAMPLES[Number(b.dataset.example)]) };
+    readEditor();
+    const e = structuredClone(EXAMPLES[Number(b.dataset.example)]);
+    // L'exemple complète seulement ce qui est encore vide.
+    const empty = (v) => !v || (Array.isArray(v) && !v.length);
+    ['title', 'description', 'understanding', 'couple', 'self', 'elsewhere', 'dimension'].forEach((k) => { if (empty(editing[k])) editing[k] = e[k]; });
+    editing.fromExample = e.title;
+    editorMenus.ex = false;
     rerender();
   }));
-  $('#ne-cancel')?.addEventListener('click', () => { editing = null; rerender(); });
+  $('#ne-cancel')?.addEventListener('click', () => { stopDictation(); editing = null; rerender(); });
   $('#ne-save')?.addEventListener('click', () => {
+    stopDictation();
     readEditor();
     if (!editing.title) { toast('Donne un nom à ce besoin.'); $('#ne-title')?.focus(); return; }
+    if (!editing.description) { toast('Ajoute quelques mots, écrits ou dictés, pour dire ce que ce besoin veut dire pour toi.'); $('#ne-desc')?.focus(); return; }
+    delete editing.fromExample;
     const list = loadNeeds();
     if (editing.id) {
       const i = list.findIndex((x) => x.id === editing.id);
