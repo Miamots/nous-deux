@@ -3,6 +3,7 @@ import { renderUnivers } from './univers.js';
 import { renderEnveloppes } from './enveloppes.js';
 import { renderSouvenirs } from './souvenirs.js';
 import { renderJardin } from './jardin.js';
+import { renderAttentions, renderMoments } from './liens.js';
 import { initAuth, getCurrentUser } from './auth.js';
 import { accountHTML, bindAccount } from './compte.js';
 import { familyContext, setFamilyContext } from './suggestions.js';
@@ -16,8 +17,11 @@ const routes = {
   univers: renderUnivers,
   enveloppes: renderEnveloppes,
   souvenirs: renderSouvenirs,
-  jardin: renderJardin
+  jardin: renderJardin,
+  attentions: renderAttentions, // accès rapides de « Cultiver notre lien » (Aujourd'hui)
+  moments: renderMoments
 };
+const NAV_OF = { attentions: 'accueil', moments: 'accueil' };
 
 let currentTab = 'accueil';
 let pendingRefresh = false;
@@ -28,7 +32,7 @@ export async function navigate(tab, { scroll = true } = {}) {
   pendingRefresh = false;
   clearToast();
   navButtons.forEach((btn) => {
-    const active = btn.dataset.tab === tab;
+    const active = btn.dataset.tab === (NAV_OF[tab] || tab);
     btn.classList.toggle('active', active);
     if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
   });

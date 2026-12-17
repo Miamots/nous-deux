@@ -1,4 +1,4 @@
-# Nous deux — v16
+# Nous deux — v17
 
 Application web (PWA) en HTML/CSS/JS, sans étape de compilation.
 
@@ -115,3 +115,14 @@ Cette v15 est gelée pour la première semaine d'utilisation. Noter les irritant
 - les inspirations masquées pour cette raison redeviennent disponibles : DECO03 (Une préférence à découvrir), BES01 (Ce qui compte pour toi), la suite « Nos univers » de BES03 (Son avis compte) — retirer `needsSharedUnivers` dans `data/realisations.json`;
 - suggestions personnalisées selon ce que l'autre a choisi de partager (jamais déduites de sa météo);
 - une préférence partagée ne vaut jamais accord ou consentement.
+
+## v17 — Cohérence avant le pilote
+Rôle de chaque section : **Nos univers** comprendre et découvrir · **Cultiver notre lien** (Aujourd'hui) trouver une occasion de connexion · **Enveloppes** découvrir nos réponses mutuelles · **Histoire** conserver nos moments précieux · **Jardin** représenter symboliquement notre histoire.
+
+- Cultiver notre lien (Aujourd'hui) : « Une attention pour toi » → `#attentions` (80 petits gestes), « Passer un moment » → `#moments` (40 activités, filtres temps / énergie / contexte familial), « Mieux nous connaître » → Nos univers, « Notre histoire » → Histoire. `js/liens.js`, aucune donnée copiée.
+- « Ça me tente » partout (attentions, moments, univers) réutilise le choix de suite de l'inspiration du jour (`tryIdea` dans `js/accueil.js`).
+- Nos univers en trois espaces : Mon univers (besoins et pistes, langages de l'amour = quiz, cartes, découvertes personnelles, choix de partage) · L'univers de [prénom] (seulement ce qui est partagé, avec des pistes tirées de la banque de gestes) · Notre univers (points communs, différences sans jugement — seulement quand les deux ont partagé dans la même catégorie —, enveloppes ouvertes, pistes d'activités). Aucun score.
+- Personnalisation (`partnerProfile` / `scoreForPartner` dans `js/suggestions.js`) : cartes, familles du quiz et besoins partagés, et « ce qui me ferait du bien » de la météo partagée (jamais l'émotion de la météo elle-même). « Être seul(e) » partagé : attentions discrètes d'abord, invitations atténuées. La raison est affichée (« Lié à ce qui touche… »).
+- Activités : ajoutées au catalogue des idées (marque-pages, « Ça me tente ») mais jamais tirées comme inspiration du jour. Codes de la banque interprétés : énergie F/M/H = douce/moyenne/active; `childrenContext` E1 = possible avec les enfants autour.
+- Histoire › Nos enveloppes : les enveloppes ouvertes ensemble (lien vers l'onglet Enveloppes pour relire).
+- Jardin : chaque élément mène à la fonctionnalité qu'il représente (ex. Moment calme → Passer un moment, énergie douce).

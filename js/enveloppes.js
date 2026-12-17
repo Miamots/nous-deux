@@ -156,7 +156,7 @@ async function renderLinked(container) {
   container.innerHTML = `
     <div class="greeting-block">
       <h1 class="greeting-title">Enveloppes à deux</h1>
-      <p class="greeting-date">Aucune réponse n'est visible avant vos deux accords explicites.</p>
+      <p class="greeting-date">Découvrir nos réponses mutuelles. Aucune réponse n'est visible avant vos deux accords explicites.</p>
     </div>
     <div class="card card-terracotta card-with-img">
       <img src="./assets/images/nav-enveloppes.webp" alt="Enveloppes fleuries" class="card-thumb" />

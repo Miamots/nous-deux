@@ -1,6 +1,7 @@
 import { renderGratitude, loadGratitudes } from './gratitude.js';
 import { esc, loadData, loadJSON, saveJSON, todayFr } from './utils.js';
-import { getPartner, partnerItems, myShared, reactToPartner, idTs } from './sync.js';
+import { getPartner, partnerItems, myShared, reactToPartner, idTs, envelopeExchanges } from './sync.js';
+import { focusEnvelope } from './enveloppes.js';
 import { markSeen, feedKey } from './nouveautes.js';
 import { mediaHTML } from './media.js';
 
@@ -69,7 +70,7 @@ export async function renderSouvenirs(container) {
   container.innerHTML = `
     <div class="greeting-block">
       <h1 class="greeting-title">Notre histoire</h1>
-      <p class="greeting-date">Un coffret vivant pour garder vos partages, enveloppes, photos, anecdotes, mots doux et rêves.</p>
+      <p class="greeting-date">Conserver nos moments précieux : partages, enveloppes ouvertes, photos, anecdotes, mots doux et rêves.</p>
     </div>
 
     <div class="category-tabs" role="tablist">
@@ -190,11 +191,18 @@ export async function renderSouvenirs(container) {
     `;
   }
 
-  if (activeCategory === 'enveloppes') {
-    html += `
+  // Nos enveloppes : celles que vous avez ouvertes ensemble (lues depuis l'onglet Enveloppes, sans copie).
+  const opened = envelopeExchanges().filter((e) => e.revealed).sort((a, b) => (b.revealedAt || 0) - (a.revealedAt || 0));
+  if (activeCategory === 'enveloppes' || (activeCategory === 'tous' && opened.length)) {
+    html += opened.length ? opened.map((e) => `
+      <div class="card card-terracotta">
+        <div class="memory-meta"><span>Enveloppe ouverte ensemble</span><span>${e.revealedAt ? esc(new Date(e.revealedAt).toLocaleDateString('fr-CA')) : ''}</span></div>
+        <p class="card-text" style="margin-bottom:10px;">« ${esc(e.text)} »</p>
+        <button class="btn" data-reread="${esc(e.id)}">Relire nos réponses</button>
+      </div>`).join('') : `
       <div class="card card-terracotta">
         <div class="card-kicker">Nos enveloppes</div>
-        <p class="card-text" style="margin-bottom:0;">Les réponses que vous avez découvertes ensemble s'archiveront ici automatiquement.</p>
+        <p class="card-text" style="margin-bottom:0;">Les enveloppes que vous ouvrirez ensemble apparaîtront ici.</p>
       </div>
     `;
   }
@@ -244,6 +252,11 @@ export async function renderSouvenirs(container) {
   }
 
   body.innerHTML = html;
+
+  body.querySelectorAll('[data-reread]').forEach((btn) => btn.addEventListener('click', () => {
+    focusEnvelope(btn.dataset.reread);
+    location.hash = '#enveloppes';
+  }));
 
   body.querySelectorAll('[data-pheart]').forEach((btn) => {
     btn.addEventListener('click', () => {

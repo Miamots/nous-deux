@@ -1,15 +1,18 @@
 import { setSouvenirsCategory } from './souvenirs.js';
+import { setUniversIntent } from './univers.js';
+import { setMomentFilters } from './liens.js';
 
+// Chaque élément du jardin mène à la fonctionnalité qu'il représente (aucune donnée propre au jardin).
 const TARGETS = {
   'Enveloppes': ['enveloppes'],
   'Souvenirs': ['souvenirs', 'souvenirs'],
-  'Moment calme': ['accueil'],
+  'Moment calme': ['moments', null, () => setMomentFilters({ energy: 'F', time: null })],
   'Nos projets': ['souvenirs', 'reves'],
   'Gratitude': ['souvenirs', 'bocal'],
   'Pas à pas': ['accueil'],
-  'Nos besoins': ['univers'],
-  'Ce qui éclaire': ['univers'],
-  'Complicité': ['univers'],
+  'Nos besoins': ['univers', null, () => setUniversIntent('besoins')],
+  'Ce qui éclaire': ['univers', null, () => setUniversIntent('toi')],
+  'Complicité': ['univers', null, () => setUniversIntent('nous')],
   'Nos rêves': ['souvenirs', 'reves']
 };
 
@@ -17,7 +20,7 @@ export function renderJardin(container, { navigate } = {}) {
   container.innerHTML = `
     <div class="greeting-block">
       <h1 class="greeting-title">Notre jardin</h1>
-      <p class="greeting-date">Chacun a ses propres racines. Chacun continue à grandir. Et leurs branches se rejoignent sans qu’un arbre doive porter l’autre.</p>
+      <p class="greeting-date">Représenter symboliquement notre histoire commune. Chacun a ses propres racines. Chacun continue à grandir. Et leurs branches se rejoignent sans qu’un arbre doive porter l’autre.</p>
     </div>
 
     <div class="card garden-placeholder">
@@ -75,8 +78,9 @@ export function renderJardin(container, { navigate } = {}) {
 
   container.querySelectorAll('[data-tile]').forEach((tile) => {
     tile.addEventListener('click', () => {
-      const [tab, cat] = TARGETS[tile.dataset.tile] || ['accueil'];
+      const [tab, cat, before] = TARGETS[tile.dataset.tile] || ['accueil'];
       if (cat) setSouvenirsCategory(cat);
+      before?.();
       navigate?.(tab);
     });
   });

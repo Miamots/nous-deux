@@ -9,7 +9,9 @@
 import { renderQuiz, getQuizState, FAMILIES } from './quiz.js';
 import { esc, loadData, loadJSON, saveJSON, toast } from './utils.js';
 import { NEED_REFLECTION_QUESTIONS } from './assistant-ia.js';
-import { isLinked, getPartner, partnerItems } from './sync.js';
+import { isLinked, getPartner, partnerItems, partnerMeteo, envelopeExchanges } from './sync.js';
+import { loadInspirations, DIMENSION_BOOST } from './suggestions.js';
+import { tryIdea } from './accueil.js';
 import { markSeen, feedKey } from './nouveautes.js';
 import { dictationSupported, startDictation } from './media.js';
 
@@ -76,9 +78,23 @@ const micBtn = (field) => dictationSupported()
   ? `<button type="button" class="btn mic-btn" data-dictate="${field}" aria-label="Dicter">${dictation?.field === field ? '■ Arrêter' : '🎙️ Dicter'}</button>`
   : '';
 let showBank = false;
+let space = 'mon'; // 'mon' | 'toi' | 'nous'
+
+const NEED_LABELS = {
+  me_deposer: 'Se déposer', calme: 'Un peu de calme', jaser: 'Jaser', rire_ensemble: 'Rire ensemble', du_soutien: 'Du soutien',
+  un_calin: 'Un câlin', bouger: 'Bouger', etre_seul: 'Être seul(e)', cote_a_cote: 'Du temps côte à côte', ne_rien_decider: 'Ne rien décider',
+  initiative: 'Que tu prennes une initiative', moment_apres_dodo: 'Un moment après le dodo', relais: 'Disponible pour prendre le relais', legerete: 'De la légèreté'
+};
+function quizTop(q) {
+  if (!q?.done) return [];
+  const c = {};
+  Object.values(q.answers || {}).forEach((f) => { c[f] = (c[f] || 0) + 1; });
+  const max = Math.max(0, ...Object.values(c));
+  return max ? Object.keys(c).filter((f) => c[f] === max).sort() : [];
+}
 let showQuestions = false;
 
-/** Arriver dans Nos univers à un endroit précis : 'besoins', 'quiz' ou 'ton-univers'. */
+/** Arriver dans Nos univers à un endroit précis : 'mon', 'besoins', 'quiz', 'toi' (ou 'ton-univers'), 'nous'. */
 export function setUniversIntent(intent) {
   pendingIntent = intent;
 }
@@ -136,13 +152,14 @@ function needEditorHTML(partnerName) {
 }
 
 export async function renderUnivers(container) {
-  const prefs = await loadData('preferences');
+  const [prefs, pool] = await Promise.all([loadData('preferences'), loadInspirations()]);
   const prefById = new Map(prefs.map((p) => [p.id, p]));
   const myNeeds = loadNeeds();
   const u = loadU();
   const quiz = getQuizState();
   const quizStarted = Object.keys(quiz.answers || {}).length > 0;
   const quizLabel = quiz.done ? 'Voir mes résultats' : quizStarted ? 'Reprendre le quiz' : 'Commencer le quiz';
+  const myTop = quizTop(quiz);
   const linked = isLinked();
   const partner = getPartner();
   const pName = partner?.name || '';
@@ -151,54 +168,46 @@ export async function renderUnivers(container) {
   const pNeeds = linked ? partnerItems('need') : [];
   const pPrefs = linked ? partnerItems('pref') : [];
   const pQuiz = linked ? partnerItems('quiz')[0] : null;
+  const pm = linked ? partnerMeteo() : null;
   const pHasAny = pNeeds.length || pPrefs.length || pQuiz;
 
-  const shareBtn = (on, attr) => linked
-    ? `<button class="btn share-pill ${on ? 'is-shared' : ''}" ${attr} aria-pressed="${on}">${on ? `Partagé avec ${esc(pName)} ✓` : `Partager avec ${esc(pName)}`}</button>`
+  if (pendingIntent) {
+    if (['ton-univers', 'toi'].includes(pendingIntent)) space = linked ? 'toi' : 'mon';
+    else if (['notre', 'nous'].includes(pendingIntent)) space = linked ? 'nous' : 'mon';
+    else space = 'mon';
+  }
+  if (!linked && space !== 'mon') space = 'mon';
+
+  const shareBtn = (on, attr, label) => linked
+    ? `<button class="btn share-pill ${on ? 'is-shared' : ''}" ${attr} aria-pressed="${on}">${on ? `Partagé avec ${esc(pName)} ✓` : esc(label || `Partager avec ${pName}`)}</button>`
     : '';
+  const prefLi = (p, extra = '') => `
+    <li class="pref-item">
+      <img src="./assets/images/famille-${p.family.toLowerCase()}.webp" alt="" class="family-icon" loading="lazy" />
+      <span class="pref-text">${esc(p.text)}</span>${extra}
+    </li>`;
+  const tryBtn = (it) => `<button class="btn" data-try="${esc(it.id)}">Ça me tente</button>`;
 
-  container.innerHTML = `
-    <div class="greeting-block">
-      <h1 class="greeting-title">Nos univers</h1>
-      <p class="greeting-date">Une clé pour mieux comprendre ce qui compte profondément pour chacun — sans case à cocher ni tableau de performance.</p>
-    </div>
-
-    <div class="card garden-placeholder" style="padding:14px;">
-      <img src="./assets/images/deux-arbres.webp" alt="Nos deux arbres" class="hero-trees" style="max-width:190px; margin-bottom:0;" />
-    </div>
-
-    <h3 class="section-heading">Nos besoins respectifs</h3>
-    <div class="dual-universe-grid">
-      <div class="universe-col universe-sage">
-        <div class="card-kicker">Mon univers</div>
-        <ul class="universe-list">
-          ${myNeeds.length ? myNeeds.map((n) => `<li>${esc(shortTitle(n.title))}</li>`).join('') : '<li class="helper-note">À choisir, à ton rythme</li>'}
-        </ul>
-      </div>
-      <div class="universe-col universe-terracotta">
-        <div class="card-kicker">${pName ? `L’univers de ${esc(pName)}` : 'Ton univers'}</div>
-        <ul class="universe-list">
-          ${pNeeds.length ? pNeeds.map((n) => `<li>${esc(shortTitle(n.title))}</li>`).join('')
-            : `<li class="helper-note">${linked ? 'Rien de partagé pour l’instant' : 'Reliez vos comptes pour le découvrir'}</li>`}
-        </ul>
-      </div>
-    </div>
-
+  /* ---------------- Mon univers ---------------- */
+  const sharedNeedsCount = myNeeds.filter((n) => n.shared).length;
+  const sharedCardsCount = u.cards.filter((id) => u.sharedCards[id]).length;
+  const monHTML = `
     <h3 class="section-heading" id="univers-besoins">Mes trois besoins essentiels</h3>
     ${myNeeds.map((need) => `
       <div class="card">
         <h2 class="card-title">${esc(need.title)}</h2>
         ${need.description ? `<p class="card-text">${esc(need.description)}</p>` : ''}
         <div class="btn-row">
-          <button class="btn" data-toggle-need="${esc(need.id)}">${expandedNeedId === need.id ? 'Fermer l’exploration' : 'Explorer les façons de nourrir ce besoin'}</button>
+          <button class="btn" data-toggle-need="${esc(need.id)}">${expandedNeedId === need.id ? 'Fermer' : 'Des pistes pour le nourrir'}</button>
           ${shareBtn(!!need.shared, `data-share-need="${esc(need.id)}"`)}
         </div>
         ${expandedNeedId === need.id ? `
           <div class="need-pillars">
-            ${need.self?.length ? `<div class="pillar-box pillar-sage"><div class="pillar-title">Ce que je peux cultiver moi-même</div><ul>${need.self.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
-            ${need.couple?.length ? `<div class="pillar-box pillar-terracotta"><div class="pillar-title">Ce qui me fait du bien dans notre relation</div><ul>${need.couple.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
-            ${need.elsewhere?.length ? `<div class="pillar-box pillar-ochre"><div class="pillar-title">Ce que je peux nourrir ailleurs dans ma vie</div><ul>${need.elsewhere.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
+            ${need.self?.length ? `<div class="pillar-box pillar-sage"><div class="pillar-title">Par moi-même</div><ul>${need.self.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
+            ${need.couple?.length ? `<div class="pillar-box pillar-terracotta"><div class="pillar-title">Dans notre relation</div><ul>${need.couple.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
+            ${need.elsewhere?.length ? `<div class="pillar-box pillar-ochre"><div class="pillar-title">Ailleurs dans ma vie</div><ul>${need.elsewhere.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
             ${need.understanding ? `<p class="need-understanding"><strong>Ce que j’aimerais que tu comprennes :</strong> ${esc(need.understanding)}</p>` : ''}
+            ${!need.self?.length && !need.couple?.length && !need.elsewhere?.length ? '<p class="helper-note">Ajoute des pistes avec « Modifier » : par toi-même, dans votre relation ou ailleurs.</p>' : ''}
           </div>
           <div class="inspiration-links">
             <button class="link-btn" data-edit-need="${esc(need.id)}">Modifier</button>
@@ -213,44 +222,23 @@ export async function renderUnivers(container) {
         <button class="btn btn-primary" id="btn-add-need">${myNeeds.length ? 'Ajouter un besoin' : 'Choisir mes besoins'}</button>
       </div>` : ''}
 
-    <div class="btn-row" style="margin-bottom:14px;">
-      <button id="btn-toggle-bank" class="btn">${showBank ? 'Masquer la banque de besoins' : 'Banque de besoins (7 dimensions)'}</button>
-      <button id="btn-toggle-ai-q" class="btn">${showQuestions ? 'Masquer les questions' : 'Questions de réflexion'}</button>
+    <h3 class="section-heading">Mes langages de l’amour</h3>
+    <div class="card card-sage">
+      <h2 class="card-title">Ce qui me fait sentir aimé(e)</h2>
+      ${quiz.done && myTop.length ? `<p class="card-text">${esc(myTop.map((f) => FAMILIES[f] || f).join(' · '))}</p>` : '<p class="card-text">12 situations concrètes pour explorer tes 6 familles de connexion. Tes réponses restent privées.</p>'}
+      <div class="btn-row">
+        <button id="btn-start-quiz" class="btn btn-primary">${quizLabel}</button>
+        ${quiz.done ? shareBtn(!!u.quizShared, 'data-share-quiz="1"', `Partager mes familles principales avec ${pName}`) : ''}
+      </div>
     </div>
 
-    ${showBank ? `
-      <div class="card">
-        <div class="card-kicker">Banque de besoins pour s’inspirer</div>
-        <div class="bank-list">
-          ${DIMENSIONS_BANK.map((d) => `
-            <div class="bank-row">
-              <strong>${d.dimension}</strong>
-              <span>${d.examples}</span>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    ` : ''}
-
-    ${showQuestions ? `
-      <div class="card card-sage">
-        <div class="card-kicker">Pistes de réflexion facultatives</div>
-        <ul class="reflection-list">
-          ${NEED_REFLECTION_QUESTIONS.map((q) => `<li>${q}</li>`).join('')}
-        </ul>
-      </div>
-    ` : ''}
-
-    <h3 class="section-heading" id="univers-cartes">Ce qui me touche vraiment</h3>
+    <h3 class="section-heading" id="univers-cartes">Mes cartes de préférences</h3>
     <div class="card">
+      <div class="card-kicker">Ce qui me touche vraiment</div>
       ${u.cards.length ? `
         <ul class="pref-list">
-          ${u.cards.map((id) => prefById.get(id)).filter(Boolean).map((p) => `
-            <li class="pref-item">
-              <img src="./assets/images/famille-${p.family.toLowerCase()}.webp" alt="" class="family-icon" loading="lazy" />
-              <span class="pref-text">${esc(p.text)}</span>
-              ${linked ? `<button class="link-btn pref-share ${u.sharedCards[p.id] ? 'is-shared' : ''}" data-share-card="${esc(p.id)}" aria-pressed="${!!u.sharedCards[p.id]}">${u.sharedCards[p.id] ? 'Partagée ✓' : 'Partager'}</button>` : ''}
-            </li>`).join('')}
+          ${u.cards.map((id) => prefById.get(id)).filter(Boolean).map((p) => prefLi(p, linked
+            ? `<button class="link-btn pref-share ${u.sharedCards[p.id] ? 'is-shared' : ''}" data-share-card="${esc(p.id)}" aria-pressed="${!!u.sharedCards[p.id]}">${u.sharedCards[p.id] ? 'Partagée ✓' : 'Partager'}</button>` : '')).join('')}
         </ul>
         <div class="btn-row">
           <button class="btn" id="btn-pick-cards">Modifier mes cartes</button>
@@ -262,53 +250,166 @@ export async function renderUnivers(container) {
       `}
     </div>
 
-    <div class="card card-sage">
-      <h2 class="card-title">Quiz : Ce qui me fait sentir aimé(e)</h2>
-      <p class="card-text">12 situations concrètes pour explorer tes 6 familles de connexion. Tes résultats restent privés.</p>
-      <div class="btn-row">
-        <button id="btn-start-quiz" class="btn btn-primary">${quizLabel}</button>
-        ${linked && quiz.done ? shareBtn(!!u.quizShared, 'data-share-quiz="1"').replace(`Partager avec ${esc(pName)}`, `Partager mes familles principales avec ${esc(pName)}`) : ''}
-      </div>
+    <h3 class="section-heading">Mes découvertes personnelles</h3>
+    <div class="btn-row" style="margin-bottom:14px;">
+      <button id="btn-toggle-bank" class="btn">${showBank ? 'Masquer la banque de besoins' : 'Banque de besoins (7 dimensions)'}</button>
+      <button id="btn-toggle-ai-q" class="btn">${showQuestions ? 'Masquer les questions' : 'Questions de réflexion'}</button>
+    </div>
+    ${showBank ? `
+      <div class="card">
+        <div class="card-kicker">Banque de besoins pour s’inspirer</div>
+        <div class="bank-list">
+          ${DIMENSIONS_BANK.map((d) => `<div class="bank-row"><strong>${d.dimension}</strong><span>${d.examples}</span></div>`).join('')}
+        </div>
+      </div>` : ''}
+    ${showQuestions ? `
+      <div class="card card-sage">
+        <div class="card-kicker">Pistes de réflexion facultatives</div>
+        <ul class="reflection-list">${NEED_REFLECTION_QUESTIONS.map((q) => `<li>${q}</li>`).join('')}</ul>
+      </div>` : ''}
+
+    <h3 class="section-heading">Mes choix de confidentialité et de partage</h3>
+    <div class="card privacy-card">
+      ${linked ? `
+        <ul class="privacy-list">
+          <li><span>Mes besoins essentiels</span><strong>${sharedNeedsCount ? `${sharedNeedsCount} sur ${myNeeds.length} partagé${sharedNeedsCount > 1 ? 's' : ''}` : 'Privés'}</strong></li>
+          <li><span>Mes cartes de préférences</span><strong>${sharedCardsCount ? `${sharedCardsCount} sur ${u.cards.length} partagée${sharedCardsCount > 1 ? 's' : ''}` : 'Privées'}</strong></li>
+          <li><span>Mes langages de l’amour</span><strong>${u.quizShared ? 'Familles principales partagées' : 'Privés'}</strong></li>
+          <li><span>Le détail de mes réponses au quiz</span><strong>Toujours privé</strong></li>
+        </ul>
+        <p class="helper-note" style="margin:8px 0 0;">${esc(pName)} voit seulement ce qui est marqué partagé. Tu peux remettre chaque élément en privé en tout temps, avec son bouton.</p>
+      ` : '<p class="card-text" style="margin:0;">Tout ton univers reste sur ton compte. Une fois vos comptes reliés, tu choisiras quoi partager, élément par élément.</p>'}
+    </div>`;
+
+  /* ---------------- L'univers de l'autre (seulement ce qui est partagé) ---------------- */
+  const gestes = pool.filter((i) => i.type === 'gesture');
+  const ideasForDimension = (dim) => {
+    const buckets = DIMENSION_BOOST[dim] || [];
+    return gestes.filter((g) => buckets.includes(g.bucket)).slice(0, 40)
+      .map((g) => ({ g, r: (g.id.charCodeAt(3) * 7 + dim.length) % 13 })).sort((a, b) => a.r - b.r).slice(0, 2).map((x) => x.g);
+  };
+  const toiHTML = linked ? (pHasAny || pm?.needs?.length ? `
+    ${pNeeds.length ? `<h3 class="section-heading">Ses besoins essentiels</h3>` : ''}
+    ${pNeeds.map((n) => `
+      <div class="card from-partner">
+        <h2 class="card-title">${esc(n.title)}</h2>
+        ${n.text ? `<p class="card-text">${esc(n.text)}</p>` : ''}
+        ${n.couple?.length ? `<div class="pillar-box pillar-terracotta"><div class="pillar-title">Ce qui lui fait du bien dans votre relation</div><ul>${n.couple.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
+        ${n.understanding ? `<p class="need-understanding"><strong>Ce que ${esc(pName)} aimerait que tu comprennes :</strong> ${esc(n.understanding)}</p>` : ''}
+        ${n.dimension && ideasForDimension(n.dimension).length ? `
+          <div class="pillar-box pillar-sage">
+            <div class="pillar-title">Des pistes pour nourrir ce besoin</div>
+            ${ideasForDimension(n.dimension).map((g) => `<div class="idea-row"><div><strong>${esc(g.title)}</strong><br /><span class="helper-note">${esc(g.text)}</span></div>${tryBtn(g)}</div>`).join('')}
+          </div>` : ''}
+      </div>`).join('')}
+    ${pQuiz ? `
+      <h3 class="section-heading">Ses langages de l’amour</h3>
+      <div class="card from-partner"><p class="card-text" style="margin:0;">${esc(pQuiz.top.map((f) => FAMILIES[f] || f).join(' · '))}</p></div>` : ''}
+    ${pPrefs.length ? `
+      <h3 class="section-heading">Ses préférences</h3>
+      <div class="card from-partner"><ul class="pref-list">${pPrefs.map((d) => prefById.get(d.cardId)).filter(Boolean).map((p) => prefLi(p)).join('')}</ul></div>` : ''}
+    ${pm?.needs?.length ? `
+      <h3 class="section-heading">Ce qui lui fait du bien</h3>
+      <div class="card from-partner">
+        <div class="card-kicker">Partagé dans sa météo</div>
+        <p class="card-text" style="margin:0;">${esc(pm.needs.map((n) => NEED_LABELS[n] || n).join(' · '))}</p>
+      </div>` : ''}
+    <div class="btn-row"><button class="btn" data-go-route="attentions">Une attention pour ${esc(pName)}</button></div>
+    <p class="helper-note">Ce que ${esc(pName)} partage informe et inspire. Ce n’est jamais une demande, ni un accord pour un geste.</p>
+  ` : `
+    <div class="card"><p class="card-text" style="margin-bottom:0;">${esc(pName)} n’a encore rien partagé de son univers. Chacun partage à son rythme, quand ça lui tente.</p></div>
+  `) : '';
+
+  /* ---------------- Notre univers (à partir de ce que chacun a partagé) ---------------- */
+  const mine = {
+    dims: new Set(myNeeds.filter((n) => n.shared && n.dimension).map((n) => n.dimension)),
+    cards: new Set(u.cards.filter((id) => u.sharedCards[id])),
+    top: new Set(u.quizShared && quiz.done ? myTop : [])
+  };
+  const theirs = {
+    dims: new Set(pNeeds.map((n) => n.dimension).filter(Boolean)),
+    cards: new Set(pPrefs.map((d) => d.cardId)),
+    top: new Set(pQuiz?.top || [])
+  };
+  const inter = (a, b) => [...a].filter((x) => b.has(x));
+  const only = (a, b) => [...a].filter((x) => !b.has(x));
+  // Différences : seulement dans une catégorie où les deux ont partagé quelque chose (on n'interprète pas une absence).
+  const bothDims = mine.dims.size && theirs.dims.size;
+  const bothTop = mine.top.size && theirs.top.size;
+  const diffDims = bothDims && (only(mine.dims, theirs.dims).length || only(theirs.dims, mine.dims).length);
+  const diffTop = bothTop && (only(mine.top, theirs.top).length || only(theirs.top, mine.top).length);
+  const commonDims = inter(mine.dims, theirs.dims);
+  const commonTop = inter(mine.top, theirs.top);
+  const commonCards = inter(mine.cards, theirs.cards);
+  const fam = (f) => FAMILIES[f] || f;
+  const nousAny = mine.dims.size + mine.cards.size + mine.top.size > 0 && theirs.dims.size + theirs.cards.size + theirs.top.size > 0;
+  const revealed = envelopeExchanges().filter((e) => e.revealed).sort((a, b) => (b.revealedAt || 0) - (a.revealedAt || 0));
+  // Pistes : activités reliées à ce que vous avez en commun (sinon à ce que l'un ou l'autre a partagé).
+  const focusFams = new Set(commonTop.length ? commonTop : [...mine.top, ...theirs.top, ...[...commonCards].map((c) => c.slice(0, 3))]);
+  const focusCards = new Set(commonCards.length ? commonCards : [...mine.cards, ...theirs.cards]);
+  const activities = pool.filter((i) => i.type === 'activity')
+    .map((a) => ({ a, s: (a.linkedCards.some((c) => focusCards.has(c)) ? 2 : 0) + (a.linkedCards.some((c) => focusFams.has(c.slice(0, 3))) ? 1 : 0) }))
+    .filter((x) => x.s > 0).sort((x, y) => y.s - x.s || x.a.id.localeCompare(y.a.id)).slice(0, 3).map((x) => x.a);
+
+  const nousHTML = linked ? `
+    ${nousAny ? `
+      ${commonDims.length || commonTop.length || commonCards.length ? `
+        <h3 class="section-heading">Nos points communs</h3>
+        <div class="card card-sage">
+          ${commonDims.length ? `<p class="card-text">Un même besoin vous tient à cœur : <strong>${esc(commonDims.join(', '))}</strong>.</p>` : ''}
+          ${commonTop.length ? `<p class="card-text">Vous vous sentez aimés de façons semblables : <strong>${esc(commonTop.map(fam).join(', '))}</strong>.</p>` : ''}
+          ${commonCards.length ? `<p class="card-text" style="margin-bottom:4px;">Ce qui vous touche tous les deux :</p><ul class="pref-list">${commonCards.map((id) => prefById.get(id)).filter(Boolean).map((p) => prefLi(p)).join('')}</ul>` : ''}
+        </div>` : ''}
+      ${diffDims || diffTop ? `
+        <h3 class="section-heading">Nos différences</h3>
+        <div class="card">
+          ${diffDims ? `<p class="card-text">Besoins : <strong>toi</strong> ${esc(only(mine.dims, theirs.dims).join(', ') || '—')} · <strong>${esc(pName)}</strong> ${esc(only(theirs.dims, mine.dims).join(', ') || '—')}</p>` : ''}
+          ${diffTop ? `<p class="card-text">Langages de l’amour : <strong>toi</strong> ${esc(only(mine.top, theirs.top).map(fam).join(', ') || '—')} · <strong>${esc(pName)}</strong> ${esc(only(theirs.top, mine.top).map(fam).join(', ') || '—')}</p>` : ''}
+          <p class="helper-note" style="margin:0;">Deux façons de se sentir bien. Ni mieux ni moins bien : simplement à connaître.</p>
+        </div>` : ''}
+    ` : `
+      <div class="card"><p class="card-text" style="margin:0;">Notre univers se dessine à partir de ce que chacun choisit de partager. Quand vous aurez partagé tous les deux un besoin, des cartes ou vos langages de l’amour, vos points communs et vos différences apparaîtront ici.</p></div>
+    `}
+
+    <h3 class="section-heading">Nos découvertes mutuelles</h3>
+    <div class="card card-terracotta">
+      ${revealed.length ? `
+        <p class="card-text">${revealed.length === 1 ? 'Une enveloppe ouverte ensemble' : `${revealed.length} enveloppes ouvertes ensemble`}.</p>
+        <ul class="reflection-list">${revealed.slice(0, 3).map((e) => `<li>« ${esc(e.text)} »</li>`).join('')}</ul>` : '<p class="card-text">Vos enveloppes ouvertes ensemble apparaîtront ici.</p>'}
+      <div class="btn-row"><button class="btn" data-go-route="enveloppes">${revealed.length ? 'Relire ou ouvrir une enveloppe' : 'Ouvrir une enveloppe ensemble'}</button></div>
     </div>
 
-    ${linked ? `
-      <h3 class="section-heading" id="ton-univers">L’univers de ${esc(pName)}</h3>
-      ${pHasAny ? `
-        ${pNeeds.map((n) => `
-          <div class="card from-partner">
-            <div class="card-kicker">Un besoin essentiel</div>
-            <h2 class="card-title">${esc(n.title)}</h2>
-            ${n.text ? `<p class="card-text">${esc(n.text)}</p>` : ''}
-            ${n.couple?.length ? `<div class="pillar-box pillar-terracotta"><div class="pillar-title">Ce qui lui fait du bien dans votre relation</div><ul>${n.couple.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
-            ${n.understanding ? `<p class="need-understanding"><strong>Ce que ${esc(pName)} aimerait que tu comprennes :</strong> ${esc(n.understanding)}</p>` : ''}
-          </div>`).join('')}
-        ${pPrefs.length ? `
-          <div class="card from-partner">
-            <div class="card-kicker">Ce qui touche ${esc(pName)}</div>
-            <ul class="pref-list">
-              ${pPrefs.map((d) => prefById.get(d.cardId)).filter(Boolean).map((p) => `
-                <li class="pref-item">
-                  <img src="./assets/images/famille-${p.family.toLowerCase()}.webp" alt="" class="family-icon" loading="lazy" />
-                  <span class="pref-text">${esc(p.text)}</span>
-                </li>`).join('')}
-            </ul>
-          </div>` : ''}
-        ${pQuiz ? `
-          <div class="card from-partner">
-            <div class="card-kicker">Ses familles de connexion</div>
-            <p class="card-text" style="margin-bottom:0;">${esc(pQuiz.top.map((f) => FAMILIES[f] || f).join(' · '))}</p>
-          </div>` : ''}
-        <p class="helper-note">Ce que ${esc(pName)} partage informe et inspire. Ce n’est jamais une demande, ni un accord pour un geste.</p>
-      ` : `
-        <div class="card">
-          <p class="card-text" style="margin-bottom:0;">${esc(pName)} n’a encore rien partagé de son univers. Chacun partage à son rythme, quand ça lui tente.</p>
-        </div>
-      `}
-    ` : ''}
+    <h3 class="section-heading">Des pistes pour nourrir notre lien</h3>
+    ${activities.length ? activities.map((a) => `
+      <div class="card idea-card"><p class="card-text">${esc(a.text)}</p><div class="btn-row">${tryBtn(a)}</div></div>`).join('') : ''}
+    <div class="btn-row"><button class="btn" data-go-route="moments">Passer un moment</button></div>
+    <p class="helper-note">Aucun score, aucune comparaison : seulement des pistes, à partir de ce que vous avez choisi de partager.</p>
+  ` : '';
+
+  container.innerHTML = `
+    <div class="greeting-block">
+      <h1 class="greeting-title">Nos univers</h1>
+      <p class="greeting-date">Comprendre et découvrir ce qui compte pour chacun — sans case à cocher ni tableau de performance.</p>
+    </div>
+
+    <div class="card garden-placeholder" style="padding:14px;">
+      <img src="./assets/images/deux-arbres.webp" alt="Nos deux arbres" class="hero-trees" style="max-width:190px; margin-bottom:0;" />
+    </div>
+
+    <div class="category-tabs univers-tabs" role="tablist">
+      <button class="cat-tab ${space === 'mon' ? 'active' : ''}" data-space="mon" role="tab" aria-selected="${space === 'mon'}">Mon univers</button>
+      ${linked ? `
+        <button class="cat-tab ${space === 'toi' ? 'active' : ''}" data-space="toi" role="tab" aria-selected="${space === 'toi'}">L’univers de ${esc(pName)}</button>
+        <button class="cat-tab ${space === 'nous' ? 'active' : ''}" data-space="nous" role="tab" aria-selected="${space === 'nous'}">Notre univers</button>` : ''}
+    </div>
+    ${!linked ? '<p class="helper-note">Reliez vos comptes (bouton rond) pour découvrir l’univers de l’autre et le vôtre.</p>' : ''}
+
+    <div id="ton-univers">${space === 'mon' ? monHTML : space === 'toi' ? toiHTML : nousHTML}</div>
   `;
 
+
   // Ce qui est affiché de l'univers de l'autre compte comme vu.
-  if (linked) markSeen(Object.fromEntries([...pNeeds, ...pPrefs, ...(pQuiz ? [pQuiz] : [])].map((d) => [feedKey(d), d.ts || Date.now()])));
+  if (linked && space === 'toi') markSeen(Object.fromEntries([...pNeeds, ...pPrefs, ...(pQuiz ? [pQuiz] : [])].map((d) => [feedKey(d), d.ts || Date.now()])));
 
   const $ = (sel) => container.querySelector(sel);
 
@@ -459,13 +560,21 @@ export async function renderUnivers(container) {
     window.scrollTo({ top: 0 });
   });
 
+  // Changer d'espace, et accès vers les autres sections
+  container.querySelectorAll('[data-space]').forEach((b) => b.addEventListener('click', () => {
+    if (editing) return toast('Enregistre ou annule ton besoin d’abord.');
+    space = b.dataset.space; rerender();
+  }));
+  container.querySelectorAll('[data-try]').forEach((b) => b.addEventListener('click', () => { tryIdea(b.dataset.try); location.hash = '#accueil'; }));
+  container.querySelectorAll('[data-go-route]').forEach((b) => b.addEventListener('click', () => { location.hash = `#${b.dataset.goRoute}`; }));
+
   if (pendingIntent) {
     const intent = pendingIntent;
     pendingIntent = null;
     requestAnimationFrame(() => {
       if (intent === 'quiz') $('#btn-start-quiz')?.click();
       if (intent === 'besoins') $('#univers-besoins')?.scrollIntoView({ block: 'start' });
-      if (intent === 'ton-univers') ($('#ton-univers') || $('#univers-besoins'))?.scrollIntoView({ block: 'start' });
+      if (['ton-univers', 'toi', 'notre', 'nous'].includes(intent)) $('.univers-tabs')?.scrollIntoView({ block: 'start' });
     });
   }
 }

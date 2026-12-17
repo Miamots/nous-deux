@@ -957,3 +957,20 @@ img.img-failed { display: none; }
 .editor-menu { border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.6); padding: 10px 12px; margin: 10px 0; }
 .editor-menu > summary { cursor: pointer; font-weight: 500; list-style-position: inside; }
 .editor-menu[open] > summary { margin-bottom: 8px; }
+
+/* ---------- v17 : Cultiver notre lien, trois univers ---------- */
+.section-sub { margin: -6px 0 10px; }
+.back-link { margin: 0 0 6px; }
+.idea-card .card-title { font-size: 1.1rem; }
+.idea-meta { margin-bottom: 4px; }
+.idea-why { color: var(--olive); font-weight: 600; margin-bottom: 10px; }
+.family-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.family-details > summary::-webkit-details-marker { display: none; }
+.family-details[open] > summary { margin-bottom: 8px; }
+.idea-row { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--border-soft); }
+.idea-row .btn { flex: 0 0 auto; }
+.moment-filters .field-label { margin-top: 4px; }
+.univers-tabs { margin-top: 4px; }
+.privacy-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.privacy-list li { display: flex; justify-content: space-between; gap: 10px; font-size: 0.92rem; }
+.privacy-list strong { color: var(--olive); font-weight: 600; text-align: right; }

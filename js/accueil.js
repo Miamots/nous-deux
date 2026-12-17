@@ -90,8 +90,18 @@ const INSPIRATION_ART = {
   'G:TEN': `${IMG}/famille-ten.webp`,
   'G:ATT': `${IMG}/jardin-bouquet.webp`,
   'G:COM': `${ILLU}/inspiration-ecoute.webp`,
-  ENV: `${IMG}/nav-enveloppes.webp`
+  ENV: `${IMG}/nav-enveloppes.webp`,
+  ACT: `${IMG}/famille-tem.webp`
 };
+
+/** Depuis « Une attention pour toi », « Passer un moment » ou Nos univers : afficher cette idée et ouvrir son choix de suite. */
+export function tryIdea(id) {
+  showInspiration(id);
+  chooserFor = id;
+  tempted = null;
+  justTried = true;
+}
+let justTried = false;
 
 function loadMeteo() {
   const m = loadJSON(STORAGE_KEY, { weathers: [], needs: [], note: '', shared: false });
@@ -527,16 +537,17 @@ export async function renderAccueil(container, { navigate }) {
     </div>
 
     <h3 class="section-heading">Cultiver notre lien</h3>
+    <p class="helper-note section-sub">Trouver une occasion de connexion, selon ce que tu as envie de vivre.</p>
     <div class="intent-grid">
-      <button class="intent-tile intent-sage intent-tile-img" data-go="univers">
+      <button class="intent-tile intent-sage intent-tile-img" data-go="attentions">
         <img src="${IMG}/jardin-bouquet.webp" alt="" class="intent-thumb" />
-        <span>Lui faire plaisir</span>
+        <span>Une attention pour toi</span>
       </button>
-      <button class="intent-tile intent-ochre intent-tile-img" data-go="inspiration">
+      <button class="intent-tile intent-ochre intent-tile-img" data-go="moments">
         <img src="${IMG}/famille-tem.webp" alt="" class="intent-thumb" />
         <span>Passer un moment</span>
       </button>
-      <button class="intent-tile intent-slate intent-tile-img" data-go="enveloppes">
+      <button class="intent-tile intent-slate intent-tile-img" data-go="univers">
         <img src="${IMG}/nav-enveloppes.webp" alt="" class="intent-thumb" />
         <span>Mieux nous connaître</span>
       </button>
@@ -811,12 +822,16 @@ export async function renderAccueil(container, { navigate }) {
 
   /* ----- Cultiver notre lien ----- */
   container.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', () => {
-    if (el.dataset.go === 'inspiration') {
-      $('#inspiration-card, .inspiration-quiet')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      return;
-    }
+    if (el.dataset.go === 'souvenirs') setSouvenirsCategory('tous');
+    if (el.dataset.go === 'univers') setUniversIntent('mon');
     navigate(el.dataset.go);
   }));
+
+  // Arrivée depuis « Ça me tente » ailleurs dans l'appli : on montre l'idée et ses choix.
+  if (choosing && justTried) {
+    justTried = false;
+    requestAnimationFrame(() => document.querySelector('#inspiration-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  }
 }
 
 function stopRecording(discard) {
@@ -827,7 +842,7 @@ function stopRecording(discard) {
 /* ---------- Inviter à un moment à deux ---------- */
 const WHEN_OPTIONS = ['Maintenant', 'Ce soir', 'Cette fin de semaine', 'Quand ça te va'];
 
-function openInvite(item, rerender) {
+export function openInvite(item, rerender) {
   document.querySelector('.sheet-backdrop')?.remove();
   const partner = getPartner();
   let when = 'Quand ça te va';

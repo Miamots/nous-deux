@@ -3,7 +3,7 @@
 // La météo intérieure n'influence pas le choix. Seuls les besoins cochés par la personne orientent doucement.
 // Rien ici n'est un score, une tâche ou une mesure de la relation.
 import { loadData, loadJSON, saveJSON, todayFr } from './utils.js';
-import { isLinked, envelopeExchange, myUid, partnerItems } from './sync.js';
+import { isLinked, envelopeExchange, myUid, partnerItems, partnerMeteo } from './sync.js';
 
 const DAY_KEY = 'nous_deux_inspiration_jour';     // { date, id, hidden }
 const SEEN_KEY = 'nous_deux_inspirations_vues';   // derniers IDs montrés (privé, sur l'appareil, 30 max)
@@ -61,8 +61,9 @@ let poolPromise = null;
 export function loadInspirations() {
   if (!poolPromise) {
     poolPromise = Promise.all([
-      loadData('inspirations'), loadData('gestes'), loadData('realisations').catch(() => ({})), loadData('enveloppes')
-    ]).then(([insp, gestes, real, envs]) => {
+      loadData('inspirations'), loadData('gestes'), loadData('realisations').catch(() => ({})), loadData('enveloppes'),
+      loadData('activites').catch(() => [])
+    ]).then(([insp, gestes, real, envs, acts]) => {
       // Titre propre et suites de « Ça me tente » (data/realisations.json). Les textes ne changent pas.
       const withReal = (it) => {
         const r = real[it.id];
@@ -94,6 +95,7 @@ export function loadInspirations() {
           text: g.text,
           timeMax: g.timeMax,
           linkedCards: g.linkedCards || [],
+          duo: g.mode === 'D', energyLevel: g.energyLevel, setting: g.setting || [], childrenContext: g.childrenContext,
           action: 'offline'
         })).map(withReal);
       const fromEnvelopes = envs
@@ -103,13 +105,29 @@ export function loadInspirations() {
           familyLabel: 'Enveloppe à deux', title: ENV_TITLES[e.ambiance] || 'Une enveloppe à ouvrir',
           text: e.text, action: `envelope:${e.ambiance}`, modes: ['enveloppe']
         }));
-      return [...fromBank, ...fromGestes, ...fromEnvelopes];
+      // Activités à deux (banque existante) : proposées dans « Passer un moment », pas comme inspiration du jour.
+      const fromActivities = acts
+        .filter((a) => a.status !== 'draft')
+        .map((a) => ({
+          id: a.id, type: 'activity', family: 'ACT', bucket: 'ACT', daily: false, duo: true,
+          familyLabel: 'Un moment à deux', title: 'Un moment à deux', text: a.text,
+          timeMin: a.timeMin, timeMax: a.timeMax, energyLevel: a.energyLevel, budgetBand: a.budgetBand,
+          setting: a.setting || [], childrenContext: a.childrenContext, linkedCards: a.linkedCards || [],
+          action: 'offline', modes: ['moment', 'inviter']
+        }));
+      return [...fromBank, ...fromGestes, ...fromEnvelopes, ...fromActivities];
     }).catch((err) => { poolPromise = null; throw err; });
   }
   return poolPromise;
 }
 
 function isEligible(item, needs) {
+  if (item.daily === false) return false; // activités : pas tirées au hasard comme inspiration du jour
+  return isShowable(item, needs);
+}
+
+/** Peut s'afficher (inspiration choisie par la personne, ex. depuis « Passer un moment »). */
+function isShowable(item, needs) {
   if (item.requires === 'partner' && !isLinked()) return false;
   if (item.context?.includes('parents') && !familyContext()) return false;
   // Rien à découvrir tant que l'autre n'a rien partagé de son univers.
@@ -125,12 +143,12 @@ function isEligible(item, needs) {
 
 /* ---------- Personnalisation douce selon ce que l'autre a choisi de partager ----------
  * Jamais d'après sa météo. Rien n'est imposé : seulement un peu plus de chances. */
-const DIMENSION_BOOST = {
-  'Sécurité': ['BES', 'REC'],
+export const DIMENSION_BOOST = {
+  'Sécurité': ['BES', 'REC', 'G:SOU'],
   'Reconnaissance': ['GRAT', 'G:PAR'],
   'Connexion': ['MOM', 'COMP', 'G:TEM'],
   'Soutien': ['REC', 'G:SOU'],
-  'Autonomie': ['SOI'],
+  'Autonomie': ['SOI', 'G:SOU'],
   'Épanouissement': ['REVE', 'COMP', 'G:COM'],
   'Intimité': ['G:TEN']
 };
@@ -142,14 +160,58 @@ export function partnerUniversAvailable(item) {
   return partnerItems('need').length > 0;
 }
 
-function partnerProfile() {
-  if (!isLinked()) return { cards: new Set(), buckets: new Set() };
+/** Ce que l'autre a exprimé dans sa météo partagée (« ce qui me ferait du bien ») → familles de gestes utiles.
+ * On n'interprète jamais l'émotion de la météo elle-même : seulement ce qui a été dit explicitement. */
+const PARTNER_NEED_FAMILIES = {
+  me_deposer: ['TEM', 'PAR'], calme: ['SOU', 'ATT'], jaser: ['TEM'], rire_ensemble: ['COM'], legerete: ['COM'],
+  du_soutien: ['SOU', 'PAR'], un_calin: ['TEN'], bouger: ['COM'], cote_a_cote: ['TEM'], ne_rien_decider: ['SOU'],
+  initiative: ['SOU', 'ATT'], moment_apres_dodo: ['TEM', 'TEN'], etre_seul: ['SOU'], relais: []
+};
+
+/** Tout ce que l'autre a choisi de partager, prêt pour la personnalisation. Vide si rien n'est partagé. */
+export function partnerProfile() {
+  const empty = { cards: new Set(), families: new Set(), quizTop: new Set(), dims: [], buckets: new Set(), needFamilies: new Set(), meteoNeeds: [], solo: false, any: false };
+  if (!isLinked()) return empty;
   const cards = new Set(partnerItems('pref').map((d) => d.cardId));
+  const quizTop = new Set(partnerItems('quiz')[0]?.top || []);
+  const families = new Set([...cards].map((id) => String(id).slice(0, 3)));
+  const dims = partnerItems('need').map((d) => d.dimension).filter(Boolean);
+  const pm = partnerMeteo();
+  const meteoNeeds = pm?.needs || [];
+  const needFamilies = new Set(meteoNeeds.flatMap((n) => PARTNER_NEED_FAMILIES[n] || []));
   const buckets = new Set();
-  cards.forEach((id) => buckets.add(`G:${String(id).slice(0, 3)}`));
-  (partnerItems('quiz')[0]?.top || []).forEach((f) => buckets.add(`G:${f}`));
-  partnerItems('need').forEach((d) => (DIMENSION_BOOST[d.dimension] || []).forEach((b) => buckets.add(b)));
-  return { cards, buckets };
+  families.forEach((f) => buckets.add(`G:${f}`));
+  quizTop.forEach((f) => buckets.add(`G:${f}`));
+  dims.forEach((d) => (DIMENSION_BOOST[d] || []).forEach((b) => buckets.add(b)));
+  needFamilies.forEach((f) => buckets.add(`G:${f}`));
+  return {
+    cards, families, quizTop, dims, buckets, needFamilies, meteoNeeds,
+    solo: meteoNeeds.includes('etre_seul'),
+    any: cards.size + quizTop.size + dims.length + meteoNeeds.length > 0
+  };
+}
+
+/** Familles de connexion d'une idée : la sienne (gestes) ou celles de ses cartes liées (activités). */
+const ideaFamilies = (item) => new Set([
+  ...(['PAR', 'TEM', 'SOU', 'TEN', 'ATT', 'COM'].includes(item.family) ? [item.family] : []),
+  ...(item.linkedCards || []).map((c) => String(c).slice(0, 3))
+]);
+
+/**
+ * Pertinence d'une idée pour l'autre, d'après ce qu'il ou elle a partagé, avec les raisons à afficher.
+ * Une préférence ou un besoin n'est jamais une obligation ni un consentement : c'est seulement un ordre de présentation.
+ */
+export function scoreForPartner(item, profile, partnerName = 'l’autre') {
+  let score = 0;
+  const reasons = [];
+  const fams = ideaFamilies(item);
+  if ((item.linkedCards || []).some((c) => profile.cards.has(c))) { score += 3; reasons.push(`Lié à ce qui touche ${partnerName}`); }
+  if ([...fams].some((f) => profile.quizTop.has(f))) { score += 2; reasons.push('Dans ses familles de connexion'); }
+  else if ([...fams].some((f) => profile.families.has(f))) { score += 1; }
+  if ([...fams].some((f) => profile.needFamilies.has(f))) { score += 2; reasons.push('Selon ce qui lui ferait du bien aujourd’hui'); }
+  if (profile.dims.some((d) => (DIMENSION_BOOST[d] || []).includes(item.bucket))) { score += 1; reasons.push('En lien avec un de ses besoins'); }
+  if (profile.solo && item.duo) score -= 4; // besoin d'être seul(e) : les attentions discrètes passent devant
+  return { score, reasons };
 }
 
 /** Choisit une inspiration : diversité des familles, petit coup de pouce selon les besoins, pas de répétition rapprochée. */
@@ -167,9 +229,11 @@ export function pickInspiration(pool, { needs = [], excludeIds = [] } = {}) {
   const lastBucket = pool.find((i) => i.id === seen[0])?.bucket;
   const boosted = new Set(needs.flatMap((n) => NEED_BOOST[n] || []));
   const profile = partnerProfile();
+  const CONTACT = new Set(['MOM', 'COMP', 'G:TEN', 'G:TEM', 'G:COM']);
   const weights = buckets.map((b) => (b === lastBucket && buckets.length > 1 ? 0 : 1)
     * (boosted.has(b) ? 3 : 1)
-    * (profile.buckets.has(b) ? 2 : 1));
+    * (profile.buckets.has(b) ? 2 : 1)
+    * (profile.solo && CONTACT.has(b) ? 0.3 : 1));
   // Les petits gestes (6 familles) ne doivent pas écraser les 10 familles d'inspirations.
   const adjusted = weights.map((w, k) => (buckets[k].startsWith('G:') ? w * 0.5 : w));
   const total = adjusted.reduce((a, b) => a + b, 0) || 1;
@@ -199,7 +263,7 @@ export async function getTodayInspiration({ needs = [] } = {}) {
   const day = loadJSON(DAY_KEY, {});
   if (day.date === todayFr() && day.id) {
     const kept = pool.find((i) => i.id === day.id);
-    if (kept && isEligible(kept, needs)) return { item: kept, hidden: !!day.hidden };
+    if (kept && isShowable(kept, needs)) return { item: kept, hidden: !!day.hidden };
   }
   const item = pickInspiration(pool, { needs });
   if (item) { remember(item.id); saveJSON(DAY_KEY, { date: todayFr(), id: item.id, hidden: false }); }
