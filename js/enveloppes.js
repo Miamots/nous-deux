@@ -15,11 +15,24 @@ const ambianceLabel = (a) => AMBIANCE_LABELS[a] || (a ? a.charAt(0).toUpperCase(
 let shown = PAGE;
 let openId = null;
 let ambiance = 'toutes';
+let focusId = null;
+
+/** Ouvre directement une enveloppe précise (depuis l'inspiration ou la nouveauté). */
+export function focusEnvelope(id) {
+  focusId = id;
+}
+
+export const ANSWERS_STORAGE_KEY = ANSWERS_KEY;
 
 export async function renderEnveloppes(container) {
   const all = (await loadData('enveloppes')).filter((e) => e.status !== 'draft');
   const answers = loadJSON(ANSWERS_KEY, {});
   const ambiances = [...new Set(all.map((e) => e.ambiance).filter(Boolean))];
+  if (focusId) {
+    ambiance = 'toutes';
+    const idx = all.findIndex((e) => e.id === focusId);
+    if (idx >= 0) { shown = Math.max(PAGE, idx + 1); openId = focusId; }
+  }
   const items = ambiance === 'toutes' ? all : all.filter((e) => e.ambiance === ambiance);
   const answeredCount = Object.keys(answers).length;
 
@@ -71,6 +84,12 @@ export async function renderEnveloppes(container) {
       </div>
     ` : ''}
   `;
+
+  if (focusId) {
+    const el = container.querySelector(`[data-answer-input="${CSS.escape(focusId)}"]`);
+    focusId = null;
+    if (el) requestAnimationFrame(() => { el.closest('.card')?.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); });
+  }
 
   const rerender = () => renderEnveloppes(container);
 

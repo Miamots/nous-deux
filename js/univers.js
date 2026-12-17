@@ -49,6 +49,12 @@ function loadNeeds() {
 }
 
 let expandedNeedId = null;
+let pendingIntent = null;
+
+/** Arriver dans Nos univers à un endroit précis : 'besoins' ou 'quiz'. */
+export function setUniversIntent(intent) {
+  pendingIntent = intent;
+}
 let showBank = false;
 let showQuestions = false;
 
@@ -88,7 +94,7 @@ export async function renderUnivers(container) {
     </div>
     <p class="helper-note" style="margin-top:6px;">Exemple illustratif. Chacun peut personnaliser et modifier ses trois besoins au fil du temps.</p>
 
-    <h3 class="section-heading">Mes trois besoins essentiels</h3>
+    <h3 class="section-heading" id="univers-besoins">Mes trois besoins essentiels</h3>
     ${myNeeds.map((need) => `
       <div class="card">
         <h2 class="card-title">${esc(need.title)}</h2>
@@ -185,4 +191,13 @@ export async function renderUnivers(container) {
     renderQuiz(container, { onExit: () => { renderUnivers(container); window.scrollTo({ top: 0 }); } });
     window.scrollTo({ top: 0 });
   });
+
+  if (pendingIntent) {
+    const intent = pendingIntent;
+    pendingIntent = null;
+    requestAnimationFrame(() => {
+      if (intent === 'quiz') container.querySelector('#btn-start-quiz')?.click();
+      if (intent === 'besoins') container.querySelector('#univers-besoins')?.scrollIntoView({ block: 'start' });
+    });
+  }
 }

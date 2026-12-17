@@ -105,13 +105,17 @@ export async function renderSouvenirs(container) {
         <div class="card-kicker">Nos petites histoires</div>
         <h2 class="card-title">Raconter un moment</h2>
         <textarea id="story-input" class="text-input" rows="2" placeholder="Une anecdote, un fou rire, un petit bonheur ordinaire..."></textarea>
+        <label class="share-toggle">
+          <input id="story-share" type="checkbox" />
+          <span>Partager avec mon partenaire</span>
+        </label>
         <button id="btn-save-story" class="btn btn-primary">Garder dans notre coffret</button>
       </div>
     `;
     stories.forEach((s) => {
       html += `
         <div class="card">
-          <div class="memory-meta"><span>Petite histoire</span><span>${esc(s.date)}</span></div>
+          <div class="memory-meta"><span>Un moment à garder${s.shared === undefined ? '' : s.shared ? ' • Partagé' : ' • Privé'}</span><span>${esc(s.date)}</span></div>
           <p class="card-text" style="margin-bottom:0; white-space:pre-line;">${esc(s.text)}</p>
         </div>
       `;
@@ -203,7 +207,8 @@ export async function renderSouvenirs(container) {
     list.unshift({
       id: 'story-' + Date.now(),
       text,
-      date: todayFr()
+      date: todayFr(),
+      shared: !!body.querySelector('#story-share')?.checked
     });
     saveStories(list);
     renderSouvenirs(container);
