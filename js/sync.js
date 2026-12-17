@@ -21,7 +21,7 @@ const P = 'nous_deux_';
 /* Données personnelles recopiées sur tes autres appareils (jamais vues par le partenaire). */
 const PRIVATE_KEYS = [
   'meteo', 'daily_notes', 'stories', 'gratitudes', 'enveloppes_reponses',
-  'envies', 'quiz', 'essential_needs', 'vus', 'contexte'
+  'envies', 'quiz', 'essential_needs', 'vus', 'contexte', 'univers'
 ];
 /* Clés dont certains éléments peuvent être partagés avec le partenaire. */
 const SHARED_SOURCES = ['meteo', 'daily_notes', 'stories', 'gratitudes'];
@@ -231,7 +231,7 @@ function onLocalSave(key) {
   if (!key.startsWith(P) || !state.user) return;
   const shortKey = key.slice(P.length);
   if (PRIVATE_KEYS.includes(shortKey)) pushKey(shortKey);
-  if (SHARED_SOURCES.includes(shortKey)) schedulePublish();
+  if (SHARED_SOURCES.includes(shortKey) || ['essential_needs', 'univers', 'quiz'].includes(shortKey)) schedulePublish();
 }
 
 /* ---------- 2. Couple et fil commun ---------- */
@@ -298,10 +298,37 @@ function desiredFeed() {
   add('note', readLocal(P + 'daily_notes'));
   add('story', readLocal(P + 'stories'));
   add('gratitude', readLocal(P + 'gratitudes'));
+
+  // Nos univers : seulement ce que la personne a choisi de partager, élément par élément.
+  const needs = readLocal(P + 'essential_needs');
+  (Array.isArray(needs) ? needs : []).forEach((n) => {
+    if (!n?.shared || !n.id || !n.title) return;
+    const lines = (a) => (Array.isArray(a) ? a : []).map((x) => String(x).slice(0, 300)).slice(0, 8);
+    out.set(`${uid}_need_${n.id}`, {
+      kind: 'need', localId: n.id, title: String(n.title).slice(0, 120), text: String(n.description || '').slice(0, 1000),
+      understanding: String(n.understanding || '').slice(0, 1000), couple: lines(n.couple), self: lines(n.self),
+      dimension: n.dimension || '', ts: n.sharedAt || Date.now()
+    });
+  });
+  const u = readLocal(P + 'univers') || {};
+  (Array.isArray(u.cards) ? u.cards : []).forEach((id) => {
+    if (!u.sharedCards?.[id]) return;
+    out.set(`${uid}_pref_${id}`, { kind: 'pref', cardId: id, family: String(id).slice(0, 3), ts: u.sharedAt?.[id] || Date.now() });
+  });
+  if (u.quizShared) {
+    const q = readLocal(P + 'quiz');
+    if (q?.done && q.answers) {
+      const counts = {};
+      Object.values(q.answers).forEach((f) => { counts[f] = (counts[f] || 0) + 1; });
+      const max = Math.max(0, ...Object.values(counts));
+      const top = Object.keys(counts).filter((f) => counts[f] === max && max > 0).sort();
+      if (top.length) out.set(`${uid}_quiz`, { kind: 'quiz', top, ts: u.quizSharedAt || Date.now() });
+    }
+  }
   return out;
 }
 
-const CONTENT_FIELDS = ['kind', 'text', 'tag', 'date', 'weathers', 'needs', 'note', 'photoUrl', 'audioUrl'];
+const CONTENT_FIELDS = ['kind', 'text', 'tag', 'date', 'weathers', 'needs', 'note', 'photoUrl', 'audioUrl', 'title', 'understanding', 'couple', 'self', 'cardId', 'top', 'dimension'];
 const sameContent = (a, b) => CONTENT_FIELDS.every((f) => JSON.stringify(a?.[f] ?? null) === JSON.stringify(b?.[f] ?? null));
 
 let publishTimer = null;

@@ -8,6 +8,7 @@
  *  - mots doux (gratitudes) pas encore lus
  *  - partages personnels (journée, moments à garder) pas encore lus
  *  - météo partagée nouvelle ou changée
+ *  - un peu de son univers (besoins, cartes « ce qui me touche », familles du quiz) nouvellement partagé
  *
  * « Déjà vu » est gardé dans nous_deux_vus (privé, synchronisé sur mes appareils).
  */
@@ -74,6 +75,9 @@ export function nouveautes() {
     .filter((d) => unseen(v, feedKey(d), d.ts))
     .sort((a, b) => (b.ts || 0) - (a.ts || 0));
   if (shares.length) out.push({ type: 'share', key: 'share', items: shares, partner });
+
+  const univers = ['need', 'pref', 'quiz'].flatMap((k) => partnerItems(k)).filter((d) => unseen(v, feedKey(d), d.ts));
+  if (univers.length) out.push({ type: 'univers', key: 'univers', items: univers, partner });
 
   const pm = partnerMeteo();
   if (pm && unseen(v, `meteo:${partner.uid}`, pm.updatedAt)) {

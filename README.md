@@ -1,4 +1,4 @@
-# Nous deux — v15
+# Nous deux — v16
 
 Application web (PWA) en HTML/CSS/JS, sans étape de compilation.
 
@@ -87,8 +87,30 @@ Données gardées sur l'appareil (préfixe `nous_deux_`) : `meteo`, `inspiration
 - Invitations : `couples/{code}/invites/{id}`, réponse « Avec plaisir » / « Une autre fois ».
 - Fonctions : `notifyPartner`, `notifyEnvelope`, `notifyInvite`.
 - Relecture des 140 inspirations (17 déc.) intégrée dans `data/realisations.json` : titres finaux, suites (`modes`), classement (`kind`, `libre` = Écrire librement), question d'enveloppe propre à l'inspiration (`envelopeText`), notes de vigilance (`note`).
-  - Les 10 textes révisés sont dans `proposedText` et **ne s'affichent pas** tant que `USE_PROPOSED_TEXTS` vaut `false` (haut de `js/suggestions.js`).
+  - Les 10 textes révisés (`proposedText`) sont validés et affichés (`USE_PROPOSED_TEXTS = true`, haut de `js/suggestions.js`).
   - Enveloppe depuis une inspiration : la question de l'inspiration elle-même (id `I-<inspiration>-…`), jamais une question tirée au hasard.
   - Masqué tant que Nos univers ne partage pas les besoins/préférences de l'autre : DECO03, BES01, et la suite « Nos univers » de BES03. Enveloppe masquée pour COMP05 et G076 (pas de jeu de devinettes).
   - « Par écrit » ouvre le partage en privé : le partage reste un choix explicite.
-  - Profil → case « inspirations liées à la vie de famille » : sans elle, GRAT04, MOM05, HIST05, REVE05 ne sont pas proposées.
+  - Profil → case « Nous avons des enfants » (décochée par défaut, choix explicite) : sans elle, GRAT04, MOM05, HIST05, REVE05 ne sont pas proposées.
+  - Photo : partage possible seulement après avoir coché « J’ai l’accord des personnes qui apparaissent sur cette photo ».
+
+## Version de la première semaine (pilote Valérie et Seb)
+Cette v15 est gelée pour la première semaine d'utilisation. Noter les irritants au fil des jours plutôt que de corriger en continu.
+
+## v16 — Nos univers à deux (fait)
+- Mes trois besoins : banque des 7 dimensions, les 3 exemples d'origine, ou écrits librement; modifiables et retirables (`nous_deux_essential_needs`, vide au départ).
+- Ce qui me touche vraiment : jusqu'à 10 cartes parmi les 60 (`nous_deux_univers.cards`).
+- Quiz : réponses privées; seules les familles principales peuvent être partagées.
+- Partage élément par élément, privé par défaut → fil commun (`kind` : `need`, `pref`, `quiz`). L'autre voit « L'univers de [prénom] ».
+- Nouveauté « [Prénom] t'a partagé un peu de son univers » + une notification au plus par 10 minutes.
+- Suggestions : les familles et petits gestes liés à ce que l'autre a partagé ont environ 2 à 3 fois plus de chances (jamais d'après la météo; « Être seul(e) » reste prioritaire).
+- DECO03 réapparaît quand l'autre a partagé des cartes ou ses familles du quiz; BES01 et la suite « Nos univers » de BES03, quand l'autre a partagé au moins un besoin.
+- Le quiz n'est plus interrompu par une synchronisation (`data-no-refresh`).
+
+## Note de la phase précédente (réalisée en v16)
+**Partager Nos univers entre les deux comptes.** C'est une idée fondatrice de l'appli : apprendre à mieux connaître l'autre et recevoir des suggestions personnalisées en conséquence. Aujourd'hui, les préférences et les trois besoins essentiels restent sur chaque compte; l'autre ne les voit pas.
+À prévoir :
+- partage volontaire, élément par élément, de ses préférences et besoins (privé par défaut, comme la météo);
+- les inspirations masquées pour cette raison redeviennent disponibles : DECO03 (Une préférence à découvrir), BES01 (Ce qui compte pour toi), la suite « Nos univers » de BES03 (Son avis compte) — retirer `needsSharedUnivers` dans `data/realisations.json`;
+- suggestions personnalisées selon ce que l'autre a choisi de partager (jamais déduites de sa météo);
+- une préférence partagée ne vaut jamais accord ou consentement.

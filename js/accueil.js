@@ -1,6 +1,6 @@
 import {
   getTodayInspiration, nextInspiration, setTodayHidden, showInspiration,
-  loadInspirations, loadBookmarks, isBookmarked, addBookmark, removeBookmark
+  loadInspirations, loadBookmarks, isBookmarked, addBookmark, removeBookmark, partnerUniversAvailable
 } from './suggestions.js';
 import { getCurrentUser } from './auth.js';
 import { esc, loadData, loadJSON, saveJSON, toast, todayFr } from './utils.js';
@@ -155,7 +155,7 @@ function modeInfo(mode, item, partnerName) {
     reflexion: ['Pour moi', 'Un petit espace d’écriture gardé pour toi.'],
     moment: ['Dans la vraie vie', 'À vivre à ta façon, hors de l’appli.'],
     inviter: [`Inviter ${n}`, 'Lui proposer ce moment dans l’appli.'],
-    univers: ['Nos univers', item.univers === 'besoins' ? 'Ouvrir tes trois besoins essentiels.' : 'Ouvrir vos préférences.'],
+    univers: ['Nos univers', item.needsSharedUnivers ? `Ouvrir ce que ${n} t’a partagé.` : item.univers === 'besoins' ? 'Ouvrir tes trois besoins essentiels.' : 'Ouvrir vos préférences.'],
     meteo: ['Ma météo', 'Ouvrir Ma météo intérieure.']
   }[mode] || [mode, ''];
 }
@@ -171,7 +171,7 @@ function availableModes(item) {
   })();
   // On masque ce qui n'est pas réalisable ici et maintenant.
   if (!isLinked()) modes = modes.filter((m) => !['vocal', 'photo', 'inviter'].includes(m) && !(m === 'enveloppe' && item.envelopeText));
-  if (item.needsSharedUnivers) modes = modes.filter((m) => m !== 'univers');
+  if (item.needsSharedUnivers && !partnerUniversAvailable(item)) modes = modes.filter((m) => m !== 'univers');
   if (!voiceSupported()) modes = modes.filter((m) => m !== 'vocal');
   return modes.length ? modes : ['moment'];
 }
@@ -248,6 +248,19 @@ function nouveauteHTML(n) {
     return card('card-sage', `${ILLU}/partage-lettre.webp`, `${name} a quelque chose à te raconter.`,
       `<p class="card-text" style="margin-bottom:${n.items.length > 1 ? 2 : 10}px; white-space:pre-line;">${esc(previewOf(n.items[0]))}</p>${more(n.items.length, 'partages')}`,
       `<button class="btn" data-news-go="${cat}">Lire dans Notre histoire</button>`);
+  }
+  if (n.type === 'univers') {
+    const c = (k) => n.items.filter((d) => d.kind === k).length;
+    const parts = [
+      c('need') && (c('need') > 1 ? `${c('need')} besoins essentiels` : 'Un besoin essentiel'),
+      c('pref') && (c('pref') > 1 ? `${c('pref')} choses qui le ou la touchent` : 'Une chose qui le ou la touche'),
+      c('quiz') && 'Ses familles de connexion'
+    ].filter(Boolean);
+    const firstNeed = n.items.find((d) => d.kind === 'need');
+    return card('card-sage', `${IMG}/deux-arbres.webp`, `${name} t’a partagé un peu de son univers.`,
+      `${firstNeed ? `<p class="card-text" style="margin-bottom:2px;"><strong>${esc(firstNeed.title)}</strong></p>` : ''}
+       <p class="helper-note" style="margin-bottom:10px;">${esc(parts.join(' · '))}</p>`,
+      `<button class="btn" data-news-univers="1">Découvrir</button>`);
   }
   if (n.type === 'meteo') {
     const pm = n.item;
@@ -491,7 +504,12 @@ export async function renderAccueil(container, { navigate }) {
           </div>` : ''}
 
         ${hasMedia || composer.recording ? `
-          <p class="helper-note">Les photos et les vocaux sont partagés avec ${esc(partner?.name || 'ton partenaire')} et rangés dans Notre histoire. Aucune réponse attendue.${composer.photo ? ' Partage seulement une photo où chaque personne visible serait d’accord.' : ''}</p>
+          ${composer.photo ? `
+            <label class="share-toggle photo-consent">
+              <input type="checkbox" id="photo-consent" ${composer.photoConsent ? 'checked' : ''} />
+              <span>J’ai l’accord des personnes qui apparaissent sur cette photo pour la partager.</span>
+            </label>` : ''}
+          <p class="helper-note">Les photos et les vocaux sont partagés avec ${esc(partner?.name || 'ton partenaire')} et rangés dans Notre histoire. Aucune réponse attendue.</p>
         ` : `
           <div class="visibility-choice" role="radiogroup" aria-label="Qui pourra le voir">
             <label><input type="radio" name="vis" value="moi" ${!composer.shared ? 'checked' : ''} /> Garder pour moi</label>
@@ -588,6 +606,10 @@ export async function renderAccueil(container, { navigate }) {
     setSouvenirsCategory(btn.dataset.newsGo);
     navigate('souvenirs');
   }));
+  container.querySelectorAll('[data-news-univers]').forEach((btn) => btn.addEventListener('click', () => {
+    setUniversIntent('ton-univers');
+    navigate('univers');
+  }));
   container.querySelectorAll('[data-news-meteo]').forEach((btn) => btn.addEventListener('click', () => {
     markSeen({ [btn.dataset.newsMeteo]: Number(btn.dataset.ts) });
     rerender();
@@ -651,7 +673,11 @@ export async function renderAccueil(container, { navigate }) {
       requestAnimationFrame(() => document.querySelector('#meteo-editor')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
       return;
     }
-    if (mode === 'univers') { chooserFor = null; setUniversIntent(item.univers === 'besoins' ? 'besoins' : undefined); return navigate('univers'); }
+    if (mode === 'univers') {
+      chooserFor = null;
+      setUniversIntent(item.needsSharedUnivers ? 'ton-univers' : item.univers === 'besoins' ? 'besoins' : undefined);
+      return navigate('univers');
+    }
     if (mode === 'inviter') return openInvite(item, rerender);
     if (mode === 'enveloppe') {
       chooserFor = null;
@@ -687,9 +713,10 @@ export async function renderAccueil(container, { navigate }) {
   // Photo
   $('#btn-add-photo')?.addEventListener('click', () => {
     keepDraft();
-    pickPhoto((photo) => { composer.photo = photo; rerender(); });
+    pickPhoto((photo) => { composer.photo = photo; composer.photoConsent = false; rerender(); });
   });
-  $('#btn-photo-remove')?.addEventListener('click', () => { keepDraft(); composer.photo = null; rerender(); });
+  $('#btn-photo-remove')?.addEventListener('click', () => { keepDraft(); composer.photo = null; composer.photoConsent = false; rerender(); });
+  $('#photo-consent')?.addEventListener('change', (e) => { composer.photoConsent = e.target.checked; });
 
   // Vocal
   const startRecording = async () => {
@@ -725,6 +752,12 @@ export async function renderAccueil(container, { navigate }) {
     const text = $('#daily-note-text')?.value?.trim() || '';
     const withMedia = !!(composer.photo || composer.audio);
     if (!text && !withMedia) { $('#daily-note-text')?.focus(); toast('Écris quelques mots d’abord.'); return; }
+    if (composer.photo && !composer.photoConsent) {
+      keepDraft();
+      toast('Confirme d’abord avoir l’accord des personnes sur la photo.');
+      $('#photo-consent')?.focus();
+      return;
+    }
     const shared = withMedia ? true : !!composer.shared;
     const prefix = composer.kind === 'aime' ? 'grat' : composer.kind === 'garder' ? 'story' : 'note';
     const id = `${prefix}-${Date.now()}`;

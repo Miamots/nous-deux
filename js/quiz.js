@@ -35,7 +35,7 @@ export async function renderQuiz(container, { onExit } = {}) {
     const top = ranked.filter(([, n]) => n === ranked[0][1]).map(([f]) => FAMILIES[f]);
 
     container.innerHTML = `
-      <div class="notice-bar">Tes résultats restent privés. Tu choisis ensuite ce que tu veux partager.</div>
+      <div class="notice-bar" data-no-refresh>Tes résultats restent privés. Tu choisis ensuite ce que tu veux partager.</div>
       <div class="card card-sage">
         <div class="card-kicker">Ton portrait du moment</div>
         <h2 class="card-title">${top.length >= 4
@@ -70,7 +70,7 @@ export async function renderQuiz(container, { onExit } = {}) {
   const chosen = state.answers[q.id];
 
   container.innerHTML = `
-    <div class="notice-bar">Tes réponses du quiz restent privées. Tu choisis ensuite ce que tu veux partager.</div>
+    <div class="notice-bar" data-no-refresh>Tes réponses du quiz restent privées. Tu choisis ensuite ce que tu veux partager.</div>
     <div class="card">
       <div class="card-kicker">Situation ${state.step + 1} sur ${total} — Comment je me sens aimé(e)</div>
       <div class="quiz-progress"><span style="width:${(state.step / total) * 100}%"></span></div>

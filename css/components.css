@@ -937,3 +937,17 @@ img.img-failed { display: none; }
 .env-answer .card-text { margin: 4px 0 0; }
 .jar-note--new { border: 1px solid var(--ochre); }
 .jar-new { display: inline-block; font: 600 0.68rem var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--olive); margin-bottom: 4px; }
+
+/* ---------- v16 : Nos univers à deux ---------- */
+.share-pill.is-shared { border-color: var(--olive); color: var(--olive); }
+.pref-list { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 8px; }
+.pref-item { display: flex; align-items: center; gap: 10px; }
+.pref-item .family-icon { width: 34px; height: 34px; flex: 0 0 34px; object-fit: contain; }
+.pref-text { flex: 1 1 auto; font-size: 0.92rem; line-height: 1.35; }
+.pref-share { flex: 0 0 auto; }
+.pref-share.is-shared { font-weight: 600; }
+.pref-choice { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: var(--radius-md); cursor: pointer; font-size: 0.92rem; line-height: 1.35; }
+.pref-choice.selected { background: var(--sage-soft); }
+.pref-choice input { margin-top: 3px; flex: 0 0 auto; }
+.sheet-actions { position: sticky; bottom: calc(-24px - env(safe-area-inset-bottom)); background: var(--surface-card); padding: 12px 0 4px; margin-top: 12px; }
+#ton-univers { scroll-margin-top: 12px; }

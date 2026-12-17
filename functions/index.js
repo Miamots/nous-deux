@@ -33,6 +33,7 @@ const NEW_ITEM = {
   gratitude: { body: (n) => `${n} a déposé un mot doux pour toi.`, url: './#souvenirs' },
   meteo: { body: (n) => `${n} a partagé sa météo intérieure.`, url: './#accueil' }
 };
+const UNIVERS_KINDS = new Set(['need', 'pref', 'quiz']);
 
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
@@ -73,6 +74,17 @@ exports.notifyPartner = onDocumentWritten('couples/{coupleId}/feed/{itemId}', as
     });
     if (!allowed) return;
     to = other; body = NEW_ITEM.meteo.body(nameOf(author)); url = NEW_ITEM.meteo.url; tag = `meteo-${author}`;
+  } else if (!before && UNIVERS_KINDS.has(after.kind)) {
+    // Nos univers : souvent plusieurs éléments partagés d'un coup → une seule notification par 10 minutes.
+    const gate = db.doc(`couples/${coupleId}/notifState/univers_${author}`);
+    const allowed = await db.runTransaction(async (tx) => {
+      const last = (await tx.get(gate)).data()?.lastAt || 0;
+      if (Date.now() - last < METEO_PAUSE_MS) return false;
+      tx.set(gate, { lastAt: Date.now() });
+      return true;
+    });
+    if (!allowed) return;
+    to = other; body = `${nameOf(author)} t’a partagé un peu de son univers.`; url = './#univers'; tag = `univers-${author}`;
   } else if (!before && NEW_ITEM[after.kind]) {
     to = other; url = NEW_ITEM[after.kind].url;
     const n = nameOf(author);

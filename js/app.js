@@ -100,7 +100,7 @@ function renderSheetBody(wrap) {
       <section class="account-section" aria-label="Compte et partenaire">${accountHTML()}</section>
       <label class="share-toggle" style="margin-top:12px;">
         <input type="checkbox" id="ctx-parents" ${familyContext() ? 'checked' : ''} />
-        <span>Proposer aussi des inspirations liées à la vie de famille (enfants)</span>
+        <span>Nous avons des enfants : proposer aussi des inspirations liées à la vie de famille</span>
       </label>
       <p class="helper-note" style="margin-top:12px;">Version : <strong>${esc(swVersion)}</strong></p>
       <div class="btn-row" style="margin-top:12px;">
@@ -146,6 +146,8 @@ authBtn.addEventListener('click', () => {
 /* ---------- Synchronisation : rafraîchir l'écran quand des données arrivent ---------- */
 // On ne redessine jamais pendant que la personne écrit : on attend qu'elle ait fini.
 const isEditing = () => {
+  // Un écran en cours (ex. le quiz) demande de ne pas être redessiné.
+  if (mainEl.querySelector('[data-no-refresh]')) return true;
   const a = document.activeElement;
   if (a && mainEl.contains(a) && a.matches('input, textarea, select, [contenteditable]')) return true;
   return [...mainEl.querySelectorAll('textarea, input[type=text]')].some((el) => el.value !== el.defaultValue);
