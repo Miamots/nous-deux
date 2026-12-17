@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#58634E" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Aujourd’hui">
+<path d="M11 42 C17 33 23 23 34 9" stroke-width="2"/>
+<path d="M19 31 C9 31 5 24 6 17 C15 17 21 23 19 31Z"/>
+<path d="M24 23 C24 14 17 9 13 8 C11 15 15 23 24 23Z"/>
+<path d="M28 17 C27 10 32 5 41 4 C42 12 36 18 28 17Z"/>
+<path d="M23 26 C28 19 37 20 43 21 C38 29 29 31 23 26Z"/>
+<path d="M15 35 C21 30 30 33 33 36 C27 41 19 40 15 35Z"/>
+<path d="M9 21 L17 28 M17 13 L22 20 M32 14 L37 8 M28 25 L37 23 M20 36 L28 36" stroke-width="1.1" opacity=".77"/>
+</svg>

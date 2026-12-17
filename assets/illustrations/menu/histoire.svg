@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#58634E" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Histoire">
+<path d="M8 4 L36 7 Q38 7 38 9 L35 29 M8 4 L3 31 L9 32"/>
+<path d="M13 12 L43 10 Q45 10 45 13 L44 41 Q44 43 42 43 L12 44 Q10 44 10 42 L11 15 Q11 12 13 12Z"/>
+<path d="M15 17 L40 16 L40 34 L15 35Z" stroke-width="1.45"/>
+<circle cx="33" cy="22" r="2.5" stroke-width="1.25"/>
+<path d="M15 31 L22 23 L29 30 L33 27 L40 32 M20 39 L33 39" stroke-width="1.4"/>
+<path d="M8 8 L18 9 M5 27 L8 28" stroke-width="1" opacity=".65"/>
+</svg>

@@ -164,12 +164,12 @@
 
 .meteo-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin: 10px 0 14px;
 }
 
-.energy-tile {
+.weather-tile {
   border: 1px solid var(--border-soft);
   background: var(--bg-parchment);
   border-radius: var(--radius-md);
@@ -185,11 +185,11 @@
   gap: 4px;
 }
 
-.energy-tile .energy-emoji {
+.weather-tile .weather-emoji {
   font-size: 1.35rem;
 }
 
-.energy-tile.selected {
+.weather-tile.selected {
   background: var(--sage-soft);
   border-color: var(--olive);
   font-weight: 600;
@@ -589,3 +589,197 @@
 
 .garden-tile:active { transform: scale(0.98); }
 .btn:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Accueil illustré (maquette du 17 décembre 2026) ---------- */
+/* Les largeurs des dessins suivent la largeur de la page (unités cqi). */
+.main-content { container-type: inline-size; }
+.app-header { position: relative; }
+.app-header .icon-btn,
+.app-header button { position: relative; z-index: 3; }
+
+/* En-tête : brindille à gauche du nom, sous-titre légèrement en retrait. */
+.brand-with-sprig {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 8px;
+  align-items: center;
+}
+.brand-sprig {
+  grid-row: 1 / span 2;
+  width: 46px;
+  height: auto;
+  aspect-ratio: 182 / 131;
+  object-fit: contain;
+  align-self: start;
+  margin-top: -2px;
+}
+.brand-with-sprig .brand-subtitle { grid-column: 2; }
+
+/* Bonjour : grand arbre en haut à droite, qui déborde sur l'en-tête. */
+.greeting-hero {
+  position: relative;
+  min-height: calc(min(60cqi, 270px) * 0.75 - 80px);
+  margin-bottom: 18px;
+}
+.greeting-text { position: relative; z-index: 2; }
+.greeting-hero .greeting-date { max-width: 58%; }
+.home-tree {
+  position: absolute;
+  z-index: 1;
+  right: -18px;
+  bottom: -6px;
+  width: min(60cqi, 270px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+
+/* Météo : pastille plus fine, dessin bien visible. */
+/* Météo mise en valeur : carte ciel doux, grand dessin, énergie en titre. */
+.meteo-pill {
+  position: relative;
+  z-index: 2;
+  padding: 10px 14px 10px 10px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--slate-soft) 0%, #F4F1E6 70%, var(--ochre-soft) 100%);
+  border-color: rgba(154, 174, 183, 0.45);
+  box-shadow: 0 4px 16px rgba(47, 51, 43, 0.05);
+  margin-bottom: 16px;
+}
+.meteo-pill-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.meteo-pill-kicker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.meteo-pill-value {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.meteo-pill-needs { font-size: 0.8rem; color: var(--text-muted); }
+.meteo-pill .weather-art-wrap { flex: 0 0 60px; width: 60px; height: 60px; }
+.meteo-pill .weather-emoji { font-size: 2rem; }
+.meteo-pill-action {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--olive);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
+}
+.meteo-pill-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.meteo-pill .meteo-pill-action { flex: 0 0 auto; }
+.weather-art-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+}
+.weather-art { width: 100%; height: 100%; object-fit: contain; }
+.weather-fallback { display: none; font-size: 1.8rem; }
+.weather-art.img-failed + .weather-fallback { display: inline; }
+.weather-tile .weather-art-wrap { margin: 0 auto 2px; width: 48px; height: 48px; flex-basis: 48px; }
+
+/* Cartes illustrées : grand dessin qui déborde vers le bord de la carte. */
+.card-hero {
+  position: relative;
+  overflow: hidden;            /* le dessin seulement; le texte n'est jamais coupé */
+}
+.card-hero > :not(.hero-art) { position: relative; z-index: 1; }
+.hero-art {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Partage : lettre en bas à droite. */
+.card-hero--bottom { --art-w: min(44cqi, 200px); min-height: calc(var(--art-w) * 0.92 + 24px); }
+.card-hero--bottom .hero-art {
+  width: var(--art-w);
+  right: 4px;
+  bottom: 4px;
+  aspect-ratio: 230 / 212;
+  object-position: right bottom;
+}
+.card-hero--bottom .hero-text .card-text,
+.card-hero--bottom .helper-note { max-width: calc(100% - var(--art-w) + 48px); }
+.card-hero--bottom .btn { max-width: calc(100% - var(--art-w) + 8px); }
+@media (max-width: 375px) {
+  .card-hero--bottom { --art-w: 37cqi; }
+  .card-hero--top { --art-w: 36cqi; }
+}
+.card-hero--bottom .card-title { position: relative; z-index: 1; }
+
+/* Idée du jour : dessin en haut à droite, boutons dessous sur toute la largeur. */
+.card-hero--top { --art-w: min(40cqi, 170px); }
+.card-hero--top .hero-art {
+  width: var(--art-w);
+  aspect-ratio: 1;
+  right: 6px;
+  top: 10px;
+  object-position: right top;
+}
+.card-hero--top .hero-text {
+  min-height: calc(var(--art-w) - 6px);
+  padding-right: calc(var(--art-w) - 4px);
+}
+/* Comme sur la maquette, le titre peut s'avancer un peu sur le dessin; pas le texte. */
+.card-hero--top .card-kicker { margin-right: calc(4px - var(--art-w)); }
+.card-hero--top .card-title { margin-right: -40px; }
+
+/* Anciennes illustrations à fond blanc : même traitement que les vignettes existantes. */
+.hero-art.art-on-white { mix-blend-mode: multiply; }
+
+/* Image introuvable : on la cache et le texte reprend toute la largeur. */
+img.img-failed { display: none; }
+.card-hero:has(> .img-failed) { min-height: 0; }
+.card-hero:has(> .img-failed) .hero-text { min-height: 0; padding-right: 0; }
+.card-hero:has(> .img-failed) .card-text,
+.card-hero:has(> .img-failed) .btn,
+.card-hero:has(> .img-failed) .helper-note { max-width: none; }
+.greeting-hero:has(> .img-failed) { min-height: 0; }
+.greeting-hero:has(> .img-failed) .greeting-date { max-width: none; }
+
+/* ---------- Menu du bas : icônes au trait ---------- */
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 52px;
+  padding: 6px 2px;
+}
+.nav-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  object-fit: contain;
+}
+.nav-label { line-height: 1.15; text-align: center; }
+.main-content { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+@media (max-width: 350px) {
+  .nav-icon { width: 26px; height: 26px; }
+  .nav-item { font-size: 0.66rem; }
+}
+.brand-with-sprig:has(> .img-failed) { display: flex; flex-direction: column; }
+
+.meteo-pill-value.is-empty { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
+.weather-tile .weather-art-wrap { width: 56px; height: 56px; flex-basis: 56px; }

@@ -34,8 +34,10 @@ js/utils.js                        outils communs (échappement, stockage, messa
 js/accueil.js, univers.js, quiz.js, enveloppes.js, souvenirs.js, gratitude.js, jardin.js
 data/*.json                        contenus (quiz, gestes, enveloppes, préférences, photos, activités)
 assets/images/*.webp               illustrations optimisées (WebP)
+assets/illustrations/accueil/      dessins de l'écran Aujourd'hui (arbre, brindille, météo, partage, oiseaux)
+assets/illustrations/menu/         icônes au trait des 5 onglets (SVG)
 assets/icons/                      icônes de l'appli (écran d'accueil du téléphone)
-design/                            planches d'origine (non publiées en ligne)
+design/                            planches d'origine + INDICATIONS-POUR-CLAUDE.md (non publiés en ligne)
 firestore.rules, storage.rules     sécurité : tout refusé par défaut
 functions/                         squelette des Cloud Functions (à venir)
 ```
@@ -47,3 +49,9 @@ functions/                         squelette des Cloud Functions (à venir)
 ## Données
 En mode démo, tout ce que vous saisissez (météo, partages, réponses aux enveloppes, quiz, gratitudes) reste dans le navigateur de l'appareil. Le panneau réglages permet de tout effacer.
 Pour brancher Firebase, renseignez vos clés dans `js/firebase.js`.
+
+## Illustrations de l'accueil
+- Météo intérieure : `WEATHER_OPTIONS` dans `js/accueil.js` liste les 9 météos (dessins dans `assets/illustrations/meteo/`). Elles n'influencent pas les idées proposées.
+- Idée du jour : `IDEA_ART` dans `js/accueil.js` associe chaque famille d'idée à une image (purement décorative, n'influence pas le choix de l'idée).
+- Mise en page : bloc « Accueil illustré » à la fin de `css/components.css` (taille de l'arbre, des grands dessins, de la météo).
+- Une image introuvable est masquée automatiquement; le texte et les boutons restent utilisables.

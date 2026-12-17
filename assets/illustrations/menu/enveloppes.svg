@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#58634E" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Enveloppes">
+<path d="M7 10 C14 9 34 10 41 10 Q44 10 44 13 L43 36 Q43 39 40 39 L7 38 Q4 38 4 35 L5 13 Q5 10 7 10Z"/>
+<path d="M5 12 L21 25 Q24 28 27 25 L43 12"/>
+<path d="M5 36 L18 24 M43 36 L30 24"/>
+<path d="M8 14 L18 23 M29 36 L39 36" stroke-width="1" opacity=".6"/>
+</svg>

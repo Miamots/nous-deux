@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#58634E" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Jardin">
+<path d="M22 39 C18 33 10 27 9 20 C9 15 9 12 13 10 M26 39 C30 33 38 27 39 20 C40 15 39 12 35 10" stroke-width="2"/>
+<path d="M24 38 C17 32 12 25 15 21 C18 17 22 19 24 23 C27 19 31 17 34 21 C37 26 31 34 24 38Z" stroke-width="1.65"/>
+<path d="M9 21 C3 20 2 15 6 12 C3 8 8 4 12 6 C13 2 19 3 21 6 C25 5 27 9 24 13 C27 17 23 21 19 20" />
+<path d="M39 21 C45 20 46 15 42 12 C45 8 40 4 36 6 C34 2 29 3 27 6 C23 5 21 9 24 13 C21 17 25 21 29 20"/>
+<path d="M22 38 C18 40 15 42 10 43 M26 38 C30 40 33 42 38 43 M22 39 L19 43 M26 39 L29 43" stroke-width="1.55"/>
+<path d="M10 15 L13 12 M35 12 L38 15" stroke-width="1" opacity=".67"/>
+</svg>

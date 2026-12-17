@@ -10,7 +10,7 @@
  * Après une modification, il suffit de recharger la page.
  * Pour forcer aussi le renouvellement des images, augmentez VERSION.
  */
-const VERSION = '2026-12-17.1';
+const VERSION = '2026-12-17.5';
 const CODE_CACHE = `nous-deux-code-${VERSION}`;
 const MEDIA_CACHE = `nous-deux-media-${VERSION}`;
 
@@ -38,7 +38,12 @@ const PRECACHE = [
   './data/gestes.json',
   './data/enveloppes.json',
   './data/activites.json',
-  './data/photos.json'
+  './data/photos.json',
+  './assets/illustrations/menu/aujourdhui.svg',
+  './assets/illustrations/menu/nos-univers.svg',
+  './assets/illustrations/menu/enveloppes.svg',
+  './assets/illustrations/menu/histoire.svg',
+  './assets/illustrations/menu/jardin.svg'
 ];
 
 self.addEventListener('install', (event) => {

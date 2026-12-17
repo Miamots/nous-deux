@@ -1,4 +1,4 @@
-// Moteur de suggestions déterministe (section 8 V1.1) + adaptation météo volontaire
+// Moteur de suggestions déterministe (section 8 V1.1). La météo intérieure n'influence pas les idées.
 import { loadData } from './utils.js';
 
 export function loadGestes() {
@@ -7,7 +7,7 @@ export function loadGestes() {
 
 export function filterAndPickGeste(
   gestes,
-  { excludedIds = [], childrenContext = null, maxMinutes = 60, energy = null, needs = [] } = {}
+  { excludedIds = [], childrenContext = null, maxMinutes = 60, needs = [] } = {}
 ) {
   const pool = gestes.filter((g) => g.status !== 'draft');
   // Si toutes les idées ont été écartées, on repart à zéro (sans répéter la dernière).
@@ -23,12 +23,6 @@ export function filterAndPickGeste(
     if (childrenContext === 'E1' && g.childrenContext === 'E2') return false;
     return true;
   });
-
-  // Si la météo est à plat ou douce, privilégier les gestes doux / courts
-  if (energy === 'a_plat' || energy === 'douce') {
-    const gentle = eligible.filter((g) => g.energyLevel === 'F' && g.timeMax <= 10);
-    if (gentle.length) eligible = gentle;
-  }
 
   // Filtrage léger selon les besoins concrets sélectionnés
   if (needs.includes('un_calin')) {

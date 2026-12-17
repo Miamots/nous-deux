@@ -2,12 +2,39 @@ import { loadGestes, filterAndPickGeste } from './suggestions.js';
 import { getCurrentUser } from './auth.js';
 import { esc, loadJSON, saveJSON, toast, todayFr } from './utils.js';
 
-const ENERGY_OPTIONS = [
-  { id: 'pleine', emoji: '☀️', label: 'Pleine' },
-  { id: 'moyenne', emoji: '🌤️', label: 'Moyenne' },
-  { id: 'douce', emoji: '☁️', label: 'Douce' },
-  { id: 'a_plat', emoji: '🌧️', label: 'À plat' }
-];
+const ILLU = './assets/illustrations/accueil';
+
+const METEO = './assets/illustrations/meteo';
+
+// Les 9 météos intérieures : toutes au même rang, aucune n'est « meilleure » qu'une autre.
+const WEATHER_OPTIONS = [
+  { id: 'ensoleille', emoji: '☀️', label: 'Ensoleillé' },
+  { id: 'eclaircies', emoji: '🌤️', label: 'Éclaircies' },
+  { id: 'nuageux', emoji: '☁️', label: 'Nuageux' },
+  { id: 'brouillard', emoji: '🌫️', label: 'Brouillard' },
+  { id: 'pluie', emoji: '🌧️', label: 'Pluie' },
+  { id: 'orage', emoji: '⛈️', label: 'Orage' },
+  { id: 'vent', emoji: '🌬️', label: 'Vent' },
+  { id: 'arc-en-ciel', emoji: '🌈', label: 'Arc-en-ciel' },
+  { id: 'ciel-etoile', emoji: '🌙', label: 'Ciel étoilé' }
+].map((w) => ({ ...w, img: `${METEO}/${w.id}.webp` }));
+
+// Ancien « niveau d'énergie » (retiré) : on reprend le choix déjà fait une seule fois.
+const LEGACY_ENERGY = { pleine: 'ensoleille', moyenne: 'eclaircies', douce: 'nuageux', a_plat: 'pluie' };
+
+// Illustration décorative de l'idée du jour, choisie d'après la famille de l'idée affichée.
+// Aucune influence sur le choix de l'idée. Famille inconnue => pas d'image.
+const IDEA_ART = {
+  PAR: './assets/images/nav-enveloppes.webp',
+  TEM: './assets/images/famille-tem.webp',
+  SOU: './assets/images/famille-tem.webp', // les cafés, au choix de Valérie
+  TEN: './assets/images/famille-ten.webp',
+  ATT: './assets/images/jardin-bouquet.webp',
+  COM: `${ILLU}/inspiration-ecoute.webp`
+};
+
+/** Petit dessin météo; si l'image ne charge pas, l'emoji d'origine prend le relais. */
+const weatherArt = (opt) => `<span class="weather-art-wrap"><img src="${opt.img}" alt="" class="weather-art" width="40" height="40" decoding="async" /><span class="weather-emoji weather-fallback" aria-hidden="true">${opt.emoji}</span></span>`;
 
 const NEED_OPTIONS = [
   { id: 'me_deposer', label: 'Me déposer' },
@@ -41,7 +68,14 @@ const DAILY_NOTES_KEY = 'nous_deux_daily_notes';
 
 const DONE_KEY = 'nous_deux_gestes_faits';
 
-const loadMeteo = () => loadJSON(STORAGE_KEY, { energy: 'douce', needs: ['calme'], note: '', shared: false });
+function loadMeteo() {
+  const m = loadJSON(STORAGE_KEY, { weather: null, needs: ['calme'], note: '', shared: false });
+  if ('energy' in m) {
+    if (!m.weather) m.weather = LEGACY_ENERGY[m.energy] || null;
+    delete m.energy;
+  }
+  return m;
+}
 const saveMeteo = (meteo) => saveJSON(STORAGE_KEY, meteo);
 const loadDailyNotes = () => loadJSON(DAILY_NOTES_KEY, []);
 const saveDailyNotes = (list) => saveJSON(DAILY_NOTES_KEY, list);
@@ -64,12 +98,12 @@ export async function renderAccueil(container, { navigate }) {
   if (!currentGeste) {
     currentGeste = filterAndPickGeste(gestes, {
       excludedIds,
-      energy: meteo.energy,
       needs: meteo.needs
     });
   }
 
-  const activeEnergy = ENERGY_OPTIONS.find((e) => e.id === meteo.energy) || ENERGY_OPTIONS[2];
+  const selectedWeather = WEATHER_OPTIONS.find((w) => w.id === meteo.weather);
+  const ideaArt = currentGeste && IDEA_ART[currentGeste.family];
   const needSummary = meteo.needs
     .slice(0, 2)
     .map((id) => NEED_OPTIONS.find((n) => n.id === id)?.label)
@@ -77,14 +111,24 @@ export async function renderAccueil(container, { navigate }) {
     .join(' • ');
 
   container.innerHTML = `
-    <div class="greeting-block">
-      <h1 class="greeting-title">Bonjour ${esc(user.displayName)}</h1>
-      <p class="greeting-date">Cultivons un petit moment simple aujourd'hui.</p>
+    <div class="greeting-block greeting-hero">
+      <img src="${ILLU}/arbres-accueil.webp" alt="" class="home-tree deco-art" width="480" height="360" decoding="async" fetchpriority="high" />
+      <div class="greeting-text">
+        <h1 class="greeting-title">Bonjour ${esc(user.displayName)}</h1>
+        <p class="greeting-date">Cultivons un petit moment simple aujourd'hui.</p>
+      </div>
     </div>
 
     <button id="btn-toggle-meteo" class="meteo-pill" aria-expanded="${meteoOpen}">
-      <span>${activeEnergy.emoji} <strong>Ma météo :</strong> ${esc(activeEnergy.label)}${needSummary ? ' • ' + esc(needSummary) : ''}${meteo.shared ? ' (partagée)' : ' (privée)'}</span>
-      <span>${meteoOpen ? 'Fermer' : 'Modifier'}</span>
+      <span class="meteo-pill-main">
+        ${selectedWeather ? weatherArt(selectedWeather) : ''}
+        <span class="meteo-pill-text">
+          <span class="meteo-pill-kicker">Ma météo${meteo.shared ? ' (partagée)' : ' (privée)'}</span>
+          <span class="meteo-pill-value${selectedWeather ? '' : ' is-empty'}">${selectedWeather ? esc(selectedWeather.label) : 'À choisir quand tu veux'}</span>
+          ${needSummary ? `<span class="meteo-pill-needs">${esc(needSummary)}</span>` : ''}
+        </span>
+      </span>
+      <span class="meteo-pill-action">${meteoOpen ? 'Fermer' : 'Modifier'}</span>
     </button>
 
     ${meteoOpen ? `
@@ -92,9 +136,9 @@ export async function renderAccueil(container, { navigate }) {
         <h2 class="card-title">Comment arrives-tu à la maison?</h2>
         <p class="helper-note" style="margin-bottom:8px;">Un petit aperçu de ton état du moment.</p>
         <div class="meteo-grid">
-          ${ENERGY_OPTIONS.map((opt) => `
-            <button type="button" class="energy-tile ${meteo.energy === opt.id ? 'selected' : ''}" data-energy="${opt.id}">
-              <span class="energy-emoji">${opt.emoji}</span>
+          ${WEATHER_OPTIONS.map((opt) => `
+            <button type="button" class="weather-tile ${meteo.weather === opt.id ? 'selected' : ''}" data-weather="${opt.id}" aria-pressed="${meteo.weather === opt.id}">
+              ${weatherArt(opt)}
               <span>${opt.label}</span>
             </button>
           `).join('')}
@@ -124,14 +168,19 @@ export async function renderAccueil(container, { navigate }) {
       </div>
     ` : ''}
 
-    <div class="card card-ochre">
-      <div class="card-kicker">Un petit morceau de mon univers</div>
-      <h2 class="card-title">J’ai envie de te partager…</h2>
+    <div class="card card-ochre${!noteOpen ? ' card-hero card-hero--bottom' : ''}">
       ${!noteOpen ? `
-        <p class="card-text">Écrire, raconter avec ta voix ou ajouter une photo — pour toi ou à partager, sans attente particulière.</p>
+        <img src="${ILLU}/partage-lettre.webp" alt="" class="hero-art deco-art" width="230" height="212" decoding="async" />
+        <div class="hero-text">
+          <div class="card-kicker">Un petit morceau de mon univers</div>
+          <h2 class="card-title">J’ai envie de te partager…</h2>
+          <p class="card-text">Un mot, une voix, une photo.<br />Pour toi ou à partager.</p>
+        </div>
         ${noteConfirmation ? `<p class="helper-note" style="color:var(--olive); font-weight:600; margin-bottom:10px;">Ton partage a bien été déposé dans Notre histoire.</p>` : ''}
         <button id="btn-open-note" class="btn btn-primary">Partager un moment</button>
       ` : `
+        <div class="card-kicker">Un petit morceau de mon univers</div>
+        <h2 class="card-title">J’ai envie de te partager…</h2>
         <div class="chips-wrap" style="margin-top:4px;">
           ${NOTE_TAGS.map((t) => `
             <button type="button" class="chip ${selectedNoteTag === t.id ? 'selected' : ''}" data-note-tag="${t.id}">
@@ -159,10 +208,13 @@ export async function renderAccueil(container, { navigate }) {
       <button id="btn-back-idea" class="btn">Me proposer une idée</button>
     </div>
     ` : `
-    <div class="card card-sage">
-      <div class="card-kicker">L'idée du jour • ~${esc(currentGeste.timeMax)} min</div>
-      <h2 class="card-title">${esc(currentGeste.familyLabel)}</h2>
-      <p class="card-text">${esc(currentGeste.text)}</p>
+    <div class="card card-sage${ideaArt ? ' card-hero card-hero--top' : ''}">
+      ${ideaArt ? `<img src="${ideaArt}" alt="" class="hero-art deco-art${ideaArt.includes('/illustrations/') ? '' : ' art-on-white'}" width="240" height="240" decoding="async" />` : ''}
+      <div class="hero-text">
+        <div class="card-kicker">L'idée du jour • ~${esc(currentGeste.timeMax)} min</div>
+        <h2 class="card-title">${esc(currentGeste.familyLabel)}</h2>
+        <p class="card-text">${esc(currentGeste.text)}</p>
+      </div>
       <div class="btn-row">
         <button id="btn-faire" class="btn btn-primary ${gesteDone ? 'is-done' : ''}" ${gesteDone ? 'disabled' : ''}>${gesteDone ? 'Fait ✓' : 'Faire'}</button>
         <button id="btn-autre" class="btn">Autre idée</button>
@@ -172,7 +224,7 @@ export async function renderAccueil(container, { navigate }) {
     `}
 
     <div class="card card-terracotta card-with-img">
-      <img src="./assets/images/nav-enveloppes.webp" alt="Enveloppe" class="card-thumb" />
+      <img src="./assets/images/nav-enveloppes.webp" alt="" class="card-thumb" />
       <div>
         <div class="card-kicker">Nouveauté</div>
         <h2 class="card-title">Une enveloppe vous attend</h2>
@@ -207,9 +259,10 @@ export async function renderAccueil(container, { navigate }) {
     renderAccueil(container, { navigate });
   });
 
-  container.querySelectorAll('[data-energy]').forEach((btn) => {
+  container.querySelectorAll('[data-weather]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      meteo.energy = btn.dataset.energy;
+      // Toucher la météo déjà choisie la retire (aucune obligation d'en avoir une).
+      meteo.weather = meteo.weather === btn.dataset.weather ? null : btn.dataset.weather;
       saveMeteo(meteo);
       renderAccueil(container, { navigate });
     });
@@ -235,7 +288,6 @@ export async function renderAccueil(container, { navigate }) {
     meteoOpen = false;
     currentGeste = filterAndPickGeste(gestes, {
       excludedIds,
-      energy: meteo.energy,
       needs: meteo.needs
     });
     renderAccueil(container, { navigate });
@@ -304,7 +356,6 @@ export async function renderAccueil(container, { navigate }) {
     excludedIds.push(currentGeste.id);
     currentGeste = filterAndPickGeste(gestes, {
       excludedIds,
-      energy: meteo.energy,
       needs: meteo.needs
     });
     renderAccueil(container, { navigate });

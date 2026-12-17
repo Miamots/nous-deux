@@ -129,6 +129,16 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') document.querySelector('.sheet-backdrop')?.remove();
 });
 
+// Une illustration qui ne charge pas est simplement masquée : le contenu reste utilisable.
+document.addEventListener('error', (e) => {
+  const el = e.target;
+  if (el instanceof HTMLImageElement) el.classList.add('img-failed');
+}, true);
+// Images de la coquille (ex. brindille) qui ont échoué avant le chargement de ce script.
+[...document.images].forEach((img) => {
+  if (img.complete && img.naturalWidth === 0) img.classList.add('img-failed');
+});
+
 initAuth();
 navigate(location.hash.slice(1) || 'accueil', { scroll: false });
 window.addEventListener('hashchange', () => navigate(location.hash.slice(1)));
