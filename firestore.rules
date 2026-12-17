@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function isCoupleMember(cid) {
+      let couple = get(/databases/$(database)/documents/couples/$(cid)).data;
+      return isSignedIn() && couple.state == 'active' && request.auth.uid in couple.memberUids;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+
+    match /content/{contentId} {
+      allow read: if isSignedIn() && resource.data.status == 'published';
+      allow write: if false;
+    }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /couples/{cid} {
+      allow read: if isCoupleMember(cid);
+      allow write: if false;
+
+      match /sharedProfiles/{ownerUid}/items/{itemId} {
+        allow read: if isCoupleMember(cid);
+        allow write: if isCoupleMember(cid) && isOwner(ownerUid);
+      }
+
+      match /moments/{ownerUid} {
+        allow read: if isCoupleMember(cid);
+        allow write: if isCoupleMember(cid) && isOwner(ownerUid);
+      }
+
+      match /envelopes/{eid} {
+        allow read: if isCoupleMember(cid);
+        allow write: if false;
+      }
+
+      match /reveals/{eid} {
+        allow read: if isCoupleMember(cid);
+        allow write: if false;
+      }
+
+      match /matches/{matchId} {
+        allow read: if isCoupleMember(cid);
+        allow write: if false;
+      }
+
+      match /memories/{mid} {
+        allow read: if isCoupleMember(cid);
+        allow create: if isCoupleMember(cid) && request.resource.data.authorUid == request.auth.uid;
+        allow update, delete: if isCoupleMember(cid) && resource.data.authorUid == request.auth.uid;
+      }
+    }
+  }
+}
