@@ -872,3 +872,25 @@ img.img-failed { display: none; }
 .meteo-pill .weather-stack .weather-art-wrap + .weather-art-wrap { margin-left: -12px; }
 .meteo-pill .weather-stack .weather-art-wrap:only-child { flex-basis: 60px; width: 60px; height: 60px; }
 .meteo-pill .meteo-pill-value { font-size: 1.12rem; }
+
+/* ---------- Synchronisation à deux (v14) ---------- */
+.meteo-pill--partner {
+  background: linear-gradient(120deg, var(--sage-soft) 0%, #F4F1E6 75%, var(--ochre-soft) 100%);
+  cursor: default;
+}
+.partner-meteo-note { font-size: 0.85rem; font-style: italic; color: var(--text-main); margin-top: 2px; overflow-wrap: anywhere; }
+.partner-reaction { color: var(--olive); margin: 8px 0 0; font-style: italic; }
+.from-partner { border-left: 3px solid var(--sage); }
+.jar-from { display: block; margin-top: 6px; font-size: 0.85rem; font-style: normal; color: var(--text-muted); }
+.account-section { border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); padding: 12px 0; margin-top: 8px; }
+.account-couple .btn-row { margin-bottom: 6px; }
+.invite-code {
+  font: 600 1.7rem var(--font-sans);
+  letter-spacing: 0.14em;
+  text-align: center;
+  background: var(--ochre-soft);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  margin: 8px 0;
+  user-select: all;
+}

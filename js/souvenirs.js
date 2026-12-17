@@ -1,5 +1,6 @@
 import { renderGratitude, loadGratitudes } from './gratitude.js';
 import { esc, loadData, loadJSON, saveJSON, todayFr } from './utils.js';
+import { getPartner, partnerItems, myShared, reactToPartner, idTs } from './sync.js';
 
 const STORIES_KEY = 'nous_deux_stories';
 const DAILY_NOTES_KEY = 'nous_deux_daily_notes';
@@ -31,6 +32,35 @@ export async function renderSouvenirs(container) {
   const stories = loadStories();
   const dailyNotes = loadDailyNotes();
   const gratitudes = loadGratitudes();
+  const partner = getPartner();
+  const pNotes = partnerItems('note');
+  const pStories = partnerItems('story');
+  const pGrats = partnerItems('gratitude');
+  // Ce qui est réellement affiché dans cet onglet compte comme « vu » pour la carte Nouveau de l'accueil.
+  const shownNow = {
+    tous: [...pNotes, ...pStories, ...pGrats.slice(0, 1)],
+    mots: pNotes, histoires: pStories, bocal: pGrats
+  }[activeCategory] || [];
+  const latestTs = Math.max(0, ...shownNow.map((d) => d.ts || 0));
+  if (latestTs > (loadJSON('nous_deux_partenaire_vu', { ts: 0 }).ts || 0)) saveJSON('nous_deux_partenaire_vu', { ts: latestTs });
+
+  /** Réaction reçue sur l'un de MES partages. */
+  const reactionHTML = (localId) => {
+    const d = myShared(localId);
+    if (!d || !partner || (!d.partnerHeart && !d.partnerReply)) return '';
+    return `<p class="helper-note partner-reaction">${d.partnerHeart ? `♥ ${esc(partner.name)}` : esc(partner.name)}${d.partnerReply ? ` : « ${esc(d.partnerReply)} »` : ''}</p>`;
+  };
+  /** Cœur et réponse sur un partage de mon partenaire. */
+  const reactControls = (d) => `
+    ${d.partnerReply ? `<p class="helper-note" style="color:var(--olive); font-style:italic; margin-bottom:8px;">Ta réponse : « ${esc(d.partnerReply)} »</p>` : ''}
+    <div class="btn-row" style="align-items:center;">
+      <button class="btn" data-pheart="${esc(d.id)}" aria-pressed="${!!d.partnerHeart}" aria-label="Cœur">${d.partnerHeart ? '♥' : '♡'}</button>
+      ${!d.partnerReply ? `
+        <input class="text-input" data-preply-input="${esc(d.id)}" type="text" placeholder="Quelques mots spontanés (facultatif)" style="flex:1; margin-bottom:0; padding:6px 10px; font-size:0.8rem;" />
+        <button class="btn" data-psend="${esc(d.id)}">Envoyer</button>
+      ` : ''}
+    </div>`;
+  const fromLabel = () => `De ${esc(partner?.name || 'ton partenaire')}`;
 
   container.innerHTML = `
     <div class="greeting-block">
@@ -70,24 +100,30 @@ export async function renderSouvenirs(container) {
   let html = '';
 
   if (activeCategory === 'tous' || activeCategory === 'mots') {
-    if (dailyNotes.length) {
-      dailyNotes.forEach((n) => {
-        html += `
+    const merged = [
+      ...dailyNotes.map((n) => ({ mine: true, ts: idTs(n.id), n })),
+      ...pNotes.map((d) => ({ mine: false, ts: d.ts || 0, d }))
+    ].sort((a, b) => b.ts - a.ts);
+    if (merged.length) {
+      merged.forEach((e) => {
+        if (e.mine) {
+          const n = e.n;
+          html += `
           <div class="card card-ochre">
             <div class="memory-meta"><span>${esc(n.tag)} • ${n.shared ? 'Partagé' : 'Privé'}</span><span>${esc(n.date)}</span></div>
-            <p class="card-text" style="margin-bottom:10px; white-space:pre-line;">${esc(n.text)}</p>
-            ${n.reply ? `<p class="helper-note" style="color:var(--olive); font-style:italic; margin-bottom:8px;">« ${esc(n.reply)} »</p>` : ''}
-            <div class="btn-row" style="align-items:center;">
-              <button class="btn" data-heart="${n.id}" aria-pressed="${!!n.hearted}">
-                ${n.hearted ? '♥' : '♡'}
-              </button>
-              ${!n.reply ? `
-                <input class="text-input" data-reply-input="${n.id}" type="text" placeholder="Quelques mots spontanés (facultatif)" style="flex:1; margin-bottom:0; padding:6px 10px; font-size:0.8rem;" />
-                <button class="btn" data-send-reply="${n.id}">Envoyer</button>
-              ` : ''}
-            </div>
-          </div>
-        `;
+            <p class="card-text" style="margin-bottom:${n.reply ? 10 : 0}px; white-space:pre-line;">${esc(n.text)}</p>
+            ${n.reply ? `<p class="helper-note" style="color:var(--olive); font-style:italic; margin-bottom:0;">« ${esc(n.reply)} »</p>` : ''}
+            ${n.shared ? reactionHTML(n.id) : ''}
+          </div>`;
+        } else {
+          const d = e.d;
+          html += `
+          <div class="card card-sage from-partner">
+            <div class="memory-meta"><span>${fromLabel()} • ${esc(d.tag || 'Un partage')}</span><span>${esc(d.date || '')}</span></div>
+            <p class="card-text" style="margin-bottom:10px; white-space:pre-line;">${esc(d.text)}</p>
+            ${reactControls(d)}
+          </div>`;
+        }
       });
     } else if (activeCategory === 'mots') {
       html += `
@@ -112,21 +148,35 @@ export async function renderSouvenirs(container) {
         <button id="btn-save-story" class="btn btn-primary">Garder dans notre coffret</button>
       </div>
     `;
-    stories.forEach((s) => {
-      html += `
+    [
+      ...stories.map((st) => ({ mine: true, ts: idTs(st.id), st })),
+      ...pStories.map((d) => ({ mine: false, ts: d.ts || 0, d }))
+    ].sort((a, b) => b.ts - a.ts).forEach((e) => {
+      if (e.mine) {
+        const st = e.st;
+        html += `
         <div class="card">
-          <div class="memory-meta"><span>Un moment à garder${s.shared === undefined ? '' : s.shared ? ' • Partagé' : ' • Privé'}</span><span>${esc(s.date)}</span></div>
-          <p class="card-text" style="margin-bottom:0; white-space:pre-line;">${esc(s.text)}</p>
-        </div>
-      `;
+          <div class="memory-meta"><span>Un moment à garder${st.shared === undefined ? '' : st.shared ? ' • Partagé' : ' • Privé'}</span><span>${esc(st.date)}</span></div>
+          <p class="card-text" style="margin-bottom:0; white-space:pre-line;">${esc(st.text)}</p>
+          ${st.shared ? reactionHTML(st.id) : ''}
+        </div>`;
+      } else {
+        const d = e.d;
+        html += `
+        <div class="card from-partner">
+          <div class="memory-meta"><span>Un moment à garder • ${fromLabel()}</span><span>${esc(d.date || '')}</span></div>
+          <p class="card-text" style="margin-bottom:10px; white-space:pre-line;">${esc(d.text)}</p>
+          ${reactControls(d)}
+        </div>`;
+      }
     });
   }
 
-  if (activeCategory === 'tous' && gratitudes.length) {
-    const sample = gratitudes[0];
+  if (activeCategory === 'tous' && (pGrats.length || gratitudes.length)) {
+    const sample = pGrats[0] || gratitudes[0];
     html += `
       <div class="card card-ochre">
-        <div class="memory-meta"><span>Ce que j'aime de toi</span><span>${esc(sample.date)}</span></div>
+        <div class="memory-meta"><span>Ce que j'aime de toi${pGrats[0] ? ` • ${fromLabel()}` : ''}</span><span>${esc(sample.date)}</span></div>
         <p class="card-text" style="margin-bottom:0; font-style:italic;">« ${esc(sample.text)} »</p>
       </div>
     `;
@@ -171,32 +221,21 @@ export async function renderSouvenirs(container) {
 
   body.innerHTML = html;
 
-  body.querySelectorAll('[data-heart]').forEach((btn) => {
+  body.querySelectorAll('[data-pheart]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.dataset.heart;
-      const list = loadDailyNotes();
-      const target = list.find((n) => n.id === id);
-      if (target) {
-        target.hearted = !target.hearted;
-        saveDailyNotes(list);
-        renderSouvenirs(container);
-      }
+      const id = btn.dataset.pheart;
+      reactToPartner(id, { heart: btn.getAttribute('aria-pressed') !== 'true' });
     });
   });
 
-  body.querySelectorAll('[data-send-reply]').forEach((btn) => {
+  body.querySelectorAll('[data-psend]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.dataset.sendReply;
-      const input = body.querySelector(`[data-reply-input="${CSS.escape(id)}"]`);
+      const id = btn.dataset.psend;
+      const input = body.querySelector(`[data-preply-input="${CSS.escape(id)}"]`);
       const text = input?.value?.trim();
       if (!text) return;
-      const list = loadDailyNotes();
-      const target = list.find((n) => n.id === id);
-      if (target) {
-        target.reply = text;
-        saveDailyNotes(list);
-        renderSouvenirs(container);
-      }
+      input.defaultValue = text; // évite que l'écran attende la fin de la saisie
+      reactToPartner(id, { reply: text });
     });
   });
 

@@ -4,6 +4,7 @@ import { renderEnveloppes } from './enveloppes.js';
 import { renderSouvenirs } from './souvenirs.js';
 import { renderJardin } from './jardin.js';
 import { initAuth, getCurrentUser } from './auth.js';
+import { accountHTML, bindAccount } from './compte.js';
 import { esc, toast, clearToast } from './utils.js';
 
 const mainEl = document.getElementById('main-content');
@@ -17,8 +18,13 @@ const routes = {
   jardin: renderJardin
 };
 
+let currentTab = 'accueil';
+let pendingRefresh = false;
+
 export async function navigate(tab, { scroll = true } = {}) {
   if (!routes[tab]) tab = 'accueil';
+  currentTab = tab;
+  pendingRefresh = false;
   clearToast();
   navButtons.forEach((btn) => {
     const active = btn.dataset.tab === tab;
@@ -82,47 +88,77 @@ const swReady = registerServiceWorker();
 
 /* ---------- Panneau profil / réglages ---------- */
 const authBtn = document.getElementById('btn-auth');
-authBtn.textContent = (getCurrentUser().displayName || 'V').charAt(0);
-authBtn.addEventListener('click', () => {
-  const existing = document.querySelector('.sheet-backdrop');
-  if (existing) { existing.remove(); return; }
-  clearToast();
+const updateAuthBtn = () => { authBtn.textContent = (getCurrentUser().displayName || 'V').charAt(0).toUpperCase(); };
+updateAuthBtn();
+
+function renderSheetBody(wrap) {
   const user = getCurrentUser();
-  const mode = window.__NOUS_DEUX_MODE__ === 'firebase' ? 'Connecté à Firebase' : 'Mode démo (données gardées sur cet appareil)';
-  const wrap = document.createElement('div');
-  wrap.className = 'sheet-backdrop';
-  wrap.innerHTML = `
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="Profil et réglages">
+  const body = wrap.querySelector('.sheet');
+  body.innerHTML = `
       <h2 class="card-title">${esc(user.displayName)}</h2>
-      <p class="helper-note">${esc(mode)}</p>
-      <p class="helper-note">Version : <strong>${esc(swVersion)}</strong></p>
+      <section class="account-section" aria-label="Compte et partenaire">${accountHTML()}</section>
+      <p class="helper-note" style="margin-top:12px;">Version : <strong>${esc(swVersion)}</strong></p>
       <div class="btn-row" style="margin-top:12px;">
-        <button class="btn btn-primary" id="btn-check-update">Vérifier les mises à jour</button>
-        <button class="btn" id="btn-close-sheet">Fermer</button>
+        <button class="btn" id="btn-check-update">Vérifier les mises à jour</button>
+        <button class="btn btn-primary" id="btn-close-sheet">Fermer</button>
       </div>
       <details style="margin-top:16px;">
         <summary class="helper-note" style="cursor:pointer;">Effacer mes données locales</summary>
-        <p class="helper-note" style="margin:8px 0;">Supprime météo, notes, gratitudes, histoires et réponses gardées sur cet appareil.</p>
-        <button class="btn" id="btn-reset-local">Tout effacer</button>
-      </details>
-    </div>`;
-  document.body.appendChild(wrap);
+        <p class="helper-note" style="margin:8px 0;">Supprime de cet appareil météo, notes, gratitudes, histoires et réponses. Si tu es connecté·e, elles reviendront depuis ton compte.</p>
+        <button class="btn" id="btn-reset-local">Tout effacer sur cet appareil</button>
+      </details>`;
   const close = () => wrap.remove();
-  wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
-  wrap.querySelector('#btn-close-sheet').addEventListener('click', close);
-  wrap.querySelector('#btn-check-update').addEventListener('click', async () => {
+  bindAccount(body.querySelector('.account-section'), () => renderSheetBody(wrap));
+  body.querySelector('#btn-close-sheet').addEventListener('click', close);
+  body.querySelector('#btn-check-update').addEventListener('click', async () => {
     const reg = await swReady;
     try { await reg?.update(); } catch {}
     close();
     reloading = true;
     location.reload();
   });
-  wrap.querySelector('#btn-reset-local').addEventListener('click', () => {
+  body.querySelector('#btn-reset-local').addEventListener('click', () => {
     if (!confirm('Effacer toutes les données de « Nous deux » sur cet appareil ?')) return;
     Object.keys(localStorage).filter((k) => k.startsWith('nous_deux_')).forEach((k) => localStorage.removeItem(k));
     close();
     location.reload();
   });
+}
+
+authBtn.addEventListener('click', () => {
+  const existing = document.querySelector('.sheet-backdrop');
+  if (existing) { existing.remove(); return; }
+  clearToast();
+  const wrap = document.createElement('div');
+  wrap.className = 'sheet-backdrop account-sheet';
+  wrap.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="Profil et réglages"></div>`;
+  document.body.appendChild(wrap);
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
+  renderSheetBody(wrap);
+});
+
+/* ---------- Synchronisation : rafraîchir l'écran quand des données arrivent ---------- */
+// On ne redessine jamais pendant que la personne écrit : on attend qu'elle ait fini.
+const isEditing = () => {
+  const a = document.activeElement;
+  if (a && mainEl.contains(a) && a.matches('input, textarea, select, [contenteditable]')) return true;
+  return [...mainEl.querySelectorAll('textarea, input[type=text]')].some((el) => el.value !== el.defaultValue);
+};
+function refreshCurrent() {
+  if (isEditing()) { pendingRefresh = true; return; }
+  pendingRefresh = false;
+  navigate(currentTab, { scroll: false });
+}
+mainEl.addEventListener('focusout', () => setTimeout(() => { if (pendingRefresh && !isEditing()) refreshCurrent(); }, 50));
+
+window.addEventListener('nous-deux:sync', (e) => {
+  if (e.detail?.what === 'status') {
+    updateAuthBtn();
+    const sheet = document.querySelector('.account-sheet');
+    const typing = sheet?.contains(document.activeElement) && document.activeElement.matches('input, textarea');
+    if (sheet && !typing) renderSheetBody(sheet);
+  }
+  refreshCurrent();
 });
 
 document.addEventListener('keydown', (e) => {

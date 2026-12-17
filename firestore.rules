@@ -1,10 +1,80 @@
 rules_version = '2';
-// Tout est refusé par défaut. Ouvrez les accès au fur et à mesure,
-// par exemple : seuls les deux membres d'un couple lisent leurs documents.
+// Tout ce qui n'est pas ouvert ci-dessous est refusé.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function coupleOf(cid) { return get(/databases/$(database)/documents/couples/$(cid)).data; }
+    function isMember(cid) { return signedIn() && me() in coupleOf(cid).members; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // ---- Mon profil, mes données personnelles, mes appareils : moi seul·e ----
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+      match /{sub=**} {
+        allow read, write: if signedIn() && me() == uid;
+      }
+    }
+
+    // ---- Le couple : le code d'invitation EST l'identifiant (8 caractères) ----
+    match /couples/{cid} {
+      // Connaître le code permet de lire le couple (pour le rejoindre). Aucune liste possible.
+      allow get: if signedIn();
+      allow list: if false;
+
+      allow create: if signedIn()
+        && cid.size() == 8
+        && request.resource.data.members == [me()]
+        && request.resource.data.keys().hasOnly(['members', 'names', 'createdAt']);
+
+      allow update: if signedIn() && (
+        // Rejoindre : une seule place libre, on s'ajoute soi-même et rien d'autre.
+        (
+          resource.data.members.size() == 1
+          && !(me() in resource.data.members)
+          && request.resource.data.members == resource.data.members.concat([me()])
+          && changed().hasOnly(['members', 'names'])
+        )
+        ||
+        // Membre : changer son prénom seulement.
+        (
+          me() in resource.data.members
+          && changed().hasOnly(['names'])
+        )
+      );
+      allow delete: if false;
+
+      // ---- Le fil commun : seulement ce que chacun a choisi de partager ----
+      match /feed/{itemId} {
+        allow read: if isMember(cid);
+
+        allow create: if isMember(cid)
+          && request.resource.data.author == me()
+          && !request.resource.data.keys().hasAny(['partnerHeart', 'partnerReply', 'partnerReplyAt'])
+          && request.resource.data.get('text', '').size() <= 4000
+          && request.resource.data.get('note', '').size() <= 1000;
+
+        allow update: if isMember(cid) && (
+          // L'auteur modifie son contenu (jamais la réaction de l'autre).
+          (
+            resource.data.author == me()
+            && request.resource.data.author == me()
+            && !changed().hasAny(['partnerHeart', 'partnerReply', 'partnerReplyAt'])
+            && request.resource.data.get('text', '').size() <= 4000
+            && request.resource.data.get('note', '').size() <= 1000
+          )
+          ||
+          // Le partenaire ajoute seulement un cœur ou une réponse.
+          (
+            resource.data.author != me()
+            && changed().hasOnly(['partnerHeart', 'partnerReply', 'partnerReplyAt'])
+            && request.resource.data.get('partnerReply', '').size() <= 1000
+          )
+        );
+
+        allow delete: if isMember(cid) && resource.data.author == me();
+      }
     }
   }
 }

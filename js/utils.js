@@ -19,10 +19,15 @@ export function loadJSON(key, fallback) {
   return typeof fallback === 'function' ? fallback() : structuredClone(fallback);
 }
 
+/** La synchronisation (js/sync.js) s'abonne ici pour être prévenue de chaque enregistrement. */
+let saveHook = null;
+export function setSaveHook(fn) { saveHook = fn; }
+
 export function saveJSON(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {}
+  try { saveHook?.(key, value); } catch (err) { console.warn('sync', err); }
 }
 
 /** Charge un fichier de données une seule fois par session. */

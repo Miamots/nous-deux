@@ -10,7 +10,7 @@
  * Après une modification, il suffit de recharger la page.
  * Pour forcer aussi le renouvellement des images, augmentez VERSION.
  */
-const VERSION = '2026-12-17.6';
+const VERSION = '2026-12-17.7';
 const CODE_CACHE = `nous-deux-code-${VERSION}`;
 const MEDIA_CACHE = `nous-deux-media-${VERSION}`;
 
@@ -23,6 +23,8 @@ const PRECACHE = [
   './js/app.js',
   './js/firebase.js',
   './js/auth.js',
+  './js/sync.js',
+  './js/compte.js',
   './js/utils.js',
   './js/accueil.js',
   './js/quiz.js',
@@ -44,7 +46,8 @@ const PRECACHE = [
   './assets/illustrations/menu/nos-univers.svg',
   './assets/illustrations/menu/enveloppes.svg',
   './assets/illustrations/menu/histoire.svg',
-  './assets/illustrations/menu/jardin.svg'
+  './assets/illustrations/menu/jardin.svg',
+  './assets/icons/icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -115,4 +118,36 @@ self.addEventListener('fetch', (event) => {
   } else {
     event.respondWith(networkFirst(request));
   }
+});
+
+/* ---------- Notifications (envoyées par la Cloud Function via Firebase Cloud Messaging) ---------- */
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; } catch { payload = { data: { body: event.data?.text() } }; }
+  const d = payload.data || {};
+  const n = payload.notification || {};
+  const icon = new URL('./assets/icons/icon-192.png', self.registration.scope).href;
+  const options = {
+    body: d.body || n.body || '',
+    icon,
+    badge: icon,
+    data: { url: d.url || './' }
+  };
+  if (d.tag) { options.tag = d.tag; options.renotify = true; }
+  event.waitUntil(self.registration.showNotification(d.title || n.title || 'Nous deux', options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || './', self.registration.scope).href;
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const open = windows.find((c) => c.url.startsWith(self.registration.scope));
+    if (open) {
+      await open.focus();
+      try { await open.navigate(target); } catch {}
+      return;
+    }
+    await self.clients.openWindow(target);
+  })());
 });

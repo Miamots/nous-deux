@@ -1,0 +1,473 @@
+/*
+ * Synchronisation Firebase de « Nous deux »
+ *
+ * Deux espaces bien séparés :
+ *  1. users/{uid}/state/{clé}     → TES données (privées et partagées), visibles par toi seul·e,
+ *                                   pour les retrouver sur tous tes appareils.
+ *  2. couples/{code}/feed/{id}    → UNIQUEMENT ce que tu as choisi de partager
+ *                                   (météo partagée, partages, moments, mots doux).
+ *                                   Ton partenaire le lit; il peut y ajouter un cœur ou une réponse.
+ *
+ * L'appli continue de lire et d'écrire dans localStorage comme avant : ce module
+ * recopie dans Firestore ce qui change, et ramène sur l'appareil ce qui arrive d'ailleurs.
+ * Sans configuration Firebase, rien ne change (mode démo).
+ */
+import { firebaseConfig, isFirebaseConfigured, VAPID_KEY, isPushConfigured } from './firebase.js';
+import { setSaveHook } from './utils.js';
+
+const SDK = 'https://www.gstatic.com/firebasejs/13.5.1';
+const P = 'nous_deux_';
+
+/* Données personnelles recopiées sur tes autres appareils (jamais vues par le partenaire). */
+const PRIVATE_KEYS = [
+  'meteo', 'daily_notes', 'stories', 'gratitudes', 'enveloppes_reponses',
+  'envies', 'quiz', 'essential_needs'
+];
+/* Clés dont certains éléments peuvent être partagés avec le partenaire. */
+const SHARED_SOURCES = ['meteo', 'daily_notes', 'stories', 'gratitudes'];
+
+const META_KEY = `${P}_sync`;        // { uid, keys: { meteo: horodatage, … } }
+const FEED_CACHE_KEY = `${P}_feed`;  // dernière copie du fil commun, pour l'affichage hors ligne
+const ME_KEY = `${P}_moi`;           // { name } pour saluer avant la fin de la connexion
+const PUSH_KEY = `${P}_push`;        // jeton de notification de cet appareil
+
+/* ---------- État ---------- */
+const state = {
+  status: isFirebaseConfigured() ? 'loading' : 'off', // off | loading | unavailable | signed-out | ready
+  user: null,        // { uid, name, email }
+  coupleId: null,
+  couple: null,      // { members, names }
+  feed: new Map(),   // id → document du fil commun
+  feedLoaded: false,
+  push: 'off',       // off | on | denied | unsupported | busy
+  error: null
+};
+
+let A, F, app, auth, db; // modules et instances Firebase
+let unsubs = [];
+let coupleUnsubs = [];
+let firstStateSnapshot = true;
+
+/* ---------- Petits outils ---------- */
+const readRaw = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+const readLocal = (key) => { try { const r = readRaw(key); return r ? JSON.parse(r) : null; } catch { return null; } };
+const writeRaw = (key, raw) => { try { localStorage.setItem(key, raw); } catch {} };
+const loadMeta = () => { const m = readLocal(META_KEY) || {}; m.keys ||= {}; return m; };
+const saveMeta = (m) => writeRaw(META_KEY, JSON.stringify(m));
+const firstName = (s) => String(s || '').trim().split(/\s+/)[0] || 'Moi';
+
+/** Horodatage tiré d'un identifiant comme « note-1734450000000 ». */
+export const idTs = (id) => { const m = String(id || '').match(/(\d{10,})/); return m ? Number(m[1]) : 0; };
+
+function emit(what) {
+  window.dispatchEvent(new CustomEvent('nous-deux:sync', { detail: { what } }));
+}
+
+/* Cache local du fil commun, pour afficher les partages du partenaire même hors ligne. */
+(function restoreFeedCache() {
+  if (state.status === 'off') return;
+  const cached = readLocal(FEED_CACHE_KEY);
+  if (cached?.uid && Array.isArray(cached.items)) {
+    cached.items.forEach((d) => state.feed.set(d.id, d));
+    state.cachedUid = cached.uid;
+    state.cachedPartner = cached.partner || null;
+  }
+})();
+
+/* ---------- Démarrage ---------- */
+export async function initSync() {
+  if (!isFirebaseConfigured()) { state.status = 'off'; return; }
+  try {
+    const [appM, authM, fsM] = await Promise.all([
+      import(`${SDK}/firebase-app.js`),
+      import(`${SDK}/firebase-auth.js`),
+      import(`${SDK}/firebase-firestore.js`)
+    ]);
+    A = authM; F = fsM;
+    app = appM.initializeApp(firebaseConfig);
+    auth = A.getAuth(app);
+    auth.languageCode = 'fr';
+    db = F.getFirestore(app);
+  } catch (err) {
+    console.warn('Firebase indisponible', err);
+    state.status = 'unavailable';
+    emit('status');
+    return;
+  }
+  setSaveHook(onLocalSave);
+  A.onAuthStateChanged(auth, handleUser);
+}
+
+function stopListeners() {
+  unsubs.forEach((u) => u()); unsubs = [];
+  stopCoupleListeners();
+}
+function stopCoupleListeners() {
+  coupleUnsubs.forEach((u) => u()); coupleUnsubs = [];
+  state.couple = null; state.feedLoaded = false;
+}
+
+async function handleUser(user) {
+  stopListeners();
+  state.profileLoaded = false;
+  if (!user) {
+    state.user = null; state.coupleId = null; state.status = 'signed-out';
+    emit('status');
+    return;
+  }
+  const name = firstName(user.displayName || user.email);
+  state.user = { uid: user.uid, name, email: user.email || '' };
+  writeRaw(ME_KEY, JSON.stringify({ name }));
+
+  // Un autre compte que la dernière fois sur cet appareil : on repart d'une fusion, pas d'un écrasement.
+  const meta = loadMeta();
+  if (meta.uid !== user.uid) { saveMeta({ uid: user.uid, keys: {} }); }
+  if (state.cachedUid && state.cachedUid !== user.uid) { state.feed.clear(); state.cachedPartner = null; }
+
+  state.status = 'ready';
+  emit('status');
+
+  const userRef = F.doc(db, 'users', user.uid);
+  F.setDoc(userRef, { name, lastSeen: F.serverTimestamp() }, { merge: true }).catch(report);
+
+  // 1. Mes données personnelles
+  firstStateSnapshot = true;
+  unsubs.push(F.onSnapshot(F.collection(db, 'users', user.uid, 'state'), applyRemoteState, report));
+
+  // 2. Mon couple
+  unsubs.push(F.onSnapshot(userRef, (snap) => {
+    const coupleId = snap.data()?.coupleId || null;
+    state.profileLoaded = true;
+    if (coupleId === state.coupleId && coupleUnsubs.length) return;
+    stopCoupleListeners();
+    state.coupleId = coupleId;
+    if (coupleId) listenCouple(coupleId);
+    emit('status');
+  }, report));
+
+  // 3. Notifications déjà autorisées sur cet appareil : on rafraîchit le jeton sans rien demander.
+  if (isPushConfigured() && 'Notification' in window && Notification.permission === 'granted') {
+    registerPush({ silent: true }).catch(() => {});
+  } else if ('Notification' in window && Notification.permission === 'denied') {
+    state.push = 'denied';
+  }
+}
+
+function report(err) {
+  console.warn('Synchronisation :', err);
+  state.error = err?.code || err?.message || String(err);
+  emit('status');
+}
+
+/* ---------- 1. Données personnelles ---------- */
+function mergeValues(local, remote) {
+  if (Array.isArray(local) && Array.isArray(remote)) {
+    const ids = new Set(remote.map((x) => x?.id).filter(Boolean));
+    const extra = local.filter((x) => x?.id && !ids.has(x.id));
+    if (!extra.length) return remote;
+    return [...remote, ...extra].sort((a, b) => idTs(b?.id) - idTs(a?.id));
+  }
+  if (local && remote && typeof local === 'object' && typeof remote === 'object' && !Array.isArray(local)) {
+    return { ...local, ...remote };
+  }
+  return remote;
+}
+
+function applyRemoteState(snap) {
+  const meta = loadMeta();
+  const seen = new Set();
+  let changed = false;
+  const toPush = [];
+
+  snap.docs.forEach((d) => {
+    if (!PRIVATE_KEYS.includes(d.id)) return;
+    seen.add(d.id);
+    if (d.metadata.hasPendingWrites) return; // c'est ma propre écriture qui revient
+    const { value, updatedAt = 0 } = d.data();
+    const key = P + d.id;
+    const localTs = meta.keys[d.id] || 0;
+    if (updatedAt <= localTs || typeof value !== 'string') {
+      if (firstStateSnapshot && localTs > updatedAt) toPush.push(d.id);
+      return;
+    }
+    const localRaw = readRaw(key);
+    let next = value;
+    if (!localTs && localRaw && localRaw !== value) {
+      // Jamais synchronisé sur cet appareil : on fusionne au lieu d'écraser.
+      try {
+        const merged = JSON.stringify(mergeValues(JSON.parse(localRaw), JSON.parse(value)));
+        if (merged !== value) { next = merged; toPush.push(d.id); }
+      } catch {}
+    }
+    if (next !== localRaw) { writeRaw(key, next); changed = true; }
+    meta.keys[d.id] = updatedAt;
+  });
+
+  if (firstStateSnapshot) {
+    // Ce qui existe ici mais pas encore en ligne part vers Firestore.
+    PRIVATE_KEYS.forEach((k) => { if (!seen.has(k) && readRaw(P + k) != null) toPush.push(k); });
+    firstStateSnapshot = false;
+  }
+  saveMeta(meta);
+  [...new Set(toPush)].forEach(pushKey);
+  if (changed) { emit('data'); schedulePublish(); }
+}
+
+function pushKey(shortKey) {
+  if (!state.user) return;
+  const raw = readRaw(P + shortKey);
+  if (raw == null) return;
+  const ts = Date.now();
+  const meta = loadMeta();
+  meta.keys[shortKey] = ts;
+  saveMeta(meta);
+  F.setDoc(F.doc(db, 'users', state.user.uid, 'state', shortKey), { value: raw, updatedAt: ts }).catch(report);
+}
+
+function onLocalSave(key) {
+  if (!key.startsWith(P) || !state.user) return;
+  const shortKey = key.slice(P.length);
+  if (PRIVATE_KEYS.includes(shortKey)) pushKey(shortKey);
+  if (SHARED_SOURCES.includes(shortKey)) schedulePublish();
+}
+
+/* ---------- 2. Couple et fil commun ---------- */
+function listenCouple(coupleId) {
+  coupleUnsubs.push(F.onSnapshot(F.doc(db, 'couples', coupleId), (snap) => {
+    const c = snap.data();
+    state.couple = c && c.members?.includes(state.user?.uid) ? c : null;
+    emit('status');
+    if (state.couple && !state.feedLoaded && coupleUnsubs.length === 1) listenFeed(coupleId);
+  }, report));
+}
+
+function listenFeed(coupleId) {
+  coupleUnsubs.push(F.onSnapshot(F.collection(db, 'couples', coupleId, 'feed'), (snap) => {
+    state.feed = new Map(snap.docs.map((d) => [d.id, { ...d.data(), id: d.id }]));
+    const first = !state.feedLoaded;
+    state.feedLoaded = true;
+    const partner = getPartner();
+    writeRaw(FEED_CACHE_KEY, JSON.stringify({ uid: state.user?.uid, partner, items: [...state.feed.values()] }));
+    if (first) schedulePublish();
+    if (!snap.metadata.hasPendingWrites) emit('data');
+  }, report));
+}
+
+/** Ce que je partage actuellement, d'après mes données locales. */
+function desiredFeed() {
+  const uid = state.user.uid;
+  const out = new Map();
+  const m = readLocal(P + 'meteo');
+  if (m?.shared && ((m.weathers?.length) || (m.needs?.length) || m.note)) {
+    out.set(`meteo_${uid}`, {
+      kind: 'meteo',
+      weathers: (m.weathers || []).slice(0, 2),
+      needs: m.needs || [],
+      note: m.note || '',
+      updatedAt: m.updatedAt || Date.now()
+    });
+  }
+  const add = (kind, list) => (Array.isArray(list) ? list : []).forEach((it) => {
+    if (!it?.shared || !it.id || !it.text || it.id === 'grat-demo-1') return;
+    out.set(`${uid}_${it.id}`, {
+      kind, localId: it.id, text: String(it.text).slice(0, 4000),
+      tag: it.tag || '', date: it.date || '', ts: idTs(it.id) || Date.now()
+    });
+  });
+  add('note', readLocal(P + 'daily_notes'));
+  add('story', readLocal(P + 'stories'));
+  add('gratitude', readLocal(P + 'gratitudes'));
+  return out;
+}
+
+const CONTENT_FIELDS = ['kind', 'text', 'tag', 'date', 'weathers', 'needs', 'note'];
+const sameContent = (a, b) => CONTENT_FIELDS.every((f) => JSON.stringify(a?.[f] ?? null) === JSON.stringify(b?.[f] ?? null));
+
+let publishTimer = null;
+function schedulePublish() {
+  clearTimeout(publishTimer);
+  publishTimer = setTimeout(publishShared, 400);
+}
+
+function publishShared() {
+  if (!state.user || !state.couple || !state.feedLoaded) return;
+  const uid = state.user.uid;
+  const want = desiredFeed();
+  const col = ['couples', state.coupleId, 'feed'];
+  want.forEach((data, id) => {
+    const cur = state.feed.get(id);
+    if (cur && sameContent(cur, data)) return;
+    F.setDoc(F.doc(db, ...col, id), { ...data, author: uid, authorName: state.user.name }, { merge: true }).catch(report);
+  });
+  state.feed.forEach((d, id) => {
+    if (d.author === uid && !want.has(id)) F.deleteDoc(F.doc(db, ...col, id)).catch(report);
+  });
+}
+
+/* ---------- Ce que l'interface peut lire ---------- */
+export const syncStatus = () => ({ ...state, feed: undefined, partner: getPartner() });
+
+/** Utilisateur affiché (nom) : compte connecté, sinon dernier nom connu, sinon null. */
+export function syncUser() {
+  if (state.user) return { uid: state.user.uid, displayName: state.user.name };
+  if (state.status !== 'off') {
+    const me = readLocal(ME_KEY);
+    if (me?.name) return { uid: 'local', displayName: me.name };
+  }
+  return null;
+}
+
+export function getPartner() {
+  const c = state.couple;
+  const uid = state.user?.uid;
+  if (c && uid) {
+    const other = (c.members || []).find((m) => m !== uid);
+    return other ? { uid: other, name: c.names?.[other] || 'Ton partenaire' } : null;
+  }
+  // Pendant la connexion, on garde le dernier partenaire connu pour éviter un clignotement.
+  if (!uid || (!state.feedLoaded && state.cachedUid === uid && (!state.profileLoaded || state.coupleId))) return state.cachedPartner || null;
+  return null;
+}
+
+/** Partages de mon partenaire d'un type donné (note | story | gratitude), du plus récent au plus ancien. */
+export function partnerItems(kind) {
+  const p = getPartner();
+  if (!p) return [];
+  return [...state.feed.values()]
+    .filter((d) => d.author === p.uid && d.kind === kind)
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+
+export function partnerMeteo() {
+  const p = getPartner();
+  return p ? state.feed.get(`meteo_${p.uid}`) || null : null;
+}
+
+/** Le document partagé correspondant à l'un de MES éléments (pour afficher le cœur ou la réponse reçus). */
+export function myShared(localId) {
+  const uid = state.user?.uid || state.cachedUid;
+  return uid ? state.feed.get(`${uid}_${localId}`) || null : null;
+}
+
+/** Cœur ou réponse sur un partage de mon partenaire. */
+export async function reactToPartner(feedId, { heart, reply } = {}) {
+  if (!state.user || !state.coupleId) return;
+  const patch = {};
+  if (heart !== undefined) patch.partnerHeart = !!heart;
+  if (reply !== undefined) { patch.partnerReply = String(reply).slice(0, 1000); patch.partnerReplyAt = Date.now(); }
+  const cur = state.feed.get(feedId);
+  if (cur) state.feed.set(feedId, { ...cur, ...patch });
+  emit('data');
+  await F.updateDoc(F.doc(db, 'couples', state.coupleId, 'feed', feedId), patch).catch(report);
+}
+
+/* ---------- Compte ---------- */
+export async function signIn() {
+  const provider = new A.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  try {
+    await A.signInWithPopup(auth, provider);
+  } catch (err) {
+    if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(err.code)) {
+      await A.signInWithRedirect(auth, provider);
+    } else if (err.code !== 'auth/popup-closed-by-user') {
+      throw err;
+    }
+  }
+}
+
+export async function signOutUser() {
+  await unregisterPush().catch(() => {});
+  await A.signOut(auth);
+}
+
+/* ---------- Relier les deux comptes ---------- */
+const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sans 0/O, 1/I/L
+const normalizeCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+export async function createInvite() {
+  const uid = state.user.uid;
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const code = [...bytes].map((b) => CODE_CHARS[b % CODE_CHARS.length]).join('');
+  await F.setDoc(F.doc(db, 'couples', code), {
+    members: [uid],
+    names: { [uid]: state.user.name },
+    createdAt: F.serverTimestamp()
+  });
+  await F.setDoc(F.doc(db, 'users', uid), { coupleId: code }, { merge: true });
+  return code;
+}
+
+export async function joinCouple(input) {
+  const uid = state.user.uid;
+  const code = normalizeCode(input);
+  if (code.length !== 8) throw new Error('Le code compte 8 caractères.');
+  const ref = F.doc(db, 'couples', code);
+  const snap = await F.getDoc(ref);
+  if (!snap.exists()) throw new Error('Ce code est introuvable. Vérifie-le avec ton partenaire.');
+  const c = snap.data();
+  if (!c.members.includes(uid)) {
+    if (c.members.length >= 2) throw new Error('Ce code a déjà servi à relier deux personnes.');
+    await F.updateDoc(ref, { members: [...c.members, uid], [`names.${uid}`]: state.user.name });
+  }
+  await F.setDoc(F.doc(db, 'users', uid), { coupleId: code }, { merge: true });
+}
+
+/* ---------- Notifications ---------- */
+export function pushSupport() {
+  if (!isPushConfigured()) return 'not-configured';
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone;
+    return ios && !standalone ? 'ios-install' : 'unsupported';
+  }
+  return 'ok';
+}
+
+async function getMessagingToken() {
+  const M = await import(`${SDK}/firebase-messaging.js`);
+  if (!(await M.isSupported())) throw new Error('unsupported');
+  const reg = await navigator.serviceWorker.ready;
+  const messaging = M.getMessaging(app);
+  return { M, messaging, token: await M.getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg }) };
+}
+
+/** Active les notifications sur CET appareil (à appeler depuis un clic). */
+export async function registerPush({ silent = false } = {}) {
+  if (!state.user || pushSupport() !== 'ok') return state.push;
+  if (!silent) {
+    state.push = 'busy'; emit('status');
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { state.push = perm === 'denied' ? 'denied' : 'off'; emit('status'); return state.push; }
+  }
+  try {
+    const { token } = await getMessagingToken();
+    if (!token) throw new Error('no-token');
+    const old = readRaw(PUSH_KEY);
+    if (old && old !== token) F.deleteDoc(F.doc(db, 'users', state.user.uid, 'tokens', old)).catch(() => {});
+    await F.setDoc(F.doc(db, 'users', state.user.uid, 'tokens', token), {
+      updatedAt: F.serverTimestamp(),
+      device: navigator.userAgent.slice(0, 180)
+    });
+    writeRaw(PUSH_KEY, token);
+    state.push = 'on';
+  } catch (err) {
+    console.warn('Notifications', err);
+    state.push = 'off';
+    if (!silent) state.error = 'push:' + (err.code || err.message);
+  }
+  emit('status');
+  return state.push;
+}
+
+export async function unregisterPush() {
+  const token = readRaw(PUSH_KEY);
+  try { localStorage.removeItem(PUSH_KEY); } catch {}
+  if (state.user && token) await F.deleteDoc(F.doc(db, 'users', state.user.uid, 'tokens', token)).catch(() => {});
+  try {
+    const M = await import(`${SDK}/firebase-messaging.js`);
+    await M.deleteToken(M.getMessaging(app));
+  } catch {}
+  state.push = 'off';
+  emit('status');
+}

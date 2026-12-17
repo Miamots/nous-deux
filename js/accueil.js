@@ -8,6 +8,7 @@ import { focusEnvelope, ANSWERS_STORAGE_KEY } from './enveloppes.js';
 import { setUniversIntent } from './univers.js';
 import { setSouvenirsCategory } from './souvenirs.js';
 import { loadGratitudes, saveGratitudes } from './gratitude.js';
+import { getPartner, partnerMeteo, partnerItems } from './sync.js';
 
 const ILLU = './assets/illustrations/accueil';
 const METEO = './assets/illustrations/meteo';
@@ -102,6 +103,24 @@ const STORAGE_KEY = 'nous_deux_meteo';
 const DAILY_NOTES_KEY = 'nous_deux_daily_notes';
 const STORIES_KEY = 'nous_deux_stories';
 const NEWS_SEEN_KEY = 'nous_deux_nouveaute_vue';
+const PARTNER_SEEN_KEY = 'nous_deux_partenaire_vu'; // { ts } du dernier partage du partenaire déjà vu ici
+
+/* ---------- Nouveau de mon partenaire (synchronisation) ---------- */
+const PARTNER_KIND = {
+  note: { title: 'Un petit morceau de sa journée', histoire: 'mots' },
+  story: { title: 'Un moment à garder', histoire: 'histoires' },
+  gratitude: { title: 'Un mot doux pour toi', histoire: 'bocal' }
+};
+function findPartnerNews() {
+  const partner = getPartner();
+  if (!partner) return null;
+  const latest = ['note', 'story', 'gratitude'].flatMap((k) => partnerItems(k))
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+  const seen = loadJSON(PARTNER_SEEN_KEY, { ts: 0 }).ts || 0;
+  if (!latest || (latest.ts || 0) <= seen) return null;
+  return { item: latest, partner };
+}
+const shorten = (t, n = 160) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
 
 /* ---------- Météo : chargement, migration douce, horodatage ---------- */
 function loadMeteo() {
@@ -158,6 +177,11 @@ export async function renderAccueil(container, { navigate }) {
     findNews()
   ]);
   const rerender = () => renderAccueil(container, { navigate });
+  const partner = getPartner();
+  const pm = partnerMeteo();
+  const pmChosen = pm ? (pm.weathers || []).map((id) => WEATHER_OPTIONS.find((w) => w.id === id)).filter(Boolean) : [];
+  const pmNeeds = pm ? (pm.needs || []).map((id) => NEED_OPTIONS.find((n) => n.id === id)?.label).filter(Boolean) : [];
+  const partnerNews = findPartnerNews();
 
   const chosen = meteo.weathers.map((id) => WEATHER_OPTIONS.find((w) => w.id === id)).filter(Boolean);
   const needSummary = meteo.needs.slice(0, 2)
@@ -229,6 +253,34 @@ export async function renderAccueil(container, { navigate }) {
         <div class="btn-row">
           <button id="btn-save-meteo" class="btn btn-primary">Enregistrer</button>
           ${chosen.length || meteo.needs.length || meteo.note ? '<button id="btn-clear-meteo" class="btn">Tout effacer</button>' : ''}
+        </div>
+      </div>
+    ` : ''}
+
+    ${pm && partner ? `
+      <div class="meteo-pill meteo-pill--partner" role="group" aria-label="Météo de ${esc(partner.name)}">
+        <span class="meteo-pill-main">
+          ${pmChosen.length
+            ? `<span class="weather-stack">${pmChosen.map(weatherArt).join('')}</span>`
+            : `<span class="weather-art-wrap"><img src="${METEO}/fenetre-ciel.webp" alt="" class="weather-art" width="40" height="40" decoding="async" /></span>`}
+          <span class="meteo-pill-text">
+            <span class="meteo-pill-kicker">La météo de ${esc(partner.name)}</span>
+            <span class="meteo-pill-value${pmChosen.length ? '' : ' is-empty'}">${pmChosen.length ? esc(pmChosen.map((w) => w.label).join(' + ')) : 'Un petit mot pour toi'}${pm.updatedAt ? `<span class="meteo-time">${esc(formatWhen(pm.updatedAt))}</span>` : ''}</span>
+            ${pmNeeds.length ? `<span class="meteo-pill-needs">${esc(pmNeeds.join(' • '))}</span>` : ''}
+            ${pm.note ? `<span class="partner-meteo-note">« ${esc(pm.note)} »</span>` : ''}
+          </span>
+        </span>
+      </div>
+    ` : ''}
+
+    ${partnerNews ? `
+      <div class="card card-sage card-with-img news-card partner-news">
+        <img src="${ILLU}/partage-lettre.webp" alt="" class="card-thumb" />
+        <div>
+          <div class="card-kicker">Nouveau de ${esc(partnerNews.partner.name)}</div>
+          <h2 class="card-title">${esc(PARTNER_KIND[partnerNews.item.kind]?.title || 'Un partage')}</h2>
+          <p class="card-text" style="margin-bottom:10px; white-space:pre-line;">« ${esc(shorten(partnerNews.item.text || ''))} »</p>
+          <button id="btn-open-partner-news" class="btn">Lire dans Notre histoire</button>
         </div>
       </div>
     ` : ''}
@@ -393,6 +445,11 @@ export async function renderAccueil(container, { navigate }) {
   });
 
   /* ----- Nouveauté ----- */
+  $('#btn-open-partner-news')?.addEventListener('click', () => {
+    saveJSON(PARTNER_SEEN_KEY, { ts: partnerNews.item.ts || Date.now() });
+    setSouvenirsCategory(PARTNER_KIND[partnerNews.item.kind]?.histoire || 'tous');
+    navigate('souvenirs');
+  });
   $('#btn-open-news')?.addEventListener('click', () => {
     saveJSON(NEWS_SEEN_KEY, { date: todayFr(), id: news.id });
     focusEnvelope(news.id);

@@ -1,4 +1,5 @@
 import { esc, loadJSON, saveJSON, todayFr } from './utils.js';
+import { getPartner, partnerItems } from './sync.js';
 
 const GRATITUDE_KEY = 'nous_deux_gratitudes';
 
@@ -21,8 +22,15 @@ export function saveGratitudes(list) {
 
 let drawnNote = null;
 
+/** Mots doux à piger : ceux de mon partenaire (écrits pour moi) et les miens. */
+function jarPool() {
+  const partner = getPartner();
+  const fromPartner = partnerItems('gratitude').map((d) => ({ id: d.id, text: d.text, date: d.date, from: partner?.name }));
+  return [...fromPartner, ...loadGratitudes()];
+}
+
 export function renderGratitude(container) {
-  const notes = loadGratitudes();
+  const notes = jarPool();
   if (!drawnNote && notes.length) {
     drawnNote = notes[Math.floor(Math.random() * notes.length)];
   }
@@ -32,7 +40,7 @@ export function renderGratitude(container) {
       <div class="card-kicker">Ce que j'aime de toi</div>
       <h2 class="card-title">Le bocal de reconnaissances</h2>
       <p class="helper-note">Aucun compteur ni performance : seulement des mots doux à relire quand ça fait du bien.</p>
-      ${drawnNote ? `<div class="jar-note">« ${esc(drawnNote.text)} »</div>` : ''}
+      ${drawnNote ? `<div class="jar-note">« ${esc(drawnNote.text)} »${drawnNote.from ? `<span class="jar-from">— ${esc(drawnNote.from)}</span>` : ''}</div>` : ''}
       <div class="btn-row" style="justify-content:center;">
         <button id="btn-draw-note" class="btn">Piger un mot doux</button>
       </div>
@@ -52,7 +60,7 @@ export function renderGratitude(container) {
   `;
 
   container.querySelector('#btn-draw-note')?.addEventListener('click', () => {
-    const list = loadGratitudes();
+    const list = jarPool();
     if (list.length) {
       drawnNote = list[Math.floor(Math.random() * list.length)];
       renderGratitude(container);

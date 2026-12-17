@@ -1,4 +1,4 @@
-# Nous deux — version nettoyée
+# Nous deux — v14 (synchronisée)
 
 Application web (PWA) en HTML/CSS/JS, sans étape de compilation.
 
@@ -12,11 +12,10 @@ python3 -m http.server 8000
 ```
 Puis ouvrir http://localhost:8000 (ou l'adresse affichée).
 
-## Mettre en ligne (Firebase Hosting)
-```
-firebase deploy --only hosting
-```
-`firebase.json` règle déjà le cache : le code (HTML, JS, CSS, JSON) est toujours revérifié, les images sont gardées une semaine.
+## Mettre en ligne
+Le site est publié par **GitHub Pages** (push sur le dépôt).
+Firebase sert aux données, à la connexion et aux notifications : voir **GUIDE-FIREBASE.md**.
+Après une modification des règles ou de la fonction : `firebase deploy --only firestore:rules,functions`.
 
 ## Mises à jour rapides
 - Modifiez un fichier, rechargez la page : la nouvelle version s'affiche tout de suite.
@@ -29,7 +28,10 @@ firebase deploy --only hosting
 ```
 index.html, manifest.json, sw.js   coquille de l'appli
 css/                               styles
-js/app.js                          navigation, mises à jour, panneau réglages
+js/app.js                          navigation, mises à jour, panneau réglages, rafraîchissement à l'arrivée de données
+js/sync.js                         synchronisation Firebase (données perso + fil commun + notifications)
+js/compte.js                       panneau Compte : connexion, code d'invitation, notifications
+js/firebase.js                     clés du projet Firebase et clé Web Push
 js/utils.js                        outils communs (échappement, stockage, messages)
 js/accueil.js, univers.js, quiz.js, enveloppes.js, souvenirs.js, gratitude.js, jardin.js
 data/*.json                        contenus (quiz, gestes, enveloppes, préférences, photos, activités)
@@ -38,8 +40,10 @@ assets/illustrations/accueil/      dessins de l'écran Aujourd'hui (arbre, brind
 assets/illustrations/menu/         icônes au trait des 5 onglets (SVG)
 assets/icons/                      icônes de l'appli (écran d'accueil du téléphone)
 design/                            planches d'origine + INDICATIONS-POUR-CLAUDE.md (non publiés en ligne)
-firestore.rules, storage.rules     sécurité : tout refusé par défaut
-functions/                         squelette des Cloud Functions (à venir)
+firestore.rules                    sécurité : chacun ses données, fil commun pour les deux membres seulement
+storage.rules                      tout refusé (photos et voix pas encore branchées)
+functions/index.js                 notifyPartner : notification au partenaire à chaque partage
+GUIDE-FIREBASE.md                  mise en route pas à pas
 ```
 
 ## Ajouter une image
@@ -47,8 +51,13 @@ functions/                         squelette des Cloud Functions (à venir)
 2. Déposez-la dans `assets/images/` et utilisez-la dans le JS : `./assets/images/mon-image.webp`.
 
 ## Données
-En mode démo, tout ce que vous saisissez (météo, partages, réponses aux enveloppes, quiz, gratitudes) reste dans le navigateur de l'appareil. Le panneau réglages permet de tout effacer.
-Pour brancher Firebase, renseignez vos clés dans `js/firebase.js`.
+En mode démo (clés Firebase absentes), tout reste dans le navigateur de l'appareil.
+
+Avec Firebase (v14) :
+- L'appli lit et écrit toujours dans `localStorage`; `js/sync.js` recopie chaque enregistrement (`saveJSON`) dans `users/{uid}/state/{clé}` et ramène ce qui arrive des autres appareils (le plus récent gagne; au premier branchement d'un appareil, les listes sont fusionnées).
+- Ce qui est marqué « partager » (météo, partages, moments, mots doux) est publié dans `couples/{code}/feed`. Le partenaire peut y ajouter un cœur ou une réponse (champs `partnerHeart`, `partnerReply`), rien d'autre.
+- L'écran se redessine quand des données arrivent, sauf pendant une saisie (il attend la fin).
+- Le code d'invitation (8 caractères) est l'identifiant du couple; il ne sert qu'une fois.
 
 ## Écran Aujourd'hui (v13)
 Ordre : bonjour · Ma météo intérieure · Nouveauté (si elle existe) · Une inspiration pour aujourd'hui · J'ai envie de te partager… · Tes intentions.
@@ -61,7 +70,7 @@ Ordre : bonjour · Ma météo intérieure · Nouveauté (si elle existe) · Une 
   - *Autre idée* / *Pas maintenant* : aucune relance.
 - **Partage** : un seul flux; Un morceau de ma journée / Quelque chose que j'aime de toi / Un moment à garder / Écrire librement. Privé par défaut. Rangé à un seul endroit de Notre histoire (journée/libre → « J'ai envie de te partager… », j'aime de toi → bocal, moment à garder → « Nos petites histoires »).
 
-Données gardées sur l'appareil (préfixe `nous_deux_`) : `meteo`, `inspiration_jour`, `inspirations_vues`, `envies`, `nouveaute_vue`, `daily_notes`, `gratitudes`, `stories`, `enveloppes_reponses`.
+Données gardées sur l'appareil (préfixe `nous_deux_`) : `meteo`, `inspiration_jour`, `inspirations_vues`, `envies`, `nouveaute_vue`, `partenaire_vu`, `daily_notes`, `gratitudes`, `stories`, `enveloppes_reponses`, et pour la synchronisation `_sync`, `_feed`, `_moi`, `_push`.
 
 ## Illustrations de l'accueil
 - Météo intérieure : `WEATHER_OPTIONS` dans `js/accueil.js` liste les 9 météos (dessins dans `assets/illustrations/meteo/`). Elles n'influencent pas les idées proposées. L'heure du dernier enregistrement s'affiche à côté.
