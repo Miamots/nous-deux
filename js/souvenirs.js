@@ -1,6 +1,8 @@
 import { renderGratitude, loadGratitudes } from './gratitude.js';
 import { esc, loadData, loadJSON, saveJSON, todayFr } from './utils.js';
 import { getPartner, partnerItems, myShared, reactToPartner, idTs } from './sync.js';
+import { markSeen, feedKey } from './nouveautes.js';
+import { mediaHTML } from './media.js';
 
 const STORIES_KEY = 'nous_deux_stories';
 const DAILY_NOTES_KEY = 'nous_deux_daily_notes';
@@ -36,13 +38,15 @@ export async function renderSouvenirs(container) {
   const pNotes = partnerItems('note');
   const pStories = partnerItems('story');
   const pGrats = partnerItems('gratitude');
-  // Ce qui est réellement affiché dans cet onglet compte comme « vu » pour la carte Nouveau de l'accueil.
+  // Ce qui est réellement affiché dans cet onglet compte comme « vu » pour les nouveautés de l'accueil.
+  const withMedia = (list, f) => list.filter((d) => d[f]);
   const shownNow = {
     tous: [...pNotes, ...pStories, ...pGrats.slice(0, 1)],
-    mots: pNotes, histoires: pStories, bocal: pGrats
+    mots: pNotes, histoires: pStories,
+    souvenirs: withMedia([...pNotes, ...pStories, ...pGrats], 'photoUrl'),
+    voix: withMedia([...pNotes, ...pStories, ...pGrats], 'audioUrl')
   }[activeCategory] || [];
-  const latestTs = Math.max(0, ...shownNow.map((d) => d.ts || 0));
-  if (latestTs > (loadJSON('nous_deux_partenaire_vu', { ts: 0 }).ts || 0)) saveJSON('nous_deux_partenaire_vu', { ts: latestTs });
+  markSeen(Object.fromEntries(shownNow.map((d) => [feedKey(d), d.ts || Date.now()])));
 
   /** Réaction reçue sur l'un de MES partages. */
   const reactionHTML = (localId) => {
@@ -111,7 +115,8 @@ export async function renderSouvenirs(container) {
           html += `
           <div class="card card-ochre">
             <div class="memory-meta"><span>${esc(n.tag)} • ${n.shared ? 'Partagé' : 'Privé'}</span><span>${esc(n.date)}</span></div>
-            <p class="card-text" style="margin-bottom:${n.reply ? 10 : 0}px; white-space:pre-line;">${esc(n.text)}</p>
+            ${n.text ? `<p class="card-text" style="margin-bottom:${n.reply || n.photoUrl || n.audioUrl ? 10 : 0}px; white-space:pre-line;">${esc(n.text)}</p>` : ''}
+            ${mediaHTML(n, esc)}
             ${n.reply ? `<p class="helper-note" style="color:var(--olive); font-style:italic; margin-bottom:0;">« ${esc(n.reply)} »</p>` : ''}
             ${n.shared ? reactionHTML(n.id) : ''}
           </div>`;
@@ -120,7 +125,8 @@ export async function renderSouvenirs(container) {
           html += `
           <div class="card card-sage from-partner">
             <div class="memory-meta"><span>${fromLabel()} • ${esc(d.tag || 'Un partage')}</span><span>${esc(d.date || '')}</span></div>
-            <p class="card-text" style="margin-bottom:10px; white-space:pre-line;">${esc(d.text)}</p>
+            ${d.text ? `<p class="card-text" style="margin-bottom:10px; white-space:pre-line;">${esc(d.text)}</p>` : ''}
+            ${mediaHTML(d, esc)}
             ${reactControls(d)}
           </div>`;
         }
@@ -157,7 +163,8 @@ export async function renderSouvenirs(container) {
         html += `
         <div class="card">
           <div class="memory-meta"><span>Un moment à garder${st.shared === undefined ? '' : st.shared ? ' • Partagé' : ' • Privé'}</span><span>${esc(st.date)}</span></div>
-          <p class="card-text" style="margin-bottom:0; white-space:pre-line;">${esc(st.text)}</p>
+          ${st.text ? `<p class="card-text" style="margin-bottom:0; white-space:pre-line;">${esc(st.text)}</p>` : ''}
+          ${mediaHTML(st, esc)}
           ${st.shared ? reactionHTML(st.id) : ''}
         </div>`;
       } else {
@@ -165,7 +172,8 @@ export async function renderSouvenirs(container) {
         html += `
         <div class="card from-partner">
           <div class="memory-meta"><span>Un moment à garder • ${fromLabel()}</span><span>${esc(d.date || '')}</span></div>
-          <p class="card-text" style="margin-bottom:10px; white-space:pre-line;">${esc(d.text)}</p>
+          ${d.text ? `<p class="card-text" style="margin-bottom:10px; white-space:pre-line;">${esc(d.text)}</p>` : ''}
+          ${mediaHTML(d, esc)}
           ${reactControls(d)}
         </div>`;
       }
@@ -191,13 +199,29 @@ export async function renderSouvenirs(container) {
     `;
   }
 
+  // Nos voix / Nos souvenirs : tous les partages avec un vocal ou une photo, des deux.
+  const mediaCards = (field) => [
+    ...[...dailyNotes, ...stories, ...gratitudes].filter((x) => x[field]).map((x) => ({ x, mine: true, ts: idTs(x.id) })),
+    ...[...pNotes, ...pStories, ...pGrats].filter((d) => d[field]).map((d) => ({ x: d, mine: false, ts: d.ts || 0 }))
+  ].sort((a, b) => b.ts - a.ts).map(({ x, mine }) => `
+      <div class="card${mine ? '' : ' from-partner'}">
+        <div class="memory-meta"><span>${mine ? 'Toi' : fromLabel()}</span><span>${esc(x.date || '')}</span></div>
+        ${mediaHTML(x, esc)}
+        ${x.text ? `<p class="card-text" style="margin:8px 0 0; white-space:pre-line;">${esc(x.text)}</p>` : ''}
+      </div>`).join('');
+
   if (activeCategory === 'voix') {
-    html += `
+    const cards = mediaCards('audioUrl');
+    html += cards || `
       <div class="card">
         <div class="card-kicker">Nos voix</div>
-        <p class="card-text" style="margin-bottom:0;">Vos messages vocaux et souvenirs racontés avec votre vraie voix (stockés de façon sécurisée avec Firebase Storage).</p>
+        <p class="card-text" style="margin-bottom:0;">Vos messages vocaux apparaîtront ici. Depuis <em>Aujourd’hui</em> : « Partager un moment », puis Vocal.</p>
       </div>
     `;
+  }
+  if (activeCategory === 'souvenirs') {
+    const cards = mediaCards('photoUrl');
+    if (cards) html += `<h3 class="section-heading">Vos photos</h3>${cards}`;
   }
 
   if (activeCategory === 'reves') {

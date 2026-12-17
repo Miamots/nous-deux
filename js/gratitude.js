@@ -1,5 +1,7 @@
 import { esc, loadJSON, saveJSON, todayFr } from './utils.js';
 import { getPartner, partnerItems } from './sync.js';
+import { unseenPartnerItems, markSeen, feedKey } from './nouveautes.js';
+import { mediaHTML } from './media.js';
 
 const GRATITUDE_KEY = 'nous_deux_gratitudes';
 
@@ -25,12 +27,16 @@ let drawnNote = null;
 /** Mots doux à piger : ceux de mon partenaire (écrits pour moi) et les miens. */
 function jarPool() {
   const partner = getPartner();
-  const fromPartner = partnerItems('gratitude').map((d) => ({ id: d.id, text: d.text, date: d.date, from: partner?.name }));
+  const fromPartner = partnerItems('gratitude').map((d) => ({ ...d, from: partner?.name }));
   return [...fromPartner, ...loadGratitudes()];
 }
 
 export function renderGratitude(container) {
   const notes = jarPool();
+  // Les nouveaux mots doux de mon partenaire s'affichent d'abord, en entier, puis comptent comme lus.
+  const fresh = unseenPartnerItems(['gratitude']);
+  markSeen(Object.fromEntries(fresh.map((d) => [feedKey(d), d.ts || Date.now()])));
+  const partnerName = getPartner()?.name || 'ton partenaire';
   if (!drawnNote && notes.length) {
     drawnNote = notes[Math.floor(Math.random() * notes.length)];
   }
@@ -40,7 +46,13 @@ export function renderGratitude(container) {
       <div class="card-kicker">Ce que j'aime de toi</div>
       <h2 class="card-title">Le bocal de reconnaissances</h2>
       <p class="helper-note">Aucun compteur ni performance : seulement des mots doux à relire quand ça fait du bien.</p>
-      ${drawnNote ? `<div class="jar-note">« ${esc(drawnNote.text)} »${drawnNote.from ? `<span class="jar-from">— ${esc(drawnNote.from)}</span>` : ''}</div>` : ''}
+      ${fresh.length ? fresh.map((d) => `
+        <div class="jar-note jar-note--new">
+          <span class="jar-new">Nouveau</span>
+          ${d.text ? `« ${esc(d.text)} »` : ''}
+          ${mediaHTML(d, esc)}
+          <span class="jar-from">— ${esc(partnerName)}</span>
+        </div>`).join('') : drawnNote ? `<div class="jar-note">${drawnNote.text ? `« ${esc(drawnNote.text)} »` : ''}${mediaHTML(drawnNote, esc)}${drawnNote.from ? `<span class="jar-from">— ${esc(drawnNote.from)}</span>` : ''}</div>` : ''}
       <div class="btn-row" style="justify-content:center;">
         <button id="btn-draw-note" class="btn">Piger un mot doux</button>
       </div>

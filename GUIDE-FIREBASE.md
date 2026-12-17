@@ -92,3 +92,29 @@ Une météo notifie au plus une fois toutes les 10 minutes, pour qu'on puisse t�
 - Dévoiler les **enveloppes** à deux (chacun répond, les réponses s'ouvrent avec les deux accords).
 - **Se délier** (quitter le couple) depuis l'appli. En attendant : supprimer le champ `coupleId` de `users/{id}` dans la console.
 - Photos et voix (Firebase Storage).
+
+---
+
+# v15 : photos, vocaux, enveloppes à deux, invitations
+
+## Une fois : activer Storage (photos et vocaux)
+1. Console Firebase → **Build → Storage → Commencer**.
+2. Emplacement : **`northamerica-northeast1` (Montréal)**, comme Firestore. Mode **production**.
+3. Dans le terminal, dans le dossier `nous-deux` :
+   ```
+   firebase deploy --only firestore:rules,storage,functions
+   ```
+   (Si la commande demande de choisir un bucket Storage, prends celui proposé.)
+4. Pousser les fichiers sur GitHub, comme d'habitude.
+
+## Ce que fait la v15
+| Quoi | Où |
+|---|---|
+| Nouveautés (6 types, toutes empilées, seulement de vraies interactions de l'autre) | Aujourd'hui, sous la météo |
+| « Ça me tente » → choix de la suite (de vive voix, écrit, vocal, photo, enveloppe, invitation…) | Inspiration du jour |
+| Titres propres et suites par inspiration | `data/realisations.json` (à valider) |
+| Photo et vocal (3 min), combinables avec du texte, toujours partagés | J'ai envie de te partager… |
+| Enveloppes à deux, dévoilement avec les deux accords | Enveloppes |
+| Invitations « moment à deux » | « Ça me tente » → Inviter |
+
+Sécurité : les réponses aux enveloppes ne sont lisibles que par leur auteur jusqu'au dévoilement (règle Firestore). Photos et vocaux : lisibles seulement par vous deux (règle Storage); l'appli garde un lien de lecture privé que seuls vous deux voyez.

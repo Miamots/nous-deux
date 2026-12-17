@@ -8,7 +8,12 @@ import { focusEnvelope, ANSWERS_STORAGE_KEY } from './enveloppes.js';
 import { setUniversIntent } from './univers.js';
 import { setSouvenirsCategory } from './souvenirs.js';
 import { loadGratitudes, saveGratitudes } from './gratitude.js';
-import { getPartner, partnerMeteo, partnerItems } from './sync.js';
+import {
+  getPartner, partnerMeteo, isLinked, uploadMedia, sendInvite, answerInvite, envelopeExchange
+} from './sync.js';
+import { nouveautes, markSeen, partnerMeteoIsNew } from './nouveautes.js';
+import { shrinkPhoto, createRecorder, voiceSupported, fmtDur, MAX_VOICE_SECONDS } from './media.js';
+
 
 const ILLU = './assets/illustrations/accueil';
 const METEO = './assets/illustrations/meteo';
@@ -84,45 +89,10 @@ const INSPIRATION_ART = {
   'G:SOU': `${IMG}/famille-tem.webp`, // les cafés, au choix de Valérie
   'G:TEN': `${IMG}/famille-ten.webp`,
   'G:ATT': `${IMG}/jardin-bouquet.webp`,
-  'G:COM': `${ILLU}/inspiration-ecoute.webp`
+  'G:COM': `${ILLU}/inspiration-ecoute.webp`,
+  ENV: `${IMG}/nav-enveloppes.webp`
 };
 
-/* Libellé du bouton « Ça me tente », selon ce qu'il ouvre réellement. */
-const ACTION_HINT = {
-  'share:journee': 'Ouvre « J’ai envie de te partager… », privé par défaut.',
-  'share:aime': 'Ouvre « Quelque chose que j’aime de toi ». Rien n’est écrit à ta place.',
-  'share:garder': 'Ouvre « Un moment à garder », privé par défaut.',
-  reflection: 'Ouvre un petit espace d’écriture gardé pour toi.',
-  meteo: 'Ouvre Ma météo intérieure.',
-  univers: 'Ouvre Nos univers.',
-  'univers:besoins': 'Ouvre tes trois besoins dans Nos univers.',
-  'histoire:souvenirs': 'Ouvre les invitations photo de Notre histoire.'
-};
-
-const STORAGE_KEY = 'nous_deux_meteo';
-const DAILY_NOTES_KEY = 'nous_deux_daily_notes';
-const STORIES_KEY = 'nous_deux_stories';
-const NEWS_SEEN_KEY = 'nous_deux_nouveaute_vue';
-const PARTNER_SEEN_KEY = 'nous_deux_partenaire_vu'; // { ts } du dernier partage du partenaire déjà vu ici
-
-/* ---------- Nouveau de mon partenaire (synchronisation) ---------- */
-const PARTNER_KIND = {
-  note: { title: 'Un petit morceau de sa journée', histoire: 'mots' },
-  story: { title: 'Un moment à garder', histoire: 'histoires' },
-  gratitude: { title: 'Un mot doux pour toi', histoire: 'bocal' }
-};
-function findPartnerNews() {
-  const partner = getPartner();
-  if (!partner) return null;
-  const latest = ['note', 'story', 'gratitude'].flatMap((k) => partnerItems(k))
-    .sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
-  const seen = loadJSON(PARTNER_SEEN_KEY, { ts: 0 }).ts || 0;
-  if (!latest || (latest.ts || 0) <= seen) return null;
-  return { item: latest, partner };
-}
-const shorten = (t, n = 160) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
-
-/* ---------- Météo : chargement, migration douce, horodatage ---------- */
 function loadMeteo() {
   const m = loadJSON(STORAGE_KEY, { weathers: [], needs: [], note: '', shared: false });
   if (!Array.isArray(m.weathers)) m.weathers = m.weather ? [m.weather] : []; // choix déjà fait en v12
@@ -149,48 +119,174 @@ function formatWhen(ts) {
 
 const weatherArt = (opt) => `<span class="weather-art-wrap"><img src="${opt.img}" alt="" class="weather-art" width="40" height="40" decoding="async" /><span class="weather-emoji weather-fallback" aria-hidden="true">${opt.emoji}</span></span>`;
 
-/* ---------- Nouveauté (mode démo) : une enveloppe pas encore répondue ---------- */
-async function findNews() {
-  const all = (await loadData('enveloppes')).filter((e) => e.status !== 'draft' && !e.optInRequired);
-  const answers = loadJSON(ANSWERS_STORAGE_KEY, {});
-  const open = all.filter((e) => !answers[e.id]);
-  if (!open.length) return null;
-  // Une seule enveloppe par jour, stable dans la journée.
-  const dayNum = Math.floor(new Date(todayFr()).getTime() / 86400000);
-  const env = open[dayNum % open.length];
-  // Déjà ouverte aujourd'hui : on n'en remontre pas d'autre avant demain (aucune relance).
-  if (loadJSON(NEWS_SEEN_KEY, {}).date === todayFr()) return null;
-  return { kind: 'envelope', id: env.id, text: env.text };
+const STORAGE_KEY = 'nous_deux_meteo';
+const DAILY_NOTES_KEY = 'nous_deux_daily_notes';
+const STORIES_KEY = 'nous_deux_stories';
+
+const shorten = (t, n = 160) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t);
+
+/* ---------------------------------------------------------------------------
+ * « Ça me tente » : comment vivre l'inspiration. Les suites de chaque inspiration
+ * viennent de data/realisations.json (modes). L'appli fait le pont vers l'action,
+ * sans jamais obliger à passer par elle.
+ * ------------------------------------------------------------------------- */
+const ICON = {
+  vive: '<path d="M4 5h16v10H9l-4 4v-4H4z"/>',
+  ecrit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+  vocal: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  photo: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  enveloppe: '<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 7l9 6 9-6"/>',
+  reflexion: '<path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14z"/><path d="M5 19l7-7"/>',
+  moment: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2M8 4v2M11 3v3"/>',
+  inviter: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M10 15h4M12 13v4"/>',
+  univers: '<circle cx="12" cy="12" r="8"/><path d="M15 9l-2 4-4 2 2-4z"/>',
+  meteo: '<circle cx="9" cy="10" r="3"/><path d="M9 3v2M3 10h2M4.8 5.8l1.4 1.4M10 19h8a3 3 0 0 0 0-6 4 4 0 0 0-7.5 1"/>'
+};
+const svgIcon = (m) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[m] || ''}</svg>`;
+
+function modeInfo(mode, item, partnerName) {
+  const n = partnerName || 'ton partenaire';
+  return {
+    vive: ['De vive voix', 'Lui en parler naturellement.'],
+    ecrit: ['Par écrit', isLinked() ? 'Lui envoyer un petit mot.' : 'Écrire quelques mots.'],
+    vocal: ['Avec ma voix', 'Lui enregistrer un message vocal.'],
+    photo: ['Avec une photo', 'Lui envoyer une photo, avec quelques mots si tu veux.'],
+    enveloppe: ['Une enveloppe', isLinked() ? `Une question à ouvrir avec ${n}.` : 'Une question à méditer.'],
+    reflexion: ['Pour moi', 'Un petit espace d’écriture gardé pour toi.'],
+    moment: ['Dans la vraie vie', 'À vivre à ta façon, hors de l’appli.'],
+    inviter: [`Inviter ${n}`, 'Lui proposer ce moment dans l’appli.'],
+    univers: ['Nos univers', item.univers === 'besoins' ? 'Ouvrir tes trois besoins essentiels.' : 'Ouvrir vos préférences.'],
+    meteo: ['Ma météo', 'Ouvrir Ma météo intérieure.']
+  }[mode] || [mode, ''];
 }
+
+/** Suites possibles pour une inspiration (anciennes données : déduites de « action »). */
+function availableModes(item) {
+  let modes = item.modes?.length ? [...item.modes] : (() => {
+    const [type] = String(item.action || 'offline').split(':');
+    return {
+      share: ['vive', 'ecrit'], reflection: ['reflexion'], meteo: ['meteo'], univers: ['univers'],
+      envelope: ['enveloppe'], histoire: ['photo', 'vive'], offline: ['moment']
+    }[type] || ['moment'];
+  })();
+  // On masque ce qui n'est pas réalisable ici et maintenant.
+  if (!isLinked()) modes = modes.filter((m) => !['vocal', 'photo', 'inviter'].includes(m) && !(m === 'enveloppe' && item.envelopeText));
+  if (item.needsSharedUnivers) modes = modes.filter((m) => m !== 'univers');
+  if (!voiceSupported()) modes = modes.filter((m) => m !== 'vocal');
+  return modes.length ? modes : ['moment'];
+}
+const SHARE_MODES = new Set(['ecrit', 'vocal', 'photo']);
 
 /* ---------- État de l'écran (le temps de la session) ---------- */
 let meteoOpen = false;
-let composer = { open: false, kind: null, tag: null, prompt: null, shared: false };
+let composer = { open: false };
 let confirmation = null;   // { kind, shared }
-let temptedId = null;      // « Ça me tente » sur une idée à vivre hors de l'appli (cette idée-là seulement)
+let chooserFor = null;     // id de l'inspiration dont on choisit la suite
+let tempted = null;        // { id, mode } : idée à vivre de vive voix ou hors de l'appli
+let recorder = null;
+
+function freshComposer(extra = {}) {
+  return { open: true, kind: null, tag: null, prompt: null, shared: false, draft: '', photo: null, audio: null, recording: false, ...extra };
+}
+
+/** Choisir une photo : l'input est créé et ouvert dans le geste même (exigence des navigateurs). */
+function pickPhoto(onPicked) {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const blob = await shrinkPhoto(file);
+      onPicked({ blob, url: URL.createObjectURL(blob) });
+    } catch { toast('Cette photo n’a pas pu être ouverte.'); }
+  });
+  input.click();
+}
+
+const previewOf = (d) => d.text ? `« ${shorten(d.text)} »` : d.photoUrl ? '📷 Une photo' : d.audioUrl ? '🎙️ Un message vocal' : '';
+const more = (n, word) => (n > 1 ? `<p class="helper-note news-more">et ${n - 1} autre${n > 2 ? 's' : ''} ${word}</p>` : '');
+
+function nouveauteHTML(n) {
+  const name = esc(n.partner?.name || 'Ton partenaire');
+  const card = (cls, thumb, title, body, actions) => `
+      <div class="card ${cls} card-with-img news-card">
+        <img src="${thumb}" alt="" class="card-thumb" />
+        <div>
+          <div class="card-kicker">Nouveauté</div>
+          <h2 class="card-title">${title}</h2>
+          ${body}
+          <div class="btn-row">${actions}</div>
+        </div>
+      </div>`;
+  if (n.type === 'invite') {
+    const i = n.item;
+    return card('card-ochre', `${IMG}/famille-tem.webp`, `${name} te propose un moment à deux.`,
+      `<p class="card-text" style="margin-bottom:4px;"><strong>${esc(i.title)}</strong>${i.when ? ` · ${esc(i.when)}` : ''}</p>
+       ${i.note ? `<p class="card-text" style="margin-bottom:10px; white-space:pre-line;">« ${esc(i.note)} »</p>` : '<div style="height:6px"></div>'}`,
+      `<button class="btn btn-primary" data-inv-yes="${esc(i.id)}">Avec plaisir</button>
+       <button class="btn" data-inv-later="${esc(i.id)}">Une autre fois</button>`);
+  }
+  if (n.type === 'reveal') {
+    return card('card-terracotta', `${IMG}/nav-enveloppes.webp`, 'Votre enveloppe est prête à être ouverte!',
+      `<p class="card-text" style="margin-bottom:10px;">« ${esc(n.item.text)} »</p>`,
+      `<button class="btn" data-news-env="${esc(n.item.id)}">Ouvrir</button>`);
+  }
+  if (n.type === 'envelope') {
+    return card('card-terracotta', `${IMG}/nav-enveloppes.webp`, `Une enveloppe de ${name} t’attend.`,
+      `<p class="card-text" style="margin-bottom:10px;">« ${esc(n.item.text)} »</p>`,
+      `<button class="btn" data-news-env="${esc(n.item.id)}">Ouvrir l’enveloppe</button>`);
+  }
+  if (n.type === 'gratitude') {
+    return card('card-ochre', `${IMG}/jardin-bouquet.webp`, 'Un petit mot pour toi.',
+      `<p class="card-text" style="margin-bottom:${n.items.length > 1 ? 2 : 10}px; white-space:pre-line;">${esc(previewOf(n.items[0]))}</p>${more(n.items.length, 'mots doux')}`,
+      `<button class="btn" data-news-go="bocal">Lire</button>`);
+  }
+  if (n.type === 'share') {
+    const cat = n.items[0].kind === 'story' ? 'histoires' : 'mots';
+    return card('card-sage', `${ILLU}/partage-lettre.webp`, `${name} a quelque chose à te raconter.`,
+      `<p class="card-text" style="margin-bottom:${n.items.length > 1 ? 2 : 10}px; white-space:pre-line;">${esc(previewOf(n.items[0]))}</p>${more(n.items.length, 'partages')}`,
+      `<button class="btn" data-news-go="${cat}">Lire dans Notre histoire</button>`);
+  }
+  if (n.type === 'meteo') {
+    const pm = n.item;
+    const ws = (pm.weathers || []).map((id) => WEATHER_OPTIONS.find((w) => w.id === id)).filter(Boolean);
+    const needs = (pm.needs || []).map((id) => NEED_OPTIONS.find((x) => x.id === id)?.label).filter(Boolean);
+    return card('card-sage', ws[0]?.img || `${METEO}/fenetre-ciel.webp`, `${name} a partagé sa météo intérieure.`,
+      `<p class="card-text" style="margin-bottom:2px;">${ws.length ? esc(ws.map((w) => w.label).join(' + ')) : ''}${pm.updatedAt ? ` <span class="meteo-time">${esc(formatWhen(pm.updatedAt))}</span>` : ''}</p>
+       ${needs.length ? `<p class="helper-note" style="margin-bottom:2px;">${esc(needs.join(' • '))}</p>` : ''}
+       ${pm.note ? `<p class="card-text" style="margin-bottom:10px; font-style:italic;">« ${esc(pm.note)} »</p>` : '<div style="height:8px"></div>'}`,
+      `<button class="btn" data-news-meteo="${esc(n.key)}" data-ts="${pm.updatedAt || Date.now()}">Bien reçu</button>`);
+  }
+  return '';
+}
 
 export async function renderAccueil(container, { navigate }) {
   const user = getCurrentUser();
   const meteo = loadMeteo();
-  const [{ item: insp, hidden: inspHidden }, news] = await Promise.all([
-    getTodayInspiration({ needs: meteo.needs }),
-    findNews()
-  ]);
+  const { item: insp, hidden: inspHidden } = await getTodayInspiration({ needs: meteo.needs });
   const rerender = () => renderAccueil(container, { navigate });
+
   const partner = getPartner();
+  const linked = isLinked();
   const pm = partnerMeteo();
+  const showPartnerPill = pm && partner && !partnerMeteoIsNew();
   const pmChosen = pm ? (pm.weathers || []).map((id) => WEATHER_OPTIONS.find((w) => w.id === id)).filter(Boolean) : [];
   const pmNeeds = pm ? (pm.needs || []).map((id) => NEED_OPTIONS.find((n) => n.id === id)?.label).filter(Boolean) : [];
-  const partnerNews = findPartnerNews();
+  const news = nouveautes();
 
   const chosen = meteo.weathers.map((id) => WEATHER_OPTIONS.find((w) => w.id === id)).filter(Boolean);
   const needSummary = meteo.needs.slice(0, 2)
     .map((id) => NEED_OPTIONS.find((n) => n.id === id)?.label).filter(Boolean).join(' • ');
 
   const inspArt = insp && INSPIRATION_ART[insp.bucket];
-  const tempted = !!insp && temptedId === insp.id;
+  const modes = insp ? availableModes(insp) : [];
+  const choosing = !!insp && chooserFor === insp.id;
+  const isTempted = !!insp && tempted?.id === insp.id;
   const saved = insp && isBookmarked(insp.id);
   const kind = SHARE_KINDS.find((k) => k.id === composer.kind);
+  const hasMedia = !!(composer.photo || composer.audio);
 
   container.innerHTML = `
     <div class="greeting-block greeting-hero">
@@ -257,7 +353,7 @@ export async function renderAccueil(container, { navigate }) {
       </div>
     ` : ''}
 
-    ${pm && partner ? `
+    ${showPartnerPill ? `
       <div class="meteo-pill meteo-pill--partner" role="group" aria-label="Météo de ${esc(partner.name)}">
         <span class="meteo-pill-main">
           ${pmChosen.length
@@ -273,29 +369,7 @@ export async function renderAccueil(container, { navigate }) {
       </div>
     ` : ''}
 
-    ${partnerNews ? `
-      <div class="card card-sage card-with-img news-card partner-news">
-        <img src="${ILLU}/partage-lettre.webp" alt="" class="card-thumb" />
-        <div>
-          <div class="card-kicker">Nouveau de ${esc(partnerNews.partner.name)}</div>
-          <h2 class="card-title">${esc(PARTNER_KIND[partnerNews.item.kind]?.title || 'Un partage')}</h2>
-          <p class="card-text" style="margin-bottom:10px; white-space:pre-line;">« ${esc(shorten(partnerNews.item.text || ''))} »</p>
-          <button id="btn-open-partner-news" class="btn">Lire dans Notre histoire</button>
-        </div>
-      </div>
-    ` : ''}
-
-    ${news ? `
-      <div class="card card-terracotta card-with-img news-card">
-        <img src="${IMG}/nav-enveloppes.webp" alt="" class="card-thumb" />
-        <div>
-          <div class="card-kicker">Nouveauté</div>
-          <h2 class="card-title">Une enveloppe vous attend</h2>
-          <p class="card-text" style="margin-bottom:10px;">« ${esc(news.text)} »</p>
-          <button id="btn-open-news" class="btn">Répondre en privé</button>
-        </div>
-      </div>
-    ` : ''}
+    ${news.map(nouveauteHTML).join('')}
 
     ${!insp ? '' : inspHidden ? `
       <div class="card card-sage inspiration-quiet">
@@ -306,24 +380,45 @@ export async function renderAccueil(container, { navigate }) {
       <div class="card card-sage${inspArt ? ' card-hero card-hero--top' : ''}" id="inspiration-card">
         ${inspArt ? `<img src="${inspArt}" alt="" class="hero-art deco-art${inspArt.includes('/illustrations/') ? '' : ' art-on-white'}" width="240" height="240" decoding="async" />` : ''}
         <div class="hero-text">
-          <div class="card-kicker">Une inspiration pour aujourd'hui${insp.timeMax ? ` • ~${esc(insp.timeMax)} min` : ''}</div>
+          <div class="card-kicker">Une inspiration pour aujourd'hui${insp.timeMax ? ` · ${esc(insp.timeMax)} min` : ''}</div>
           <h2 class="card-title">${esc(insp.title)}</h2>
           <p class="card-text">${esc(insp.text)}</p>
-          ${insp.title !== insp.familyLabel ? `<p class="inspiration-family">${esc(insp.familyLabel)}</p>` : ''}
         </div>
-        ${tempted ? `
-          <p class="inspiration-note">Belle idée. Rien à cocher : vis-la à ta façon, si le moment s'y prête. Tu peux aussi la garder pour plus tard.</p>
-        ` : ''}
-        <div class="btn-row">
-          ${tempted ? '' : `<button id="btn-insp-go" class="btn btn-primary" ${ACTION_HINT[insp.action] ? `aria-describedby="insp-hint"` : ''}>Ça me tente</button>`}
-          <button id="btn-insp-save" class="btn ${saved ? 'is-done' : ''}" aria-pressed="${saved}">${saved ? 'Gardée ✓' : 'Garder pour plus tard'}</button>
-          <button id="btn-insp-other" class="btn">Autre idée</button>
-        </div>
-        ${!tempted && ACTION_HINT[insp.action] ? `<p class="helper-note" id="insp-hint" style="margin:8px 0 0;">${esc(ACTION_HINT[insp.action])}</p>` : ''}
-        <div class="inspiration-links">
-          <button id="btn-insp-later" class="link-btn">Pas maintenant</button>
-          <button id="btn-envies" class="link-btn">Mes envies pour plus tard</button>
-        </div>
+        ${choosing ? `
+          <div class="choice-block">
+            <p class="choice-heading">${modes.some((m) => SHARE_MODES.has(m)) ? 'Comment as-tu envie de le partager?' : 'Comment as-tu envie de le vivre?'}</p>
+            <div class="choice-list">
+              ${modes.map((m) => {
+                const [label, sub] = modeInfo(m, insp, partner?.name);
+                return `
+                <button type="button" class="choice-option" data-mode="${m}">
+                  <span class="choice-icon">${svgIcon(m)}</span>
+                  <span class="choice-text"><strong>${esc(label)}</strong><span>${esc(sub)}</span></span>
+                  <span class="choice-chev" aria-hidden="true">›</span>
+                </button>`;
+              }).join('')}
+            </div>
+            <div class="inspiration-links">
+              <button id="btn-insp-save" class="link-btn" aria-pressed="${saved}">${saved ? 'Gardée pour plus tard ✓' : 'Garder pour plus tard'}</button>
+              <button id="btn-choice-back" class="link-btn">Retour</button>
+            </div>
+          </div>
+        ` : `
+          ${isTempted ? `
+            <p class="inspiration-note">${tempted.mode === 'vive'
+              ? 'Belle idée. Parles-en à ta façon, quand le moment s’y prête. Rien à cocher, rien n’est enregistré.'
+              : 'Belle idée. Rien à cocher : vis-la à ta façon, si le moment s’y prête. Tu peux aussi la garder pour plus tard.'}</p>
+          ` : ''}
+          <div class="btn-row">
+            ${isTempted ? '' : '<button id="btn-insp-go" class="btn btn-primary">Ça me tente</button>'}
+            <button id="btn-insp-save" class="btn ${saved ? 'is-done' : ''}" aria-pressed="${saved}">${saved ? 'Gardée ✓' : 'Garder pour plus tard'}</button>
+            <button id="btn-insp-other" class="btn">Autre idée</button>
+          </div>
+          <div class="inspiration-links">
+            <button id="btn-insp-later" class="link-btn">Pas maintenant</button>
+            <button id="btn-envies" class="link-btn">Mes envies pour plus tard</button>
+          </div>
+        `}
       </div>
     `}
 
@@ -366,22 +461,54 @@ export async function renderAccueil(container, { navigate }) {
               <button type="button" class="chip ${composer.tag === t.id ? 'selected' : ''}" data-note-tag="${t.id}" aria-pressed="${composer.tag === t.id}">${esc(t.label)}</button>
             `).join('')}
           </div>` : ''}
-        <textarea id="daily-note-text" class="text-input" rows="4" placeholder="${esc(kind ? kind.hint : 'Écris ce que tu veux, comme ça vient…')}">${esc(composer.draft || '')}</textarea>
-        <div class="visibility-choice" role="radiogroup" aria-label="Qui pourra le voir">
-          <label><input type="radio" name="vis" value="moi" ${!composer.shared ? 'checked' : ''} /> Garder pour moi</label>
-          <label><input type="radio" name="vis" value="partage" ${composer.shared ? 'checked' : ''} /> Partager avec mon partenaire</label>
-        </div>
-        <p class="helper-note">${composer.shared
-          ? 'Ton partenaire pourra le lire dans Notre histoire. Aucun accusé de lecture, aucune réponse attendue.'
-          : 'Visible par toi seulement, dans Notre histoire. Tu pourras choisir de le partager plus tard.'}</p>
+        <textarea id="daily-note-text" class="text-input" rows="4" placeholder="${esc(hasMedia ? 'Quelques mots pour accompagner (facultatif)…' : kind ? kind.hint : 'Écris ce que tu veux, comme ça vient…')}">${esc(composer.draft || '')}</textarea>
+
+        ${linked ? `
+          <div class="media-block">
+            ${composer.photo ? `
+              <div class="media-preview">
+                <img src="${composer.photo.url}" alt="Photo choisie" class="share-photo" />
+                <button type="button" class="link-btn" id="btn-photo-remove">Retirer la photo</button>
+              </div>` : ''}
+            ${composer.recording ? `
+              <div class="rec-live" role="status">
+                <span class="rec-dot" aria-hidden="true"></span>
+                <span><span id="rec-time">0:00</span> / ${fmtDur(MAX_VOICE_SECONDS)}</span>
+                <button type="button" class="btn btn-primary" id="btn-rec-stop">Arrêter</button>
+                <button type="button" class="link-btn" id="btn-rec-cancel">Annuler</button>
+              </div>` : composer.audio ? `
+              <div class="media-preview">
+                <audio controls src="${composer.audio.url}"></audio>
+                <span class="helper-note">${fmtDur(composer.audio.seconds)}</span>
+                <button type="button" class="link-btn" id="btn-audio-redo">Refaire</button>
+                <button type="button" class="link-btn" id="btn-audio-remove">Retirer</button>
+              </div>` : ''}
+            ${!composer.photo || (!composer.audio && !composer.recording) ? `
+              <div class="btn-row media-row">
+                ${!composer.photo ? `<button type="button" class="btn media-btn${composer.focus === 'photo' ? ' is-focus' : ''}" id="btn-add-photo">${svgIcon('photo')} Photo</button>` : ''}
+                ${!composer.audio && !composer.recording && voiceSupported() ? `<button type="button" class="btn media-btn${composer.focus === 'vocal' ? ' is-focus' : ''}" id="btn-rec">${svgIcon('vocal')} Vocal <span class="helper-note">(3 min max)</span></button>` : ''}
+              </div>` : ''}
+          </div>` : ''}
+
+        ${hasMedia || composer.recording ? `
+          <p class="helper-note">Les photos et les vocaux sont partagés avec ${esc(partner?.name || 'ton partenaire')} et rangés dans Notre histoire. Aucune réponse attendue.${composer.photo ? ' Partage seulement une photo où chaque personne visible serait d’accord.' : ''}</p>
+        ` : `
+          <div class="visibility-choice" role="radiogroup" aria-label="Qui pourra le voir">
+            <label><input type="radio" name="vis" value="moi" ${!composer.shared ? 'checked' : ''} /> Garder pour moi</label>
+            <label><input type="radio" name="vis" value="partage" ${composer.shared ? 'checked' : ''} /> Partager avec mon partenaire</label>
+          </div>
+          <p class="helper-note">${composer.shared
+            ? 'Ton partenaire pourra le lire dans Notre histoire. Aucun accusé de lecture, aucune réponse attendue.'
+            : 'Visible par toi seulement, dans Notre histoire. Tu pourras choisir de le partager plus tard.'}</p>
+        `}
         <div class="btn-row">
-          <button id="btn-save-daily-note" class="btn btn-primary">${composer.shared ? 'Partager' : 'Garder'}</button>
+          <button id="btn-save-daily-note" class="btn btn-primary" ${composer.recording ? 'disabled' : ''}>${hasMedia || composer.shared ? 'Partager' : 'Garder'}</button>
           <button id="btn-cancel-note" class="btn">Annuler</button>
         </div>
       `}
     </div>
 
-    <h3 class="section-heading">Tes intentions</h3>
+    <h3 class="section-heading">Cultiver notre lien</h3>
     <div class="intent-grid">
       <button class="intent-tile intent-sage intent-tile-img" data-go="univers">
         <img src="${IMG}/jardin-bouquet.webp" alt="" class="intent-thumb" />
@@ -444,20 +571,37 @@ export async function renderAccueil(container, { navigate }) {
     rerender();
   });
 
-  /* ----- Nouveauté ----- */
-  $('#btn-open-partner-news')?.addEventListener('click', () => {
-    saveJSON(PARTNER_SEEN_KEY, { ts: partnerNews.item.ts || Date.now() });
-    setSouvenirsCategory(PARTNER_KIND[partnerNews.item.kind]?.histoire || 'tous');
-    navigate('souvenirs');
-  });
-  $('#btn-open-news')?.addEventListener('click', () => {
-    saveJSON(NEWS_SEEN_KEY, { date: todayFr(), id: news.id });
-    focusEnvelope(news.id);
+  /* ----- Nouveautés ----- */
+  container.querySelectorAll('[data-inv-yes],[data-inv-later]').forEach((btn) => btn.addEventListener('click', async () => {
+    const yes = !!btn.dataset.invYes;
+    btn.disabled = true;
+    try {
+      await answerInvite(btn.dataset.invYes || btn.dataset.invLater, yes ? 'oui' : 'plus_tard');
+      toast(yes ? 'Avec plaisir, c’est noté ♥' : 'C’est noté. Aucune pression.');
+    } catch { toast('La réponse n’a pas pu être envoyée. Réessaie dans un moment.'); btn.disabled = false; }
+  }));
+  container.querySelectorAll('[data-news-env]').forEach((btn) => btn.addEventListener('click', () => {
+    focusEnvelope(btn.dataset.newsEnv);
     navigate('enveloppes');
-  });
+  }));
+  container.querySelectorAll('[data-news-go]').forEach((btn) => btn.addEventListener('click', () => {
+    setSouvenirsCategory(btn.dataset.newsGo);
+    navigate('souvenirs');
+  }));
+  container.querySelectorAll('[data-news-meteo]').forEach((btn) => btn.addEventListener('click', () => {
+    markSeen({ [btn.dataset.newsMeteo]: Number(btn.dataset.ts) });
+    rerender();
+  }));
 
   /* ----- Inspiration ----- */
-  $('#btn-insp-go')?.addEventListener('click', () => runInspiration(insp));
+  $('#btn-insp-go')?.addEventListener('click', () => {
+    if (modes.length === 1) return runMode(insp, modes[0]);
+    chooserFor = insp.id;
+    tempted = null;
+    rerender();
+  });
+  container.querySelectorAll('[data-mode]').forEach((btn) => btn.addEventListener('click', () => runMode(insp, btn.dataset.mode)));
+  $('#btn-choice-back')?.addEventListener('click', () => { chooserFor = null; rerender(); });
   $('#btn-insp-save')?.addEventListener('click', () => {
     if (isBookmarked(insp.id)) {
       removeBookmark(insp.id);
@@ -469,58 +613,66 @@ export async function renderAccueil(container, { navigate }) {
     rerender();
   });
   $('#btn-insp-other')?.addEventListener('click', async () => {
-    temptedId = null;
+    tempted = null; chooserFor = null;
     await nextInspiration({ needs: meteo.needs, currentId: insp.id });
     rerender();
   });
-  $('#btn-insp-later')?.addEventListener('click', () => { setTodayHidden(true); temptedId = null; rerender(); });
+  $('#btn-insp-later')?.addEventListener('click', () => { setTodayHidden(true); tempted = null; chooserFor = null; rerender(); });
   $('#btn-insp-show')?.addEventListener('click', () => { setTodayHidden(false); rerender(); });
   $('#btn-envies')?.addEventListener('click', () => openEnvies(rerender));
 
-  function openComposer({ kind = null, prompt = null } = {}) {
-    composer = { open: true, kind, tag: null, prompt, shared: false, draft: '' };
+  function openComposer(opts = {}) {
+    stopRecording(true);
+    composer = freshComposer(opts);
     confirmation = null;
+    chooserFor = null;
     rerender();
     requestAnimationFrame(() => {
-      $('#share-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      $('#daily-note-text')?.focus({ preventScroll: true });
+      document.querySelector('#share-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (!opts.focus) document.querySelector('#daily-note-text')?.focus({ preventScroll: true });
     });
   }
 
-  function runInspiration(item) {
-    const [type, target] = item.action.split(':');
-    if (type === 'share') return openComposer({ kind: target, prompt: item.text });
-    if (type === 'reflection') return openComposer({ kind: 'journee', prompt: item.text });
-    if (type === 'meteo') {
-      meteoOpen = true; rerender();
-      requestAnimationFrame(() => $('#meteo-editor')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  function runMode(item, mode) {
+    // Classement proposé; « libre » = Écrire librement (la personne peut toujours en choisir un).
+    const shareKind = ['aime', 'journee', 'garder'].includes(item.shareKind) ? item.shareKind : null;
+    if (mode === 'vive' || mode === 'moment') { tempted = { id: item.id, mode }; chooserFor = null; return rerender(); }
+    // Rien n'est envoyé : le brouillon reste privé et le partage est un choix explicite.
+    if (mode === 'ecrit') return openComposer({ kind: shareKind, prompt: item.text, shared: false });
+    if (mode === 'vocal') return openComposer({ kind: shareKind, prompt: item.text, shared: true, focus: 'vocal' });
+    if (mode === 'photo') {
+      // L'appareil photo ou la galerie s'ouvre tout de suite, dans le même geste.
+      pickPhoto((photo) => { composer.photo = photo; rerender(); });
+      return openComposer({ kind: shareKind, prompt: item.text, shared: true, focus: 'photo' });
+    }
+    if (mode === 'reflexion') return openComposer({ kind: null, prompt: item.text, shared: false });
+    if (mode === 'meteo') {
+      chooserFor = null; meteoOpen = true; rerender();
+      requestAnimationFrame(() => document.querySelector('#meteo-editor')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
       return;
     }
-    if (type === 'univers') { if (target) setUniversIntent(target); return navigate('univers'); }
-    if (type === 'histoire') { setSouvenirsCategory(target || 'tous'); return navigate('souvenirs'); }
-    if (type === 'envelope') {
-      return loadData('enveloppes').then((all) => {
-        const answers = loadJSON(ANSWERS_STORAGE_KEY, {});
-        const pool = all.filter((e) => e.status !== 'draft' && e.ambiance === target);
-        const env = pool.find((e) => !answers[e.id]) || pool[0];
-        if (env) focusEnvelope(env.id);
-        navigate('enveloppes');
-      });
+    if (mode === 'univers') { chooserFor = null; setUniversIntent(item.univers === 'besoins' ? 'besoins' : undefined); return navigate('univers'); }
+    if (mode === 'inviter') return openInvite(item, rerender);
+    if (mode === 'enveloppe') {
+      chooserFor = null;
+      // Enveloppe suggérée par l'appli : la question de la banque. Sinon : la question de l'inspiration elle-même.
+      if (item.envId) focusEnvelope(item.envId);
+      else if (item.envelopeText) focusEnvelope({ inspirationId: item.id, text: item.envelopeText });
+      return navigate('enveloppes');
     }
-    // Idée à vivre hors de l'appli : on n'enregistre rien, on ne coche rien.
-    temptedId = item.id;
+    tempted = { id: item.id, mode: 'moment' };
     rerender();
   }
 
   /* ----- Partage ----- */
   const keepDraft = () => { if (composer.open) composer.draft = $('#daily-note-text')?.value || ''; };
 
-  $('#btn-open-note')?.addEventListener('click', () => openComposer());
+  $('#btn-open-note')?.addEventListener('click', () => openComposer({ shared: false }));
   $('#btn-see-histoire')?.addEventListener('click', () => {
     setSouvenirsCategory(SHARE_KINDS.find((k) => k.id === confirmation?.kind)?.histoire || 'mots');
     navigate('souvenirs');
   });
-  $('#btn-cancel-note')?.addEventListener('click', () => { composer = { open: false }; rerender(); });
+  $('#btn-cancel-note')?.addEventListener('click', () => { stopRecording(true); composer = { open: false }; rerender(); });
   $('#btn-drop-prompt')?.addEventListener('click', () => { keepDraft(); composer.prompt = null; rerender(); });
   container.querySelectorAll('[data-kind]').forEach((btn) => btn.addEventListener('click', () => {
     keepDraft(); composer.kind = btn.dataset.kind || null; rerender();
@@ -532,24 +684,86 @@ export async function renderAccueil(container, { navigate }) {
     keepDraft(); composer.shared = r.value === 'partage' && r.checked; rerender();
   }));
 
-  $('#btn-save-daily-note')?.addEventListener('click', () => {
-    const text = $('#daily-note-text')?.value?.trim();
-    if (!text) { $('#daily-note-text')?.focus(); toast('Écris quelques mots d’abord.'); return; }
-    const shared = !!composer.shared;
-    const stamp = { date: todayFr(), shared };
+  // Photo
+  $('#btn-add-photo')?.addEventListener('click', () => {
+    keepDraft();
+    pickPhoto((photo) => { composer.photo = photo; rerender(); });
+  });
+  $('#btn-photo-remove')?.addEventListener('click', () => { keepDraft(); composer.photo = null; rerender(); });
+
+  // Vocal
+  const startRecording = async () => {
+    keepDraft();
+    recorder = createRecorder({
+      onTick: (s) => { const el = document.querySelector('#rec-time'); if (el) el.textContent = fmtDur(s); },
+      onAutoStop: (r) => { finishRecording(r); toast('Trois minutes : l’enregistrement s’est arrêté.'); }
+    });
+    try {
+      await recorder.start();
+      composer.recording = true;
+      composer.audio = null;
+      rerender();
+    } catch {
+      recorder = null;
+      toast('Le micro n’est pas accessible. Vérifie l’autorisation du micro pour cette appli.');
+    }
+  };
+  function finishRecording(r) {
+    recorder = null;
+    composer.recording = false;
+    if (r?.blob?.size) composer.audio = { blob: r.blob, seconds: r.seconds, url: URL.createObjectURL(r.blob) };
+    rerender();
+  }
+  $('#btn-rec')?.addEventListener('click', startRecording);
+  $('#btn-audio-redo')?.addEventListener('click', startRecording);
+  $('#btn-rec-stop')?.addEventListener('click', async () => { keepDraft(); finishRecording(await recorder?.stop()); });
+  $('#btn-rec-cancel')?.addEventListener('click', () => { keepDraft(); stopRecording(true); rerender(); });
+  $('#btn-audio-remove')?.addEventListener('click', () => { keepDraft(); composer.audio = null; rerender(); });
+
+  $('#btn-save-daily-note')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const text = $('#daily-note-text')?.value?.trim() || '';
+    const withMedia = !!(composer.photo || composer.audio);
+    if (!text && !withMedia) { $('#daily-note-text')?.focus(); toast('Écris quelques mots d’abord.'); return; }
+    const shared = withMedia ? true : !!composer.shared;
+    const prefix = composer.kind === 'aime' ? 'grat' : composer.kind === 'garder' ? 'story' : 'note';
+    const id = `${prefix}-${Date.now()}`;
+    const media = {};
+    if (withMedia) {
+      keepDraft();
+      btn.disabled = true;
+      btn.textContent = 'Envoi…';
+      try {
+        if (composer.photo) {
+          const r = await uploadMedia(composer.photo.blob, { kind: 'photo', itemId: id });
+          media.photoUrl = r.url; media.photoPath = r.path;
+        }
+        if (composer.audio) {
+          const r = await uploadMedia(composer.audio.blob, { kind: 'vocal', itemId: id });
+          media.audioUrl = r.url; media.audioPath = r.path; media.audioDur = composer.audio.seconds;
+        }
+      } catch (err) {
+        console.warn(err);
+        toast('L’envoi n’a pas fonctionné. Vérifie ta connexion et réessaie.', { duration: 5000 });
+        btn.disabled = false;
+        btn.textContent = 'Partager';
+        return;
+      }
+    }
+    const stamp = { date: todayFr(), shared, ...media };
     if (composer.kind === 'aime') {
       const list = loadGratitudes();
-      list.unshift({ id: 'grat-' + Date.now(), text, ...stamp });
+      list.unshift({ id, text, ...stamp });
       saveGratitudes(list);
     } else if (composer.kind === 'garder') {
       const list = loadJSON(STORIES_KEY, []);
-      list.unshift({ id: 'story-' + Date.now(), text, ...stamp });
+      list.unshift({ id, text, ...stamp });
       saveJSON(STORIES_KEY, list);
     } else {
       const tagLabel = NOTE_TAGS.find((t) => t.id === composer.tag)?.label
         || (composer.kind === 'journee' ? 'Un morceau de ma journée' : 'Juste comme ça');
       const notes = loadJSON(DAILY_NOTES_KEY, []);
-      notes.unshift({ id: 'note-' + Date.now(), tag: tagLabel, text, ...stamp, hearted: false, reply: '' });
+      notes.unshift({ id, tag: tagLabel, text, ...stamp, hearted: false, reply: '' });
       saveJSON(DAILY_NOTES_KEY, notes);
     }
     confirmation = { kind: composer.kind || 'journee', shared };
@@ -557,7 +771,12 @@ export async function renderAccueil(container, { navigate }) {
     rerender();
   });
 
-  /* ----- Intentions ----- */
+  // Si on arrive par « Avec ma voix », le bouton Vocal est mis en avant.
+  if (composer.open && composer.focus) {
+    requestAnimationFrame(() => document.querySelector(composer.focus === 'vocal' ? '#btn-rec' : '#btn-add-photo')?.focus({ preventScroll: true }));
+  }
+
+  /* ----- Cultiver notre lien ----- */
   container.querySelectorAll('[data-go]').forEach((el) => el.addEventListener('click', () => {
     if (el.dataset.go === 'inspiration') {
       $('#inspiration-card, .inspiration-quiet')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -565,6 +784,63 @@ export async function renderAccueil(container, { navigate }) {
     }
     navigate(el.dataset.go);
   }));
+}
+
+function stopRecording(discard) {
+  if (recorder) { discard ? recorder.cancel() : recorder.stop(); recorder = null; }
+  if (composer.open) composer.recording = false;
+}
+
+/* ---------- Inviter à un moment à deux ---------- */
+const WHEN_OPTIONS = ['Maintenant', 'Ce soir', 'Cette fin de semaine', 'Quand ça te va'];
+
+function openInvite(item, rerender) {
+  document.querySelector('.sheet-backdrop')?.remove();
+  const partner = getPartner();
+  let when = 'Quand ça te va';
+  const wrap = document.createElement('div');
+  wrap.className = 'sheet-backdrop';
+  const draw = () => {
+    wrap.innerHTML = `
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="Proposer un moment à deux">
+        <div class="card-kicker">Un moment à deux</div>
+        <h2 class="card-title">${esc(item.title)}</h2>
+        <p class="card-text">${esc(item.text)}</p>
+        <label class="field-label">Quand?</label>
+        <div class="chips-wrap">
+          ${WHEN_OPTIONS.map((w) => `<button type="button" class="chip ${w === when ? 'selected' : ''}" data-when="${esc(w)}" aria-pressed="${w === when}">${esc(w)}</button>`).join('')}
+        </div>
+        <label class="field-label" for="invite-note">Un petit mot <span class="helper-note">(facultatif)</span></label>
+        <input id="invite-note" class="text-input" type="text" maxlength="300" placeholder="Ex. Ça me ferait plaisir de prendre ce moment avec toi." />
+        <p class="helper-note">${esc(partner?.name || 'Ton partenaire')} pourra répondre « Avec plaisir » ou « Une autre fois ». Aucune obligation.</p>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-primary" id="btn-send-invite">Envoyer l’invitation</button>
+          <button class="btn" id="btn-cancel-invite">Annuler</button>
+        </div>
+      </div>`;
+    const note = wrap.querySelector('#invite-note');
+    wrap.querySelectorAll('[data-when]').forEach((b) => b.addEventListener('click', () => {
+      const keep = note.value; when = b.dataset.when; draw(); wrap.querySelector('#invite-note').value = keep;
+    }));
+    wrap.querySelector('#btn-cancel-invite').addEventListener('click', () => wrap.remove());
+    wrap.querySelector('#btn-send-invite').addEventListener('click', async (e) => {
+      e.currentTarget.disabled = true;
+      try {
+        await sendInvite({ inspirationId: item.id, title: item.title, text: item.text, when, note: wrap.querySelector('#invite-note').value.trim() });
+        wrap.remove();
+        chooserFor = null;
+        tempted = null;
+        toast(`Invitation envoyée à ${partner?.name || 'ton partenaire'} ♥`);
+        rerender();
+      } catch {
+        e.currentTarget.disabled = false;
+        toast('L’invitation n’a pas pu partir. Réessaie dans un moment.');
+      }
+    });
+  };
+  draw();
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
+  document.body.appendChild(wrap);
 }
 
 /* ---------- Mes envies pour plus tard : liste privée, sans échéance ni compteur ---------- */
@@ -605,7 +881,7 @@ async function openEnvies(rerender) {
   }));
   wrap.querySelectorAll('[data-envie-open]').forEach((btn) => btn.addEventListener('click', () => {
     showInspiration(btn.dataset.envieOpen);
-    temptedId = null;
+    tempted = null; chooserFor = null;
     close(); rerender();
     requestAnimationFrame(() => document.querySelector('#inspiration-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
   }));

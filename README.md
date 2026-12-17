@@ -1,4 +1,4 @@
-# Nous deux — v14 (synchronisée)
+# Nous deux — v15
 
 Application web (PWA) en HTML/CSS/JS, sans étape de compilation.
 
@@ -77,3 +77,18 @@ Données gardées sur l'appareil (préfixe `nous_deux_`) : `meteo`, `inspiration
 - Idée du jour : `IDEA_ART` dans `js/accueil.js` associe chaque famille d'idée à une image (purement décorative, n'influence pas le choix de l'idée).
 - Mise en page : bloc « Accueil illustré » à la fin de `css/components.css` (taille de l'arbre, des grands dessins, de la météo).
 - Une image introuvable est masquée automatiquement; le texte et les boutons restent utilisables.
+
+## v15
+- `js/nouveautes.js` : carte Nouveauté calculée uniquement depuis Firebase (invitation, enveloppe reçue, enveloppe dévoilée, mot doux, partage, météo). « Vu » gardé dans `nous_deux_vus` (privé, synchronisé). Sans partenaire relié : aucune nouveauté.
+- Les enveloppes suggérées par l'appli sont dans les inspirations (`ENV:` dans `js/suggestions.js`), plus dans les nouveautés.
+- `data/realisations.json` : titre propre, suites de « Ça me tente » (`modes`) et rangement (`kind`) pour chacune des 140 inspirations. Les textes d'origine ne changent pas.
+- `js/media.js` : photo réduite à 1600 px, vocal de 3 min max; envoi dans Storage `couples/{code}/media/{auteur}/`.
+- `js/enveloppes.js` : enveloppes à deux (`couples/{code}/envelopes/{id}` + `answers/{uid}`); sans partenaire relié, réponses privées comme avant.
+- Invitations : `couples/{code}/invites/{id}`, réponse « Avec plaisir » / « Une autre fois ».
+- Fonctions : `notifyPartner`, `notifyEnvelope`, `notifyInvite`.
+- Relecture des 140 inspirations (17 déc.) intégrée dans `data/realisations.json` : titres finaux, suites (`modes`), classement (`kind`, `libre` = Écrire librement), question d'enveloppe propre à l'inspiration (`envelopeText`), notes de vigilance (`note`).
+  - Les 10 textes révisés sont dans `proposedText` et **ne s'affichent pas** tant que `USE_PROPOSED_TEXTS` vaut `false` (haut de `js/suggestions.js`).
+  - Enveloppe depuis une inspiration : la question de l'inspiration elle-même (id `I-<inspiration>-…`), jamais une question tirée au hasard.
+  - Masqué tant que Nos univers ne partage pas les besoins/préférences de l'autre : DECO03, BES01, et la suite « Nos univers » de BES03. Enveloppe masquée pour COMP05 et G076 (pas de jeu de devinettes).
+  - « Par écrit » ouvre le partage en privé : le partage reste un choix explicite.
+  - Profil → case « inspirations liées à la vie de famille » : sans elle, GRAT04, MOM05, HIST05, REVE05 ne sont pas proposées.

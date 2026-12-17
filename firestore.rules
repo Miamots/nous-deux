@@ -8,6 +8,10 @@ service cloud.firestore {
     function coupleOf(cid) { return get(/databases/$(database)/documents/couples/$(cid)).data; }
     function isMember(cid) { return signedIn() && me() in coupleOf(cid).members; }
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    // Dans une carte { uid: true }, seule ma propre case peut changer.
+    function onlyMyKey(field) {
+      return request.resource.data.get(field, {}).diff(resource.data.get(field, {})).affectedKeys().hasOnly([me()]);
+    }
 
     // ---- Mon profil, mes données personnelles, mes appareils : moi seul·e ----
     match /users/{uid} {
@@ -19,7 +23,6 @@ service cloud.firestore {
 
     // ---- Le couple : le code d'invitation EST l'identifiant (8 caractères) ----
     match /couples/{cid} {
-      // Connaître le code permet de lire le couple (pour le rejoindre). Aucune liste possible.
       allow get: if signedIn();
       allow list: if false;
 
@@ -29,7 +32,6 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['members', 'names', 'createdAt']);
 
       allow update: if signedIn() && (
-        // Rejoindre : une seule place libre, on s'ajoute soi-même et rien d'autre.
         (
           resource.data.members.size() == 1
           && !(me() in resource.data.members)
@@ -37,7 +39,6 @@ service cloud.firestore {
           && changed().hasOnly(['members', 'names'])
         )
         ||
-        // Membre : changer son prénom seulement.
         (
           me() in resource.data.members
           && changed().hasOnly(['names'])
@@ -45,7 +46,7 @@ service cloud.firestore {
       );
       allow delete: if false;
 
-      // ---- Le fil commun : seulement ce que chacun a choisi de partager ----
+      // ---- Fil commun : seulement ce que chacun a choisi de partager ----
       match /feed/{itemId} {
         allow read: if isMember(cid);
 
@@ -56,7 +57,6 @@ service cloud.firestore {
           && request.resource.data.get('note', '').size() <= 1000;
 
         allow update: if isMember(cid) && (
-          // L'auteur modifie son contenu (jamais la réaction de l'autre).
           (
             resource.data.author == me()
             && request.resource.data.author == me()
@@ -65,7 +65,6 @@ service cloud.firestore {
             && request.resource.data.get('note', '').size() <= 1000
           )
           ||
-          // Le partenaire ajoute seulement un cœur ou une réponse.
           (
             resource.data.author != me()
             && changed().hasOnly(['partnerHeart', 'partnerReply', 'partnerReplyAt'])
@@ -74,6 +73,65 @@ service cloud.firestore {
         );
 
         allow delete: if isMember(cid) && resource.data.author == me();
+      }
+
+      // ---- Enveloppes à deux ----
+      // Le document ne contient jamais les réponses : seulement qui a répondu, qui est prêt, et si c'est dévoilé.
+      match /envelopes/{eid} {
+        function answerExists(uid) {
+          return exists(/databases/$(database)/documents/couples/$(cid)/envelopes/$(eid)/answers/$(uid));
+        }
+        function readyAndAnswered() {
+          let m = coupleOf(cid).members;
+          return m.size() == 2
+            && request.resource.data.ready.get(m[0], false) == true
+            && request.resource.data.ready.get(m[1], false) == true
+            && answerExists(m[0]) && answerExists(m[1]);
+        }
+
+        allow read: if isMember(cid);
+
+        allow create: if isMember(cid)
+          && request.resource.data.from == me()
+          && request.resource.data.revealed == false
+          && request.resource.data.answered == {}
+          && request.resource.data.ready == {};
+
+        allow update: if isMember(cid)
+          && !changed().hasAny(['envId', 'text', 'ambiance', 'inspirationId', 'from', 'fromName', 'createdAt'])
+          && onlyMyKey('answered') && onlyMyKey('ready')
+          && (
+            request.resource.data.revealed == resource.data.revealed
+            || (resource.data.revealed == false && request.resource.data.revealed == true && readyAndAnswered())
+          );
+
+        allow delete: if false;
+
+        // Ma réponse : moi seul·e la lis et l'écris, jusqu'au dévoilement. Ensuite, les deux la lisent; plus personne ne la change.
+        match /answers/{uid} {
+          function env() { return get(/databases/$(database)/documents/couples/$(cid)/envelopes/$(eid)).data; }
+          allow read: if isMember(cid) && (me() == uid || env().revealed == true);
+          allow create, update: if isMember(cid) && me() == uid
+            && env().revealed == false
+            && request.resource.data.text is string
+            && request.resource.data.text.size() <= 4000;
+          allow delete: if false;
+        }
+      }
+
+      // ---- Invitations « moment à deux » ----
+      match /invites/{iid} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid)
+          && request.resource.data.from == me()
+          && request.resource.data.to != me()
+          && request.resource.data.status == 'pending';
+        // Celui ou celle qui reçoit répond; rien d'autre ne change.
+        allow update: if isMember(cid)
+          && resource.data.to == me()
+          && changed().hasOnly(['status', 'answeredAt'])
+          && request.resource.data.status in ['oui', 'plus_tard'];
+        allow delete: if isMember(cid) && resource.data.from == me();
       }
     }
   }

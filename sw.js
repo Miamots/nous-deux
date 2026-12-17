@@ -10,7 +10,7 @@
  * Après une modification, il suffit de recharger la page.
  * Pour forcer aussi le renouvellement des images, augmentez VERSION.
  */
-const VERSION = '2026-12-17.7';
+const VERSION = '2026-12-17.9';
 const CODE_CACHE = `nous-deux-code-${VERSION}`;
 const MEDIA_CACHE = `nous-deux-media-${VERSION}`;
 
@@ -25,6 +25,8 @@ const PRECACHE = [
   './js/auth.js',
   './js/sync.js',
   './js/compte.js',
+  './js/nouveautes.js',
+  './js/media.js',
   './js/utils.js',
   './js/accueil.js',
   './js/quiz.js',
@@ -42,6 +44,7 @@ const PRECACHE = [
   './data/activites.json',
   './data/photos.json',
   './data/inspirations.json',
+  './data/realisations.json',
   './assets/illustrations/menu/aujourdhui.svg',
   './assets/illustrations/menu/nos-univers.svg',
   './assets/illustrations/menu/enveloppes.svg',

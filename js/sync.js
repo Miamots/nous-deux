@@ -21,7 +21,7 @@ const P = 'nous_deux_';
 /* Données personnelles recopiées sur tes autres appareils (jamais vues par le partenaire). */
 const PRIVATE_KEYS = [
   'meteo', 'daily_notes', 'stories', 'gratitudes', 'enveloppes_reponses',
-  'envies', 'quiz', 'essential_needs'
+  'envies', 'quiz', 'essential_needs', 'vus', 'contexte'
 ];
 /* Clés dont certains éléments peuvent être partagés avec le partenaire. */
 const SHARED_SOURCES = ['meteo', 'daily_notes', 'stories', 'gratitudes'];
@@ -39,6 +39,8 @@ const state = {
   couple: null,      // { members, names }
   feed: new Map(),   // id → document du fil commun
   feedLoaded: false,
+  envelopes: new Map(), // id d'enveloppe → échange à deux (sans les réponses)
+  invites: new Map(),   // invitations « moment à deux »
   push: 'off',       // off | on | denied | unsupported | busy
   error: null
 };
@@ -105,6 +107,7 @@ function stopListeners() {
 function stopCoupleListeners() {
   coupleUnsubs.forEach((u) => u()); coupleUnsubs = [];
   state.couple = null; state.feedLoaded = false;
+  state.envelopes = new Map(); state.invites = new Map();
 }
 
 async function handleUser(user) {
@@ -251,6 +254,22 @@ function listenFeed(coupleId) {
     if (first) schedulePublish();
     if (!snap.metadata.hasPendingWrites) emit('data');
   }, report));
+  coupleUnsubs.push(F.onSnapshot(F.collection(db, 'couples', coupleId, 'envelopes'), (snap) => {
+    state.envelopes = new Map(snap.docs.map((d) => [d.id, { ...d.data(), id: d.id }]));
+    // Les deux ont répondu et sont prêts, mais personne n'a encore ouvert : on ouvre (cas de clics simultanés).
+    const p = getPartner();
+    state.envelopes.forEach((e) => {
+      const both = (m) => p && m?.[state.user.uid] && m?.[p.uid];
+      if (!e.revealed && both(e.answered) && both(e.ready)) {
+        F.updateDoc(envRef(e.id), { revealed: true, revealedAt: Date.now() }).catch(() => {});
+      }
+    });
+    if (!snap.metadata.hasPendingWrites) emit('data');
+  }, report));
+  coupleUnsubs.push(F.onSnapshot(F.collection(db, 'couples', coupleId, 'invites'), (snap) => {
+    state.invites = new Map(snap.docs.map((d) => [d.id, { ...d.data(), id: d.id }]));
+    if (!snap.metadata.hasPendingWrites) emit('data');
+  }, report));
 }
 
 /** Ce que je partage actuellement, d'après mes données locales. */
@@ -268,10 +287,12 @@ function desiredFeed() {
     });
   }
   const add = (kind, list) => (Array.isArray(list) ? list : []).forEach((it) => {
-    if (!it?.shared || !it.id || !it.text || it.id === 'grat-demo-1') return;
+    if (!it?.shared || !it.id || it.id === 'grat-demo-1') return;
+    if (!it.text && !it.photoUrl && !it.audioUrl) return;
     out.set(`${uid}_${it.id}`, {
-      kind, localId: it.id, text: String(it.text).slice(0, 4000),
-      tag: it.tag || '', date: it.date || '', ts: idTs(it.id) || Date.now()
+      kind, localId: it.id, text: String(it.text || '').slice(0, 4000),
+      tag: it.tag || '', date: it.date || '', ts: idTs(it.id) || Date.now(),
+      photoUrl: it.photoUrl || '', audioUrl: it.audioUrl || '', audioDur: it.audioDur || 0
     });
   });
   add('note', readLocal(P + 'daily_notes'));
@@ -280,7 +301,7 @@ function desiredFeed() {
   return out;
 }
 
-const CONTENT_FIELDS = ['kind', 'text', 'tag', 'date', 'weathers', 'needs', 'note'];
+const CONTENT_FIELDS = ['kind', 'text', 'tag', 'date', 'weathers', 'needs', 'note', 'photoUrl', 'audioUrl'];
 const sameContent = (a, b) => CONTENT_FIELDS.every((f) => JSON.stringify(a?.[f] ?? null) === JSON.stringify(b?.[f] ?? null));
 
 let publishTimer = null;
@@ -470,4 +491,113 @@ export async function unregisterPush() {
   } catch {}
   state.push = 'off';
   emit('status');
+}
+
+/* ---------- Lien actif ---------- */
+export const isLinked = () => !!(state.user && state.couple && getPartner());
+export const myUid = () => state.user?.uid || null;
+
+/* ---------- Photos et vocaux (Firebase Storage) ---------- */
+let S = null;
+async function storage() {
+  if (!S) {
+    const mod = await import(`${SDK}/firebase-storage.js`);
+    S = { mod, st: mod.getStorage(app) };
+  }
+  return S;
+}
+
+/** Envoie une photo ou un vocal; renvoie { url, path }. Seuls les deux membres du couple peuvent le lire. */
+export async function uploadMedia(blob, { kind, itemId }) {
+  if (!isLinked()) throw new Error('Reliez vos comptes pour envoyer une photo ou un vocal.');
+  const { mod, st } = await storage();
+  const type = blob.type || (kind === 'photo' ? 'image/jpeg' : 'audio/webm');
+  const ext = kind === 'photo' ? 'jpg' : (type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm');
+  const path = `couples/${state.coupleId}/media/${state.user.uid}/${itemId}-${kind}.${ext}`;
+  const ref = mod.ref(st, path);
+  await mod.uploadBytes(ref, blob, { contentType: type });
+  return { url: await mod.getDownloadURL(ref), path };
+}
+
+/* ---------- Enveloppes à deux ----------
+ * couples/{code}/envelopes/{id}            : { envId, text, ambiance, from, answered:{uid}, ready:{uid}, revealed }
+ * couples/{code}/envelopes/{id}/answers/{uid} : { text } — lisible par son auteur seulement, jusqu'au dévoilement.
+ */
+export const envelopeExchanges = () => [...state.envelopes.values()];
+export const envelopeExchange = (envId) => state.envelopes.get(envId) || null;
+
+const envRef = (envId) => F.doc(db, 'couples', state.coupleId, 'envelopes', envId);
+const answerRef = (envId, uid) => F.doc(db, 'couples', state.coupleId, 'envelopes', envId, 'answers', uid);
+
+/** Ma réponse (lecture seule de la mienne). */
+export async function myEnvelopeAnswer(envId) {
+  if (!isLinked() || !state.envelopes.has(envId)) return null;
+  try { const s = await F.getDoc(answerRef(envId, state.user.uid)); return s.exists() ? s.data().text : null; } catch { return null; }
+}
+
+/** Les deux réponses, une fois l'enveloppe dévoilée. */
+export async function revealedAnswers(envId) {
+  const ex = state.envelopes.get(envId);
+  if (!ex?.revealed) return null;
+  const p = getPartner();
+  const [mine, theirs] = await Promise.all([state.user.uid, p.uid].map((u) => F.getDoc(answerRef(envId, u)).then((s) => s.data()?.text || '').catch(() => '')));
+  return { mine, theirs };
+}
+
+/** Répondre à une enveloppe (et l'envoyer à l'autre si elle ne l'est pas déjà). */
+export async function answerEnvelope(env, text, { ready }) {
+  if (!isLinked()) throw new Error('Reliez vos comptes pour échanger des enveloppes.');
+  const uid = state.user.uid;
+  const existing = state.envelopes.get(env.id);
+  if (!existing) {
+    await F.setDoc(envRef(env.id), {
+      envId: env.id, text: env.text, ambiance: env.ambiance || '', inspirationId: env.inspirationId || '',
+      from: uid, fromName: state.user.name,
+      createdAt: Date.now(), answered: {}, ready: {}, revealed: false
+    });
+  } else if (existing.revealed) {
+    throw new Error('Cette enveloppe est déjà dévoilée.');
+  }
+  await F.setDoc(answerRef(env.id, uid), { text: String(text).slice(0, 4000), updatedAt: Date.now() });
+  await setEnvelopeState(env.id, { answered: true, ready: !!ready });
+}
+
+/** Je suis prêt·e à dévoiler. Si l'autre l'est aussi et que les deux ont répondu, l'enveloppe s'ouvre. */
+export async function setEnvelopeReady(envId) {
+  await setEnvelopeState(envId, { ready: true });
+}
+
+async function setEnvelopeState(envId, { answered, ready }) {
+  const uid = state.user.uid;
+  const cur = state.envelopes.get(envId) || { answered: {}, ready: {} };
+  const p = getPartner();
+  const patch = {};
+  if (answered) patch[`answered.${uid}`] = true;
+  if (ready) patch[`ready.${uid}`] = true;
+  const nowAnswered = { ...(cur.answered || {}), ...(answered ? { [uid]: true } : {}) };
+  const nowReady = { ...(cur.ready || {}), ...(ready ? { [uid]: true } : {}) };
+  if (p && nowAnswered[uid] && nowAnswered[p.uid] && nowReady[uid] && nowReady[p.uid]) {
+    patch.revealed = true;
+    patch.revealedAt = Date.now();
+  }
+  await F.updateDoc(envRef(envId), patch);
+}
+
+/* ---------- Invitations « moment à deux » ---------- */
+export const invitesList = () => [...state.invites.values()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+export async function sendInvite({ inspirationId = '', title, text = '', when = '', note = '' }) {
+  if (!isLinked()) throw new Error('Reliez vos comptes pour inviter.');
+  const p = getPartner();
+  const id = `inv-${Date.now()}`;
+  await F.setDoc(F.doc(db, 'couples', state.coupleId, 'invites', id), {
+    from: state.user.uid, fromName: state.user.name, to: p.uid,
+    inspirationId, title: String(title).slice(0, 120), text: String(text).slice(0, 500),
+    when: String(when).slice(0, 60), note: String(note).slice(0, 500),
+    status: 'pending', createdAt: Date.now()
+  });
+}
+
+export async function answerInvite(id, status) {
+  await F.updateDoc(F.doc(db, 'couples', state.coupleId, 'invites', id), { status, answeredAt: Date.now() });
 }

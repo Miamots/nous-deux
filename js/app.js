@@ -5,6 +5,7 @@ import { renderSouvenirs } from './souvenirs.js';
 import { renderJardin } from './jardin.js';
 import { initAuth, getCurrentUser } from './auth.js';
 import { accountHTML, bindAccount } from './compte.js';
+import { familyContext, setFamilyContext } from './suggestions.js';
 import { esc, toast, clearToast } from './utils.js';
 
 const mainEl = document.getElementById('main-content');
@@ -97,6 +98,10 @@ function renderSheetBody(wrap) {
   body.innerHTML = `
       <h2 class="card-title">${esc(user.displayName)}</h2>
       <section class="account-section" aria-label="Compte et partenaire">${accountHTML()}</section>
+      <label class="share-toggle" style="margin-top:12px;">
+        <input type="checkbox" id="ctx-parents" ${familyContext() ? 'checked' : ''} />
+        <span>Proposer aussi des inspirations liées à la vie de famille (enfants)</span>
+      </label>
       <p class="helper-note" style="margin-top:12px;">Version : <strong>${esc(swVersion)}</strong></p>
       <div class="btn-row" style="margin-top:12px;">
         <button class="btn" id="btn-check-update">Vérifier les mises à jour</button>
@@ -110,6 +115,7 @@ function renderSheetBody(wrap) {
   const close = () => wrap.remove();
   bindAccount(body.querySelector('.account-section'), () => renderSheetBody(wrap));
   body.querySelector('#btn-close-sheet').addEventListener('click', close);
+  body.querySelector('#ctx-parents').addEventListener('change', (e) => { setFamilyContext(e.target.checked); refreshCurrent(); });
   body.querySelector('#btn-check-update').addEventListener('click', async () => {
     const reg = await swReady;
     try { await reg?.update(); } catch {}

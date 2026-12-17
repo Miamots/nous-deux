@@ -894,3 +894,46 @@ img.img-failed { display: none; }
   margin: 8px 0;
   user-select: all;
 }
+
+/* ---------- v15 : « Ça me tente », photo et vocal, enveloppes à deux ---------- */
+.choice-block { margin-top: 4px; padding-top: 14px; border-top: 1px solid rgba(47, 51, 43, 0.12); }
+.choice-heading { font: 600 1.05rem var(--font-sans); color: var(--text-main); margin: 0 0 12px; }
+.choice-list { display: flex; flex-direction: column; gap: 10px; }
+.choice-option {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  background: #FFFFFF; border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+  padding: 14px 16px; text-align: left; cursor: pointer; color: var(--text-main);
+  font: inherit; min-height: 64px;
+}
+.choice-option:hover, .choice-option:focus-visible { border-color: var(--sage); }
+.choice-icon { flex: 0 0 28px; color: var(--olive); display: inline-flex; }
+.choice-text { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.choice-text strong { font: 600 1.02rem var(--font-sans); }
+.choice-text span { font-size: 0.86rem; color: var(--text-muted); }
+.choice-chev { flex: 0 0 auto; font-size: 1.6rem; line-height: 1; color: var(--text-main); }
+.choice-block .inspiration-links { margin-top: 10px; }
+
+.media-block { margin: 4px 0 8px; }
+.media-row { margin-top: 2px; }
+.media-btn { display: inline-flex; align-items: center; gap: 6px; }
+.media-btn svg { width: 20px; height: 20px; color: var(--olive); }
+.media-btn .helper-note { margin: 0; font-size: 0.72rem; }
+.media-btn.is-focus { border-color: var(--olive); box-shadow: 0 0 0 2px rgba(110, 120, 80, 0.18); }
+.media-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 6px 0 10px; }
+.media-preview audio { max-width: 100%; }
+.share-photo { display: block; width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--radius-md); margin: 4px 0 8px; }
+.share-audio { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; flex-wrap: wrap; }
+.share-audio audio { flex: 1 1 200px; min-width: 0; height: 40px; }
+.rec-live { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.rec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--terracotta); animation: rec-pulse 1.2s ease-in-out infinite; }
+@keyframes rec-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
+
+.news-more { margin: 0 0 10px; }
+.news-card .btn-row { margin-top: 2px; }
+.env-status { color: var(--olive); font-weight: 600; margin-bottom: 8px; }
+.env-answers { display: grid; gap: 10px; margin: 4px 0 12px; }
+.env-answer { background: rgba(255, 255, 255, 0.7); border-radius: var(--radius-md); padding: 10px 12px; }
+.env-answer .card-text { margin: 4px 0 0; }
+.jar-note--new { border: 1px solid var(--ochre); }
+.jar-new { display: inline-block; font: 600 0.68rem var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--olive); margin-bottom: 4px; }

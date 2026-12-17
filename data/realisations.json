@@ -1,0 +1,1216 @@
+{
+ "GRAT01": {
+  "title": "Ces petits gestes invisibles",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "GRAT02": {
+  "title": "Une qualité qui brille",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "GRAT03": {
+  "title": "Un geste qui allège",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "GRAT04": {
+  "title": "Ce que j’admire chez toi",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime",
+  "note": "Uniquement si le contexte parental est pertinent."
+ },
+ "GRAT05": {
+  "title": "Une attention qui touche",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime",
+  "proposedText": "Quelle petite attention t’a fait du bien dernièrement?"
+ },
+ "GRAT06": {
+  "title": "Ce que sa présence apporte",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "DECO01": {
+  "title": "Ce qui lui fait du bien",
+  "modes": [
+   "vive",
+   "enveloppe",
+   "ecrit"
+  ],
+  "kind": "libre",
+  "envelopeText": "Qu’est-ce qui te fait du bien ces temps-ci?",
+  "note": "Si enveloppe : « Qu’est-ce qui te fait du bien ces temps-ci? »"
+ },
+ "DECO02": {
+  "title": "Ce qui l’enthousiasme",
+  "modes": [
+   "vive",
+   "enveloppe",
+   "ecrit"
+  ],
+  "kind": "libre",
+  "envelopeText": "Qu’est-ce qui t’enthousiasme en ce moment, en dehors de notre vie familiale?",
+  "note": "Si enveloppe : « Qu’est-ce qui t’enthousiasme en ce moment, en dehors de notre vie familiale? »"
+ },
+ "DECO03": {
+  "title": "Une préférence à découvrir",
+  "modes": [
+   "univers"
+  ],
+  "kind": "",
+  "needsSharedUnivers": true,
+  "note": "Afficher seulement si une préférence réellement partagée est accessible."
+ },
+ "DECO04": {
+  "title": "Sa soirée idéale",
+  "modes": [
+   "vive",
+   "enveloppe",
+   "ecrit"
+  ],
+  "kind": "libre",
+  "envelopeText": "À quoi ressemblerait ta soirée idéale, ces temps-ci?",
+  "note": "Si enveloppe : « À quoi ressemblerait ta soirée idéale, ces temps-ci? »"
+ },
+ "DECO05": {
+  "title": "Ce qui a changé",
+  "modes": [
+   "reflexion",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "DECO06": {
+  "title": "Comprendre sa réalité",
+  "modes": [
+   "enveloppe",
+   "vive"
+  ],
+  "kind": "",
+  "envelopeText": "Qu’est-ce qui te donne le sentiment que je comprends ta réalité?",
+  "note": "Si enveloppe : « Qu’est-ce qui te donne le sentiment que je comprends ta réalité? »"
+ },
+ "MOM01": {
+  "title": "Un café sans écran",
+  "modes": [
+   "moment",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "MOM02": {
+  "title": "Notre chanson",
+  "modes": [
+   "moment",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "MOM03": {
+  "title": "Côte à côte",
+  "modes": [
+   "moment",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "MOM04": {
+  "title": "Une bouffée d’air",
+  "modes": [
+   "moment",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "MOM05": {
+  "title": "Une collation à deux",
+  "modes": [
+   "moment",
+   "inviter"
+  ],
+  "kind": "",
+  "note": "Uniquement si enfants concernés et contexte adapté."
+ },
+ "MOM06": {
+  "title": "Se retrouver en rentrant",
+  "modes": [
+   "vive",
+   "moment"
+  ],
+  "kind": ""
+ },
+ "COMP01": {
+  "title": "De quoi rire un peu",
+  "modes": [
+   "ecrit",
+   "photo",
+   "vocal"
+  ],
+  "kind": "journee"
+ },
+ "COMP02": {
+  "title": "Notre vieille blague",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "journee"
+ },
+ "COMP03": {
+  "title": "Un souper improbable",
+  "modes": [
+   "vive",
+   "moment"
+  ],
+  "kind": ""
+ },
+ "COMP04": {
+  "title": "La photo qui fait rire",
+  "modes": [
+   "photo",
+   "vive"
+  ],
+  "kind": "garder"
+ },
+ "COMP05": {
+  "title": "Si je te devinais…",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Essayez chacun de deviner la réponse de l’autre à une question légère, juste pour le plaisir.",
+  "note": "Si enveloppe, choisir une question ludique avec consentement. Ne pas prétendre lire les pensées."
+ },
+ "COMP06": {
+  "title": "La bande-son du jour",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "journee"
+ },
+ "BES01": {
+  "title": "Ce qui compte pour toi",
+  "modes": [
+   "univers"
+  ],
+  "kind": "",
+  "univers": "besoins",
+  "needsSharedUnivers": true,
+  "note": "Uniquement si l’autre a volontairement partagé au moins un besoin."
+ },
+ "BES02": {
+  "title": "Ce qui existe déjà",
+  "modes": [
+   "reflexion",
+   "univers"
+  ],
+  "kind": "",
+  "univers": "besoins",
+  "note": "Nourrir un besoin n’est ni une responsabilité ni une dette."
+ },
+ "BES03": {
+  "title": "Son avis compte",
+  "modes": [
+   "reflexion",
+   "univers"
+  ],
+  "kind": "",
+  "univers": "besoins",
+  "needsSharedUnivers": true,
+  "note": "Ouvrir seulement les besoins/préférences réellement partagés."
+ },
+ "BES04": {
+  "title": "Me sentir en confiance",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "BES05": {
+  "title": "Sentir que je compte",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "BES06": {
+  "title": "Un besoin à deux",
+  "modes": [
+   "univers",
+   "vive",
+   "enveloppe"
+  ],
+  "kind": "",
+  "envelopeText": "Comment pourrait-on nourrir un besoin commun, sans s’ajouter une responsabilité?",
+  "univers": "besoins",
+  "note": "Si enveloppe : « Comment pourrait-on nourrir un besoin commun, sans s’ajouter une responsabilité? »"
+ },
+ "PART01": {
+  "title": "Une petite victoire",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal",
+   "photo"
+  ],
+  "kind": "journee"
+ },
+ "PART02": {
+  "title": "Ce qui m’habite",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "journee"
+ },
+ "PART03": {
+  "title": "Une fierté à partager",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal",
+   "photo"
+  ],
+  "kind": "journee"
+ },
+ "PART04": {
+  "title": "Un instant de bien-être",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal",
+   "photo"
+  ],
+  "kind": "journee"
+ },
+ "PART05": {
+  "title": "Ce qui me pèse",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "journee"
+ },
+ "PART06": {
+  "title": "Ma réalité du moment",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "journee"
+ },
+ "SOI01": {
+  "title": "Me retrouver un peu",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "SOI02": {
+  "title": "Nourrir mes besoins",
+  "modes": [
+   "reflexion",
+   "univers"
+  ],
+  "kind": "",
+  "univers": "besoins"
+ },
+ "SOI03": {
+  "title": "Pleinement moi-même",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "SOI04": {
+  "title": "Assouplir une attente",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "SOI05": {
+  "title": "Mon moment pour ralentir",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "SOI06": {
+  "title": "Une douceur pour moi",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "REC01": {
+  "title": "Écoute, solution ou espace?",
+  "modes": [
+   "reflexion",
+   "meteo"
+  ],
+  "kind": ""
+ },
+ "REC02": {
+  "title": "Derrière une frustration",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "REC03": {
+  "title": "Ce que je vis vraiment",
+  "modes": [
+   "reflexion",
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "libre",
+  "note": "Écrit ou vocal : option de partage explicite, sans envoi automatique ni obligation d’en parler."
+ },
+ "REC04": {
+  "title": "Se retrouver à mon rythme",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "REC05": {
+  "title": "Dire ma météo",
+  "modes": [
+   "meteo"
+  ],
+  "kind": ""
+ },
+ "REC06": {
+  "title": "Retrouver mon équilibre",
+  "modes": [
+   "reflexion"
+  ],
+  "kind": ""
+ },
+ "HIST01": {
+  "title": "Un moment ordinaire précieux",
+  "modes": [
+   "photo",
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "garder"
+ },
+ "HIST02": {
+  "title": "Nos débuts",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal",
+   "photo"
+  ],
+  "kind": "garder"
+ },
+ "HIST03": {
+  "title": "Ce qu’on a traversé",
+  "modes": [
+   "reflexion",
+   "vive"
+  ],
+  "kind": "",
+  "note": "À réserver aux envies de réflexion approfondie; ne pas suggérer une discussion si le contexte ne s’y prête pas."
+ },
+ "HIST04": {
+  "title": "Ce qu’on a construit",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal",
+   "photo"
+  ],
+  "kind": "garder"
+ },
+ "HIST05": {
+  "title": "Un rituel à garder",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal",
+   "photo"
+  ],
+  "kind": "garder"
+ },
+ "HIST06": {
+  "title": "Dans dix ans",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "garder"
+ },
+ "REVE01": {
+  "title": "Une journée parfaite",
+  "modes": [
+   "enveloppe",
+   "vive"
+  ],
+  "kind": "",
+  "envelopeText": "À quoi ressemblerait notre journée idéale sans dépenser beaucoup?",
+  "note": "Si enveloppe : « À quoi ressemblerait notre journée idéale sans dépenser beaucoup? »"
+ },
+ "REVE02": {
+  "title": "Une découverte à deux",
+  "modes": [
+   "enveloppe",
+   "vive"
+  ],
+  "kind": "",
+  "envelopeText": "Quelle nouvelle activité aimeriez-vous découvrir ensemble?",
+  "note": "Si enveloppe : reprendre la question de l’inspiration."
+ },
+ "REVE03": {
+  "title": "Un lieu à partager",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal",
+   "photo"
+  ],
+  "kind": "journee"
+ },
+ "REVE04": {
+  "title": "Un rituel à inventer",
+  "modes": [
+   "enveloppe",
+   "vive"
+  ],
+  "kind": "",
+  "envelopeText": "Quel petit rituel aimerais-tu voir naître dans votre couple?",
+  "note": "Si enveloppe : reprendre la question de l’inspiration."
+ },
+ "REVE05": {
+  "title": "Notre prochaine aventure",
+  "modes": [
+   "enveloppe",
+   "vive"
+  ],
+  "kind": "",
+  "envelopeText": "Quelle aventure familiale vous ferait plaisir?",
+  "note": "Contexte familial pertinent; reprendre la question de l’inspiration dans l’enveloppe."
+ },
+ "REVE06": {
+  "title": "Notre quotidien de demain",
+  "modes": [
+   "enveloppe",
+   "vive"
+  ],
+  "kind": "",
+  "envelopeText": "Comment aimeriez-vous que votre quotidien évolue dans les prochaines années?",
+  "note": "Si enveloppe : reprendre la question de l’inspiration."
+ },
+ "G001": {
+  "title": "Une qualité remarquée",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G002": {
+  "title": "Merci pour l’effort discret",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G003": {
+  "title": "Un geste qui compte",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G004": {
+  "title": "J’ai pensé à toi",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G005": {
+  "title": "Une qualité en action",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G006": {
+  "title": "Ta petite victoire",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G007": {
+  "title": "Une présence qui écoute",
+  "modes": [
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G008": {
+  "title": "Un souvenir précieux",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal",
+   "photo"
+  ],
+  "kind": "garder"
+ },
+ "G009": {
+  "title": "Un projet qui compte",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G010": {
+  "title": "Un compliment sincère",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G011": {
+  "title": "Ce que notre lien m’apprend",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G012": {
+  "title": "Écouter l’essentiel",
+  "modes": [
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G013": {
+  "title": "Cette habitude qui me manque",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime"
+ },
+ "G014": {
+  "title": "Cinq minutes sans téléphone",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G015": {
+  "title": "Deux boissons, un moment",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G016": {
+  "title": "Ses curiosités du moment",
+  "modes": [
+   "vive",
+   "enveloppe"
+  ],
+  "kind": "",
+  "envelopeText": "Qu’est-ce qui t’intéresse ces temps-ci?",
+  "note": "Si enveloppe : « Qu’est-ce qui t’intéresse ces temps-ci? »"
+ },
+ "G017": {
+  "title": "Une petite marche",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G018": {
+  "title": "Ensemble, chacun à sa façon",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G019": {
+  "title": "Proposer un moment à deux",
+  "modes": [
+   "inviter",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G020": {
+  "title": "Écouter sans interrompre",
+  "modes": [
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G021": {
+  "title": "Un repas sans logistique",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G022": {
+  "title": "Cuisiner ensemble",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G023": {
+  "title": "Notre petit rituel",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G024": {
+  "title": "Découvrir sa passion",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G025": {
+  "title": "Un rendez-vous tout simple",
+  "modes": [
+   "inviter",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G026": {
+  "title": "Musique côte à côte",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G027": {
+  "title": "Ce que tu retiens",
+  "modes": [
+   "vive",
+   "enveloppe"
+  ],
+  "kind": "",
+  "envelopeText": "Qu’est-ce que tu as envie de retenir de ta journée?",
+  "note": "Si enveloppe : « Qu’est-ce que tu as envie de retenir de ta journée? »"
+ },
+ "G028": {
+  "title": "Prendre les devants",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "note": "Responsabilité déjà convenue; ne pas présenter comme une nouvelle tâche de couple."
+ },
+ "G029": {
+  "title": "Un souci de moins",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "note": "À proposer seulement dans un contexte de soutien souhaité, sans récompenser une tâche."
+ },
+ "G030": {
+  "title": "Deux idées de sortie",
+  "modes": [
+   "inviter",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G031": {
+  "title": "Du temps pour soi",
+  "modes": [
+   "vive",
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G032": {
+  "title": "Accueillir son besoin de calme",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G033": {
+  "title": "Écoute, aide ou espace?",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "libre",
+  "note": "Écrit/vocal : permettre de poser la question librement, sans déduire la réponse de la météo."
+ },
+ "G034": {
+  "title": "Alléger le lendemain",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G035": {
+  "title": "Prendre le relais",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "note": "Préserver le partage convenu des responsabilités; pas de dette."
+ },
+ "G036": {
+  "title": "Un coup de pouce utile",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "libre"
+ },
+ "G037": {
+  "title": "Des idées, si besoin",
+  "modes": [
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G038": {
+  "title": "Alléger notre quotidien",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "note": "Éviter d’en faire une checklist dans Nous deux; suggestion de soutien hors app."
+ },
+ "G039": {
+  "title": "Une pause qui fait du bien",
+  "modes": [
+   "vive",
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G040": {
+  "title": "Un moment sans pression",
+  "modes": [
+   "inviter",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G041": {
+  "title": "Anticiper un petit besoin",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G042": {
+  "title": "Une envie de câlin",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "note": "Consentement du moment obligatoire; aucune préférence n’équivaut à un accord."
+ },
+ "G043": {
+  "title": "Main dans la main",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Propose de lui prendre la main pendant un moment tranquille, si vous en avez envie tous les deux.",
+  "note": "Consentement du moment obligatoire."
+ },
+ "G044": {
+  "title": "Un peu plus près",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Propose de t’installer près de l’autre sur le divan, si cette proximité vous convient.",
+  "note": "Respecter la distance et l’espace de l’autre."
+ },
+ "G045": {
+  "title": "Un massage des épaules",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Offre un massage des épaules, seulement si l’autre en a envie et que ça te tente aussi.",
+  "note": "Consentement explicite et possibilité de changer d’avis."
+ },
+ "G046": {
+  "title": "Le geste qui lui plairait",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "libre",
+  "note": "Une réponse ne vaut pas consentement à un geste futur."
+ },
+ "G047": {
+  "title": "Un baiser tout doux",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Propose un baiser affectueux en passant, si vous en avez envie tous les deux.",
+  "note": "Consentement du moment obligatoire."
+ },
+ "G048": {
+  "title": "La douceur du soir",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Propose un moment calme avant de dormir, à la distance qui vous convient.",
+  "note": "Ne pas présumer que la proximité est physique."
+ },
+ "G049": {
+  "title": "À ton rythme",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Si un geste de proximité a été accepté, vérifie si la pression ou la durée convient toujours à l’autre.",
+  "note": "Uniquement dans le cadre d’un geste librement accepté; possibilité d’arrêter."
+ },
+ "G050": {
+  "title": "Laisser de l’espace",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G051": {
+  "title": "Une tendresse légère",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Propose un geste de tendresse léger, si vous en avez envie tous les deux.",
+  "note": "Consentement du moment obligatoire."
+ },
+ "G052": {
+  "title": "À la bonne distance",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G053": {
+  "title": "Un peu de douceur",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "proposedText": "Prépare une couverture ou un coussin confortable pour l’autre."
+ },
+ "G054": {
+  "title": "Nos besoins du jour",
+  "modes": [
+   "vive",
+   "meteo",
+   "enveloppe"
+  ],
+  "kind": "",
+  "envelopeText": "Qu’est-ce qui te ferait du bien aujourd’hui?",
+  "note": "Si enveloppe : « Qu’est-ce qui te ferait du bien aujourd’hui? »; ne pas révéler de météo privée."
+ },
+ "G055": {
+  "title": "Sa collation préférée",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G056": {
+  "title": "La photo choisie pour toi",
+  "modes": [
+   "photo",
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "garder"
+ },
+ "G057": {
+  "title": "Je m’en souviens",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "libre"
+ },
+ "G058": {
+  "title": "Un mot à découvrir",
+  "modes": [
+   "moment",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "aime",
+  "note": "Toujours avec ses propres mots, pas de génération de mot doux."
+ },
+ "G059": {
+  "title": "Une petite surprise",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G060": {
+  "title": "Une chanson, un souvenir",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "garder",
+  "note": "Partager un lien autorisé, pas d’extrait audio protégé."
+ },
+ "G061": {
+  "title": "Un refuge tranquille",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G062": {
+  "title": "Prendre des nouvelles",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "libre"
+ },
+ "G063": {
+  "title": "Garder sa part",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G064": {
+  "title": "Une tradition à nous",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G065": {
+  "title": "Une anecdote oubliée",
+  "modes": [
+   "photo",
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "garder"
+ },
+ "G066": {
+  "title": "Une trouvaille pour toi",
+  "modes": [
+   "photo",
+   "ecrit"
+  ],
+  "kind": "libre",
+  "note": "Partager un lien/visuel autorisé."
+ },
+ "G067": {
+  "title": "Une petite gâterie",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G068": {
+  "title": "Ce qui me fait rire",
+  "modes": [
+   "ecrit",
+   "photo",
+   "vocal",
+   "vive"
+  ],
+  "kind": "journee"
+ },
+ "G069": {
+  "title": "Un jeu sans enjeu",
+  "modes": [
+   "inviter",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G070": {
+  "title": "Une expérience nouvelle",
+  "modes": [
+   "inviter",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G071": {
+  "title": "Une aventure improvisée",
+  "modes": [
+   "inviter",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G072": {
+  "title": "Nos fous rires des débuts",
+  "modes": [
+   "vive",
+   "ecrit",
+   "vocal"
+  ],
+  "kind": "garder"
+ },
+ "G073": {
+  "title": "Apprends-moi quelque chose",
+  "modes": [
+   "vive",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G074": {
+  "title": "Bouger ensemble",
+  "modes": [
+   "inviter",
+   "vive"
+  ],
+  "kind": ""
+ },
+ "G075": {
+  "title": "Créer avec trois fois rien",
+  "modes": [
+   "moment",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G076": {
+  "title": "Deviner nos réponses",
+  "modes": [
+   "moment"
+  ],
+  "kind": "",
+  "note": "Enveloppe seulement si le parcours permet réellement une question commune; ne pas prétendre prendre en charge les devinettes si ce jeu n’existe pas."
+ },
+ "G077": {
+  "title": "Nos envies pour un jour",
+  "modes": [
+   "vive",
+   "enveloppe",
+   "ecrit"
+  ],
+  "kind": "libre",
+  "envelopeText": "Quelle expérience aimerais-tu vivre un jour, sans engagement?",
+  "note": "Si enveloppe : « Quelle expérience aimerais-tu vivre un jour, sans engagement? »"
+ },
+ "G078": {
+  "title": "Une histoire absurde",
+  "modes": [
+   "moment"
+  ],
+  "kind": ""
+ },
+ "G079": {
+  "title": "Une recette sans pression",
+  "modes": [
+   "moment",
+   "inviter"
+  ],
+  "kind": ""
+ },
+ "G080": {
+  "title": "Notre photo la plus drôle",
+  "modes": [
+   "photo",
+   "vive",
+   "ecrit"
+  ],
+  "kind": "garder",
+  "note": "Accord des personnes représentées avant partage."
+ }
+}

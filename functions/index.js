@@ -8,7 +8,9 @@
  *  - cœur ou réponse sur un partage          → l'auteur est prévenu·e
  * Le texte du partage n'est jamais mis dans la notification (écran verrouillé).
  *
- * À venir (squelette d'origine) : submitEnvelope / revealEnvelope, unlinkCouple, assistantReflect.
+ * notifyEnvelope : enveloppe reçue, réponse de l'autre, enveloppe prête à être ouverte.
+ * notifyInvite   : invitation à un moment à deux, et sa réponse.
+ * À venir : unlinkCouple, assistantReflect.
  */
 const { onDocumentWritten } = require('firebase-functions/v2/firestore');
 const { setGlobalOptions, logger } = require('firebase-functions/v2');
@@ -72,11 +74,21 @@ exports.notifyPartner = onDocumentWritten('couples/{coupleId}/feed/{itemId}', as
     if (!allowed) return;
     to = other; body = NEW_ITEM.meteo.body(nameOf(author)); url = NEW_ITEM.meteo.url; tag = `meteo-${author}`;
   } else if (!before && NEW_ITEM[after.kind]) {
-    to = other; body = NEW_ITEM[after.kind].body(nameOf(author)); url = NEW_ITEM[after.kind].url;
+    to = other; url = NEW_ITEM[after.kind].url;
+    const n = nameOf(author);
+    body = after.photoUrl && after.audioUrl ? `${n} t’a envoyé une photo et un message vocal.`
+      : after.photoUrl ? `${n} t’a envoyé une photo.`
+      : after.audioUrl ? `${n} t’a envoyé un message vocal.`
+      : NEW_ITEM[after.kind].body(n);
   } else {
     return;
   }
 
+  await sendTo(to, { body, url, tag });
+  logger.info(`Notification ${after.kind}`);
+});
+
+async function sendTo(to, { body, url, tag }) {
   const tokensSnap = await db.collection(`users/${to}/tokens`).get();
   if (tokensSnap.empty) return;
   const tokens = tokensSnap.docs.map((d) => d.id);
@@ -101,5 +113,57 @@ exports.notifyPartner = onDocumentWritten('couples/{coupleId}/feed/{itemId}', as
     }
   });
   await Promise.all(dead);
-  logger.info(`Notification ${after.kind} → ${res.successCount}/${tokens.length} appareil(s)`);
+  logger.info(`→ ${res.successCount}/${tokens.length} appareil(s)`);
+}
+
+async function loadCouple(coupleId) {
+  const c = (await db.doc(`couples/${coupleId}`).get()).data();
+  if (!c || !Array.isArray(c.members)) return null;
+  return { ...c, nameOf: (uid) => c.names?.[uid] || 'Ton partenaire', other: (uid) => c.members.find((m) => m !== uid) };
+}
+
+/* Enveloppes à deux : reçue, réponse de l'autre, dévoilement. */
+exports.notifyEnvelope = onDocumentWritten('couples/{coupleId}/envelopes/{envId}', async (event) => {
+  const before = event.data?.before?.exists ? event.data.before.data() : null;
+  const after = event.data?.after?.exists ? event.data.after.data() : null;
+  if (!after) return;
+  const c = await loadCouple(event.params.coupleId);
+  if (!c) return;
+  const url = `./#enveloppes`;
+  const tag = `env-${event.params.envId}`;
+
+  if (after.revealed && !before?.revealed) {
+    await Promise.all(c.members.map((m) => sendTo(m, { body: 'Votre enveloppe est prête à être ouverte!', url, tag })));
+    return;
+  }
+  if (!before) {
+    const to = c.other(after.from);
+    if (to) await sendTo(to, { body: `Une enveloppe de ${c.nameOf(after.from)} t’attend.`, url, tag });
+    return;
+  }
+  // Quelqu'un vient de répondre (sans dévoilement) : on prévient l'autre, s'il n'a pas encore répondu ou pas encore validé.
+  const newly = Object.keys(after.answered || {}).filter((u) => after.answered[u] && !before.answered?.[u]);
+  for (const u of newly) {
+    if (u === after.from) continue; // l'expéditrice répond en envoyant : déjà annoncé
+    const to = c.other(u);
+    if (to && !after.revealed) await sendTo(to, { body: `${c.nameOf(u)} a répondu à votre enveloppe.`, url, tag });
+  }
+});
+
+/* Invitations « moment à deux ». */
+exports.notifyInvite = onDocumentWritten('couples/{coupleId}/invites/{inviteId}', async (event) => {
+  const before = event.data?.before?.exists ? event.data.before.data() : null;
+  const after = event.data?.after?.exists ? event.data.after.data() : null;
+  if (!after) return;
+  const c = await loadCouple(event.params.coupleId);
+  if (!c) return;
+  const tag = `inv-${event.params.inviteId}`;
+  if (!before) {
+    await sendTo(after.to, { body: `${c.nameOf(after.from)} te propose un moment à deux.`, url: './#accueil', tag });
+  } else if (before.status === 'pending' && after.status !== 'pending') {
+    const body = after.status === 'oui'
+      ? `${c.nameOf(after.to)} accepte ton invitation avec plaisir.`
+      : `${c.nameOf(after.to)} préfère une autre fois. Aucune pression.`;
+    await sendTo(after.from, { body, url: './#accueil', tag });
+  }
 });
