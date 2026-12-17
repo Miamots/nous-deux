@@ -21,7 +21,7 @@ const db = getFirestore();
 
 // La région doit correspondre à l'emplacement de la base Firestore.
 // nam5 (États-Unis, multirégion) → us-central1 ; northamerica-northeast1 (Montréal) → même nom.
-setGlobalOptions({ region: 'us-central1', maxInstances: 5 });
+setGlobalOptions({ region: 'northamerica-northeast1', maxInstances: 5 }); // Montréal, comme la base Firestore
 
 const METEO_PAUSE_MS = 10 * 60 * 1000;
 

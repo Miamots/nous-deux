@@ -25,7 +25,7 @@ Compte environ 30 minutes la première fois.
 
 ## 4. Créer la base Firestore
 1. **Build → Firestore Database → Créer une base de données**.
-2. Emplacement : **`nam5 (United States)`**. (Si tu préfères Montréal, `northamerica-northeast1`, change aussi `region:` en haut de `functions/index.js` pour le même nom.) L'emplacement ne peut plus être changé ensuite.
+2. Emplacement : **`northamerica-northeast1` (Montréal)**, comme `region:` en haut de `functions/index.js`. L'emplacement ne peut plus être changé ensuite.
 3. Mode **production**. Les vraies règles seront publiées à l'étape 6.
 
 ## 5. Créer la clé des notifications
