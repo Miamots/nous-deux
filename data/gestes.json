@@ -1,0 +1,1818 @@
+[
+  {
+    "id": "G001",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR01"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Nomme une qualité précise que tu as remarquée chez l’autre aujourd’hui.",
+    "status": "published"
+  },
+  {
+    "id": "G002",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR02"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Remercie l’autre pour un effort discret que tu as véritablement remarqué.",
+    "status": "published"
+  },
+  {
+    "id": "G003",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR03"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Raconte pourquoi un geste récent de l’autre t’a fait du bien.",
+    "status": "published"
+  },
+  {
+    "id": "G004",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR04"
+    ],
+    "timeMin": 1,
+    "timeMax": 1,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Dis à l’autre que tu as pensé à lui ou à elle, et à quel moment.",
+    "status": "published"
+  },
+  {
+    "id": "G005",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR05"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Choisis une qualité de l’autre que tu admires et donne un exemple réel.",
+    "status": "published"
+  },
+  {
+    "id": "G006",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR06"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Souligne une petite réussite que l’autre a partagée avec toi.",
+    "status": "published"
+  },
+  {
+    "id": "G007",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR07"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E2",
+    "text": "Propose d’écouter et demande si l’autre souhaite seulement déposer son vécu.",
+    "status": "published"
+  },
+  {
+    "id": "G008",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR08"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Raconte une raison pour laquelle un souvenir de votre histoire reste précieux.",
+    "status": "published"
+  },
+  {
+    "id": "G009",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR09"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Encourage un projet personnel que l’autre a choisi, sans demander de résultat.",
+    "status": "published"
+  },
+  {
+    "id": "G010",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR10"
+    ],
+    "timeMin": 1,
+    "timeMax": 1,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Offre un compliment sincère sur un détail que l’autre apprécie.",
+    "status": "published"
+  },
+  {
+    "id": "G011",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR03",
+      "PAR05"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Écris de tes propres mots une chose que tu as apprise grâce à votre relation.",
+    "status": "published"
+  },
+  {
+    "id": "G012",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR07"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E2",
+    "text": "Si l’autre raconte quelque chose, demande ce qui a été le plus important pour lui ou elle, puis écoute.",
+    "status": "published"
+  },
+  {
+    "id": "G013",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "linkedCards": [
+      "PAR08",
+      "PAR01"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Partage une petite habitude de l’autre qui te manque lorsque vous êtes séparés.",
+    "status": "published"
+  },
+  {
+    "id": "G014",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM01"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose cinq minutes sans téléphone, simplement pour prendre des nouvelles.",
+    "status": "published"
+  },
+  {
+    "id": "G015",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM02"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Prépare deux boissons et offre un moment tranquille ensemble.",
+    "status": "published"
+  },
+  {
+    "id": "G016",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM03"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Demande à l’autre de te raconter une chose qui l’intéresse ces temps-ci.",
+    "status": "published"
+  },
+  {
+    "id": "G017",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM04"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Invite l’autre à une petite marche sans objectif ni détour obligatoire.",
+    "status": "published"
+  },
+  {
+    "id": "G018",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM05"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose de lire, relaxer ou simplement rester côte à côte.",
+    "status": "published"
+  },
+  {
+    "id": "G019",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM06"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E0",
+    "text": "Réserve une possibilité de moment à deux et soumets-la à l’autre avant de confirmer.",
+    "status": "published"
+  },
+  {
+    "id": "G020",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM07"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E2",
+    "text": "Laisse l’autre raconter un moment marquant sans interrompre ou orienter la discussion.",
+    "status": "published"
+  },
+  {
+    "id": "G021",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM08"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose un repas sans sujets de logistique, si vous en avez envie.",
+    "status": "published"
+  },
+  {
+    "id": "G022",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM09"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Demande si l’autre veut partager une activité ordinaire, comme cuisiner ensemble.",
+    "status": "published"
+  },
+  {
+    "id": "G023",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM10"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E0",
+    "text": "Imagine un petit rituel à deux et propose-le sans l’inscrire d’avance au calendrier.",
+    "status": "published"
+  },
+  {
+    "id": "G024",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM03",
+      "COM06"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Offre un moment pour découvrir un livre, un hobby ou une passion de l’autre.",
+    "status": "published"
+  },
+  {
+    "id": "G025",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM06",
+      "ATT10"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E0",
+    "text": "Prépare un mini rendez-vous pour une journée ordinaire, même à la maison.",
+    "status": "published"
+  },
+  {
+    "id": "G026",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM05"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose d’écouter de la musique côte à côte, sans devoir parler.",
+    "status": "published"
+  },
+  {
+    "id": "G027",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "linkedCards": [
+      "TEM07",
+      "TEM01"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E1",
+    "text": "Demande ce que l’autre veut retenir de sa journée et laisse de l’espace à sa réponse.",
+    "status": "published"
+  },
+  {
+    "id": "G028",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU01"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "M",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Prends en charge une petite responsabilité commune déjà convenue, sans attendre un rappel.",
+    "status": "published"
+  },
+  {
+    "id": "G029",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU02"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Termine une tâche de A à Z, y compris ce qui doit être préparé ou rangé.",
+    "status": "published"
+  },
+  {
+    "id": "G030",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU03"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E0",
+    "text": "Prépare deux options de sortie avec transport, horaire et contraintes pratiques, puis laisse le choix.",
+    "status": "published"
+  },
+  {
+    "id": "G031",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU04"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "M",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E1",
+    "text": "Offre un vrai créneau de temps libre en t’occupant de la logistique déjà convenue.",
+    "status": "published"
+  },
+  {
+    "id": "G032",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU05"
+    ],
+    "timeMin": 1,
+    "timeMax": 1,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Accueille sans reproche un besoin de tranquillité et laisse l’autre choisir quand revenir.",
+    "status": "published"
+  },
+  {
+    "id": "G033",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU06"
+    ],
+    "timeMin": 1,
+    "timeMax": 1,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E1",
+    "text": "Demande : écoute, coup de main ou espace? Puis respecte la réponse.",
+    "status": "published"
+  },
+  {
+    "id": "G034",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU07"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Prépare un détail commun du lendemain pour alléger le départ.",
+    "status": "published"
+  },
+  {
+    "id": "G035",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU08"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Prends une responsabilité familiale qui relève déjà de votre partage convenu.",
+    "status": "published"
+  },
+  {
+    "id": "G036",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU09"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Demande quel coup de pouce concret serait utile dans son projet personnel.",
+    "status": "published"
+  },
+  {
+    "id": "G037",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU10"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Offre une ou deux pistes à un problème pratique, seulement si l’autre veut des idées.",
+    "status": "published"
+  },
+  {
+    "id": "G038",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU02"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "M",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Vérifie puis complète un élément d’une liste commune dont tu as la responsabilité.",
+    "status": "published"
+  },
+  {
+    "id": "G039",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU04",
+      "SOU05"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose de protéger un moment de repos sans créer une dette pour plus tard.",
+    "status": "published"
+  },
+  {
+    "id": "G040",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU03",
+      "TEM06"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E0",
+    "text": "Prépare un plan simple pour un moment à deux avec une option de repli si la journée change.",
+    "status": "published"
+  },
+  {
+    "id": "G041",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "linkedCards": [
+      "SOU01",
+      "SOU08"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "M",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Anticipe un petit besoin familial prévisible dont tu peux réellement t’occuper.",
+    "status": "published"
+  },
+  {
+    "id": "G042",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN01"
+    ],
+    "timeMin": 1,
+    "timeMax": 1,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose un câlin maintenant, si ça vous tente tous les deux.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G043",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN02"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Prends-lui la main le temps d’un moment tranquille.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G044",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN03"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Installe-toi près de lui ou d’elle sur le divan, tout simplement.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G045",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN04"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E2",
+    "text": "Offre un massage des épaules, juste pour faire du bien.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G046",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN05"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E1",
+    "text": "Demande quel geste de proximité lui ferait plaisir aujourd’hui.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G047",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN06"
+    ],
+    "timeMin": 1,
+    "timeMax": 1,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Un baiser affectueux, en passant.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G048",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN07"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E2",
+    "text": "Partage un moment calme et proche avant de dormir.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G049",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN08"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E2",
+    "text": "Vérifie si la pression ou la durée du geste lui convient bien.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G050",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN09"
+    ],
+    "timeMin": 1,
+    "timeMax": 1,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Laisse simplement l’espace demandé, en douceur et sans reproche.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G051",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN10"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E1",
+    "text": "Un geste de tendresse léger, juste pour le plaisir d’être proche.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G052",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN03",
+      "TEM05"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Relaxez côte à côte à la distance qui vous est confortable.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G053",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN08",
+      "ATT07"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Prépare une couverture ou un coussin confortable pour lui.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G054",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "linkedCards": [
+      "TEN05",
+      "TEN09"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "Q"
+    ],
+    "childrenContext": "E1",
+    "text": "Prenez un instant pour vous dire ce qui vous ferait du bien aujourd’hui.",
+    "status": "published",
+    "consentFlags": [
+      "physical_touch_opt_in"
+    ]
+  },
+  {
+    "id": "G055",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT01"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Prépare une boisson ou une collation que l’autre aime, si elle est disponible.",
+    "status": "published"
+  },
+  {
+    "id": "G056",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT02"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Retrouve une photo d’un moment commun et raconte pourquoi tu l’as choisie.",
+    "status": "published"
+  },
+  {
+    "id": "G057",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT03"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Fais référence à un petit détail que l’autre t’a raconté dernièrement.",
+    "status": "published"
+  },
+  {
+    "id": "G058",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT04"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Laisse un petit mot avec tes propres mots, à un endroit que l’autre pourra découvrir.",
+    "status": "published"
+  },
+  {
+    "id": "G059",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT05"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "$",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Choisis une surprise modeste en fonction d’un intérêt réellement partagé.",
+    "status": "published"
+  },
+  {
+    "id": "G060",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT06"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Partage une chanson qui te rappelle un vrai souvenir, avec un lien autorisé.",
+    "status": "published"
+  },
+  {
+    "id": "G061",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT07"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Prépare un endroit tranquille ou confortable que l’autre pourra utiliser librement.",
+    "status": "published"
+  },
+  {
+    "id": "G062",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT08"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Prends des nouvelles d’un événement important que l’autre t’a mentionné.",
+    "status": "published"
+  },
+  {
+    "id": "G063",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT09"
+    ],
+    "timeMin": 1,
+    "timeMax": 1,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Garde une portion ou un petit objet que tu sais que l’autre aime.",
+    "status": "published"
+  },
+  {
+    "id": "G064",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT10"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E1",
+    "text": "Imagine une petite tradition sans achat ni engagement obligatoire.",
+    "status": "published"
+  },
+  {
+    "id": "G065",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT02",
+      "PAR08"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Retrouve une ancienne photo et partage une anecdote que tu n’as pas racontée depuis longtemps.",
+    "status": "published"
+  },
+  {
+    "id": "G066",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT03",
+      "COM06"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Trouve un article, une image ou une découverte liée à un intérêt de l’autre.",
+    "status": "published"
+  },
+  {
+    "id": "G067",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "linkedCards": [
+      "ATT05",
+      "ATT01"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "$",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Offre une petite gâterie connue, en tenant compte de ses goûts et besoins.",
+    "status": "published"
+  },
+  {
+    "id": "G068",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM01"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Partage une chose qui te fait rire et qui ressemble à votre humour.",
+    "status": "published"
+  },
+  {
+    "id": "G069",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM02"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose un jeu que vous aimez déjà, sans enjeu ni obligation de terminer.",
+    "status": "published"
+  },
+  {
+    "id": "G070",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM03"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "M",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E0",
+    "text": "Repère une expérience nouvelle qui pourrait vous plaire et propose-la.",
+    "status": "published"
+  },
+  {
+    "id": "G071",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM04"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Invite l’autre à une petite aventure improvisée, avec la possibilité de refuser.",
+    "status": "published"
+  },
+  {
+    "id": "G072",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM05"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose de raconter chacun un souvenir drôle de vos débuts.",
+    "status": "published"
+  },
+  {
+    "id": "G073",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM06"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Demande à l’autre de t’apprendre une petite chose qui le passionne.",
+    "status": "published"
+  },
+  {
+    "id": "G074",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM07"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Propose de bouger ensemble selon votre énergie et vos capacités.",
+    "status": "published"
+  },
+  {
+    "id": "G075",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM08"
+    ],
+    "timeMin": 20,
+    "timeMax": 20,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Invite l’autre à créer quelque chose avec ce que vous avez déjà à la maison.",
+    "status": "published"
+  },
+  {
+    "id": "G076",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM09"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Posez-vous une question légère et essayez de deviner vos réponses.",
+    "status": "published"
+  },
+  {
+    "id": "G077",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM10"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E1",
+    "text": "Choisissez chacun une expérience que vous aimeriez vivre un jour, sans engagement.",
+    "status": "published"
+  },
+  {
+    "id": "G078",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM01",
+      "COM02"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Inventez ensemble une devinette ou une histoire absurde.",
+    "status": "published"
+  },
+  {
+    "id": "G079",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM03",
+      "COM08"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "mode": "D",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Essayez une petite recette ou création différente, sans chercher la perfection.",
+    "status": "published"
+  },
+  {
+    "id": "G080",
+    "type": "gesture",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "linkedCards": [
+      "COM05",
+      "ATT02"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "mode": "S",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Choisis une photo drôle de vous deux que vous pouvez partager en privé avec plaisir.",
+    "status": "published"
+  }
+]

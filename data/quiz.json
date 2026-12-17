@@ -1,0 +1,194 @@
+[
+  {
+    "id": "Q01",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Tu rentres après une grosse journée. Qu’est-ce qui te ferait du bien?",
+    "options": {
+      "PAR": "Entendre que mes efforts sont remarqués.",
+      "TEM": "Prendre quelques minutes pour raconter ce que j’ai vécu.",
+      "SOU": "Découvrir qu’une responsabilité du soir est déjà prise en charge.",
+      "TEN": "Recevoir une proposition de câlin, si j’en ai envie.",
+      "ATT": "Trouver une petite collation ou attention choisie pour moi.",
+      "COM": "Rire d’une niaiserie ensemble et décrocher un peu."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q02",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Un samedi matin sans urgence. Qu’aimerais-tu?",
+    "options": {
+      "PAR": "Entendre quelque chose que l’autre apprécie chez moi.",
+      "TEM": "Prendre un café ensemble sans se presser.",
+      "SOU": "Profiter d’un moment libre pendant que l’autre gère les responsabilités.",
+      "TEN": "Se coller doucement au réveil si ça nous tente.",
+      "ATT": "Découvrir une petite surprise au déjeuner.",
+      "COM": "Partir pour une activité improvisée."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q03",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Quand tu as accompli quelque chose d’important, qu’est-ce qui te touche?",
+    "options": {
+      "PAR": "Que l’autre nomme précisément ce qui mérite d’être célébré.",
+      "TEM": "Qu’on prenne un moment pour que je raconte mon expérience.",
+      "SOU": "Que l’autre prenne une responsabilité pour me laisser savourer le moment.",
+      "TEN": "Qu’on me propose une étreinte de félicitations.",
+      "ATT": "Une petite attention qui souligne mon accomplissement.",
+      "COM": "Faire une célébration drôle ou originale ensemble."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q04",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Tu traverses une période où tu as moins d’énergie. Qu’est-ce qui compte?",
+    "options": {
+      "PAR": "Entendre que je n’ai rien à prouver et que mes efforts comptent.",
+      "TEM": "Une présence attentive, sans devoir meubler chaque silence.",
+      "SOU": "Que l’autre remarque une chose qu’il est possible de prendre en charge.",
+      "TEN": "Une proximité physique douce, seulement si elle me fait du bien.",
+      "ATT": "Une couverture, une boisson ou un petit confort choisi pour moi.",
+      "COM": "Une activité légère pour changer d’air."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q05",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Vous avez une soirée à la maison. Qu’est-ce qui te ferait plaisir?",
+    "options": {
+      "PAR": "Un échange sur des qualités qu’on apprécie l’un chez l’autre.",
+      "TEM": "Une conversation sans écran ni interruptions.",
+      "SOU": "Que l’autre organise la soirée, rangement compris.",
+      "TEN": "Une proximité tranquille sur le divan.",
+      "ATT": "Une collation spéciale ou un détail préparé avec soin.",
+      "COM": "Un jeu, une compétition amicale sans enjeu ou une nouvelle recette."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q06",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "À ton anniversaire, quel geste aurait une valeur particulière?",
+    "options": {
+      "PAR": "Des mots personnels choisis par l’autre.",
+      "TEM": "Du temps réservé ensemble.",
+      "SOU": "Une journée où je n’ai pas à organiser ni gérer les responsabilités.",
+      "TEN": "De la tendresse et de la proximité, à mon rythme.",
+      "ATT": "Un petit cadeau qui reflète mes goûts, peu importe son prix.",
+      "COM": "Une expérience nouvelle dont on pourra se souvenir."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q07",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Vous passez une journée chacun de votre côté. Qu’est-ce qui t’aide à sentir le lien?",
+    "options": {
+      "PAR": "Un mot sincère qui me dit que l’autre pense à moi.",
+      "TEM": "Savoir qu’on a prévu un petit moment ensemble plus tard.",
+      "SOU": "Que l’autre règle une préoccupation qui occupait mon esprit.",
+      "TEN": "Retrouver un geste affectueux choisi ensemble au retour.",
+      "ATT": "Une photo ou un objet qui rappelle un souvenir commun.",
+      "COM": "Une anecdote drôle qu’on a hâte de se raconter."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q08",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Qu’est-ce qui te fait sentir qu’on te connaît vraiment?",
+    "options": {
+      "PAR": "Que l’autre remarque une qualité qui compte pour moi.",
+      "TEM": "Qu’on s’intéresse à quelque chose que j’aime, même si c’est nouveau.",
+      "SOU": "Qu’on respecte mon rythme et qu’on adapte une responsabilité en conséquence.",
+      "TEN": "Qu’on connaisse et respecte mes préférences de proximité.",
+      "ATT": "Qu’on se souvienne d’un petit détail que j’ai mentionné.",
+      "COM": "Qu’on me propose quelque chose qui correspond à mon humour ou ma curiosité."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q09",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Vous avez seulement dix minutes. Quelle petite connexion te tente?",
+    "options": {
+      "PAR": "Un compliment ou une reconnaissance précise.",
+      "TEM": "Un moment pour se regarder et se parler réellement.",
+      "SOU": "Prendre ensemble une petite chose en charge pour libérer du temps.",
+      "TEN": "Un geste de tendresse qui fait plaisir aux deux.",
+      "ATT": "Partager ma boisson ou ma gâterie préférée.",
+      "COM": "Une question drôle ou un mini-jeu."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q10",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Après une période où la vie a été très occupée, qu’aimerais-tu retrouver?",
+    "options": {
+      "PAR": "Les petites paroles qui montrent qu’on se voit encore.",
+      "TEM": "Du temps où on n’est pas seulement en train de parler de logistique.",
+      "SOU": "Le sentiment qu’on partage les responsabilités comme une équipe.",
+      "TEN": "Une affection spontanée mais respectueuse des envies.",
+      "ATT": "Les attentions inattendues qui rappellent nos débuts.",
+      "COM": "Le plaisir de rire et de découvrir ensemble."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q11",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "L’autre souhaite t’encourager dans un projet personnel. Qu’est-ce qui t’aide?",
+    "options": {
+      "PAR": "Des paroles qui reconnaissent mes capacités et mes efforts.",
+      "TEM": "De l’intérêt pour mon projet, et du temps pour en parler.",
+      "SOU": "De l’aide concrète choisie ensemble pour dégager un moment libre.",
+      "TEN": "Une présence physique réconfortante si je le souhaite.",
+      "ATT": "Une petite surprise liée à mon projet ou mes goûts.",
+      "COM": "Une invitation à découvrir ou célébrer un aspect du projet ensemble."
+    },
+    "status": "published"
+  },
+  {
+    "id": "Q12",
+    "type": "quiz_situation",
+    "version": 1,
+    "locale": "fr-CA",
+    "prompt": "Quel petit souvenir voudrais-tu que votre quotidien crée plus souvent?",
+    "options": {
+      "PAR": "Une phrase sincère que je garde longtemps en tête.",
+      "TEM": "Un moment paisible où on a vraiment été ensemble.",
+      "SOU": "Une journée qui semblait plus légère parce qu’on était une équipe.",
+      "TEN": "Un moment de tendresse où je me suis senti(e) libre et respecté(e).",
+      "ATT": "Une attention simple qui m’a rappelé que l’autre pense à moi.",
+      "COM": "Un fou rire ou une aventure qu’on racontera encore longtemps."
+    },
+    "status": "published"
+  }
+]

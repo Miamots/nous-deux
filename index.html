@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nous deux — Cultiver ce qui nous unit</title>
+  <meta name="theme-color" content="#F8F4EB" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-title">Nous deux</span>
+        <span class="brand-subtitle">Cultiver ce qui nous unit</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-auth" class="icon-btn" aria-label="Profil et réglages">V</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" aria-live="polite">
+      <!-- Le contenu actif est injecté par les modules JS -->
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-tab="accueil">
+        <span class="nav-label">Aujourd'hui</span>
+      </button>
+      <button class="nav-item" data-tab="univers">
+        <span class="nav-label">Nos univers</span>
+      </button>
+      <button class="nav-item" data-tab="enveloppes">
+        <span class="nav-label">Enveloppes</span>
+      </button>
+      <button class="nav-item" data-tab="souvenirs">
+        <span class="nav-label">Histoire</span>
+      </button>
+      <button class="nav-item" data-tab="jardin">
+        <span class="nav-label">Jardin</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

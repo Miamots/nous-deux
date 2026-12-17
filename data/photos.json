@@ -1,0 +1,327 @@
+[
+  {
+    "id": "P01",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT02",
+      "PAR08"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo qui te rappelle un moment où vous avez beaucoup ri.",
+    "status": "published"
+  },
+  {
+    "id": "P02",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT02",
+      "TEM06"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un endroit où vous aimeriez retourner.",
+    "status": "published"
+  },
+  {
+    "id": "P03",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "PAR10",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": true,
+    "text": "Une photo de l’autre que tu aimes particulièrement, pour une raison qui t’appartient; partager avec son accord.",
+    "status": "published"
+  },
+  {
+    "id": "P04",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT02",
+      "COM05"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une vieille photo que l’autre a peut-être oubliée.",
+    "status": "published"
+  },
+  {
+    "id": "P05",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM05",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un petit bonheur ordinaire à la maison.",
+    "status": "published"
+  },
+  {
+    "id": "P06",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM03",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’une chose que tu aimerais découvrir à deux.",
+    "status": "published"
+  },
+  {
+    "id": "P07",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT03",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un objet qui te fait penser à l’autre.",
+    "status": "published"
+  },
+  {
+    "id": "P08",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM07",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’une activité qui vous rassemble.",
+    "status": "published"
+  },
+  {
+    "id": "P09",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "PAR08",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo qui évoque vos débuts.",
+    "status": "published"
+  },
+  {
+    "id": "P10",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT10",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’une tradition que vous avez créée ensemble.",
+    "status": "published"
+  },
+  {
+    "id": "P11",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM10",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un paysage qui représente un rêve commun.",
+    "status": "published"
+  },
+  {
+    "id": "P12",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM02",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un petit moment calme que tu apprécies.",
+    "status": "published"
+  },
+  {
+    "id": "P13",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "PAR06",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo qui te rappelle une réussite que vous souhaitez célébrer.",
+    "status": "published"
+  },
+  {
+    "id": "P14",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM08",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo de quelque chose que vous avez créé ensemble.",
+    "status": "published"
+  },
+  {
+    "id": "P15",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT06",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un lieu lié à une chanson ou une époque importante.",
+    "status": "published"
+  },
+  {
+    "id": "P16",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "PAR09",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo de quelque chose qui représente un intérêt personnel actuel (soi).",
+    "status": "published"
+  },
+  {
+    "id": "P17",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT02",
+      "COM01"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo inattendue ou amusante, respectueuse de chacun.",
+    "status": "published"
+  },
+  {
+    "id": "P18",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM04",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo de la nature que tu aimerais montrer à l’autre.",
+    "status": "published"
+  },
+  {
+    "id": "P19",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT09",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un petit plaisir que tu aimerais partager.",
+    "status": "published"
+  },
+  {
+    "id": "P20",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM10",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’une idée de prochaine sortie qui t’inspire.",
+    "status": "published"
+  },
+  {
+    "id": "P21",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "PAR05",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un moment où tu as admiré une qualité de l’autre.",
+    "status": "published"
+  },
+  {
+    "id": "P22",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM09",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un moment où faire quelque chose ensemble t’a fait du bien.",
+    "status": "published"
+  },
+  {
+    "id": "P23",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT10",
+      "COM05"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo qui pourrait illustrer un chapitre de votre histoire.",
+    "status": "published"
+  },
+  {
+    "id": "P24",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM06",
+      "ATT02"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo d’un détail de ton univers que tu voudrais faire découvrir (soi).",
+    "status": "published"
+  },
+  {
+    "id": "P25",
+    "type": "photo_prompt",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT02",
+      "PAR08"
+    ],
+    "requiresPartnerConsent": false,
+    "text": "Une photo que tu aimerais retrouver et regarder ensemble dans dix ans.",
+    "status": "published"
+  }
+]

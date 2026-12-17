@@ -1,0 +1,775 @@
+[
+  {
+    "id": "A01",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM01"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Se raconter chacun une petite chose de la journée, sans téléphone.",
+    "status": "published"
+  },
+  {
+    "id": "A02",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM05"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Choisir un souvenir drôle à raconter à tour de rôle.",
+    "status": "published"
+  },
+  {
+    "id": "A03",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT06"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Écouter une chanson qui rappelle un moment commun.",
+    "status": "published"
+  },
+  {
+    "id": "A04",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "PAR01"
+    ],
+    "timeMin": 3,
+    "timeMax": 3,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Nommer une qualité concrète qu’on apprécie chez l’autre.",
+    "status": "published"
+  },
+  {
+    "id": "A05",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM09"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Jouer à deviner les réponses à une question amusante.",
+    "status": "published"
+  },
+  {
+    "id": "A06",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM05"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Être côte à côte dans le calme, chacun à son rythme.",
+    "status": "published"
+  },
+  {
+    "id": "A07",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT02"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Regarder une ancienne photo et raconter deux souvenirs différents.",
+    "status": "published"
+  },
+  {
+    "id": "A08",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM01"
+    ],
+    "timeMin": 5,
+    "timeMax": 5,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Inventer ensemble trois noms absurdes pour votre équipe.",
+    "status": "published"
+  },
+  {
+    "id": "A09",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEN01",
+      "TEN09"
+    ],
+    "timeMin": 2,
+    "timeMax": 2,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Choisir ensemble une forme de proximité souhaitée, ou ne rien faire.",
+    "status": "published"
+  },
+  {
+    "id": "A10",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM10"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "L"
+    ],
+    "childrenContext": "E1",
+    "text": "Échanger trois idées de mini-aventures possibles.",
+    "status": "published"
+  },
+  {
+    "id": "A11",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM02"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Prendre une boisson préférée ensemble, loin des écrans.",
+    "status": "published"
+  },
+  {
+    "id": "A12",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM04"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "M",
+    "budgetBand": "0",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Faire une petite marche dans le quartier ou dans un parc accessible.",
+    "status": "published"
+  },
+  {
+    "id": "A13",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM02"
+    ],
+    "timeMin": 20,
+    "timeMax": 20,
+    "energyLevel": "M",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Ressortir un jeu court qui vous plaît.",
+    "status": "published"
+  },
+  {
+    "id": "A14",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM08"
+    ],
+    "timeMin": 20,
+    "timeMax": 20,
+    "energyLevel": "M",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Créer une collation à partir de ce qui est déjà disponible.",
+    "status": "published"
+  },
+  {
+    "id": "A15",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM06"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Chacun présente une petite découverte ou un intérêt personnel.",
+    "status": "published"
+  },
+  {
+    "id": "A16",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM07"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E2",
+    "text": "Ouvrir une enveloppe et discuter si vous en avez envie.",
+    "status": "published"
+  },
+  {
+    "id": "A17",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM01"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Se raconter les meilleurs petits moments absurdes de la semaine.",
+    "status": "published"
+  },
+  {
+    "id": "A18",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEN04",
+      "TEN05"
+    ],
+    "timeMin": 10,
+    "timeMax": 10,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E2",
+    "text": "Offrir ou recevoir un massage des épaules si les deux le désirent, sans réciprocité attendue.",
+    "status": "published"
+  },
+  {
+    "id": "A19",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT10",
+      "TEM10"
+    ],
+    "timeMin": 15,
+    "timeMax": 15,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Inventer un nouveau petit rituel qui convient à vos deux agendas.",
+    "status": "published"
+  },
+  {
+    "id": "A20",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM08"
+    ],
+    "timeMin": 20,
+    "timeMax": 20,
+    "energyLevel": "M",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Dessiner chacun un détail d’un souvenir puis comparer les créations.",
+    "status": "published"
+  },
+  {
+    "id": "A21",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM02"
+    ],
+    "timeMin": 30,
+    "timeMax": 30,
+    "energyLevel": "M",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Soirée courte de jeux de société.",
+    "status": "published"
+  },
+  {
+    "id": "A22",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM08"
+    ],
+    "timeMin": 45,
+    "timeMax": 45,
+    "energyLevel": "M",
+    "budgetBand": "$",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Cuisiner une recette nouvelle à partir d'ingrédients que vous aimez.",
+    "status": "published"
+  },
+  {
+    "id": "A23",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM04",
+      "COM07"
+    ],
+    "timeMin": 30,
+    "timeMax": 30,
+    "energyLevel": "M",
+    "budgetBand": "0",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Marcher dans un sentier accessible ou découvrir un quartier.",
+    "status": "published"
+  },
+  {
+    "id": "A24",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM07"
+    ],
+    "timeMin": 30,
+    "timeMax": 30,
+    "energyLevel": "H",
+    "budgetBand": "0",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Faire une activité physique choisie selon vos capacités.",
+    "status": "published"
+  },
+  {
+    "id": "A25",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "ATT02",
+      "COM05"
+    ],
+    "timeMin": 30,
+    "timeMax": 30,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Trier quelques photos et créer une mini sélection de souvenirs.",
+    "status": "published"
+  },
+  {
+    "id": "A26",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM05",
+      "ATT06"
+    ],
+    "timeMin": 30,
+    "timeMax": 30,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Écouter des chansons choisies à tour de rôle.",
+    "status": "published"
+  },
+  {
+    "id": "A27",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM03"
+    ],
+    "timeMin": 45,
+    "timeMax": 45,
+    "energyLevel": "M",
+    "budgetBand": "$",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Essayer une petite activité créative nouvelle, avec matériel disponible.",
+    "status": "published"
+  },
+  {
+    "id": "A28",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM10"
+    ],
+    "timeMin": 30,
+    "timeMax": 30,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Imaginer un futur voyage ou une sortie, sans réserver ni décider.",
+    "status": "published"
+  },
+  {
+    "id": "A29",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM06",
+      "ATT01"
+    ],
+    "timeMin": 45,
+    "timeMax": 45,
+    "energyLevel": "F",
+    "budgetBand": "$",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E2",
+    "text": "Préparer un rendez-vous café ou collation à la maison.",
+    "status": "published"
+  },
+  {
+    "id": "A30",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM09"
+    ],
+    "timeMin": 30,
+    "timeMax": 30,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E2",
+    "text": "Jouer à se redécouvrir avec une sélection de cartes ou de questions.",
+    "status": "published"
+  },
+  {
+    "id": "A31",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM03",
+      "TEM06"
+    ],
+    "timeMin": 90,
+    "timeMax": 90,
+    "energyLevel": "M",
+    "budgetBand": "$$",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E2",
+    "text": "Découvrir un café, une bibliothèque ou un lieu culturel choisi ensemble.",
+    "status": "published"
+  },
+  {
+    "id": "A32",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM07"
+    ],
+    "timeMin": 60,
+    "timeMax": 120,
+    "energyLevel": "M",
+    "budgetBand": "0",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Faire une randonnée accessible selon la météo et votre niveau d’énergie.",
+    "status": "published"
+  },
+  {
+    "id": "A33",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM08"
+    ],
+    "timeMin": 90,
+    "timeMax": 90,
+    "energyLevel": "M",
+    "budgetBand": "$$",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E2",
+    "text": "Essayer un atelier créatif qui plaît aux deux.",
+    "status": "published"
+  },
+  {
+    "id": "A34",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM06",
+      "ATT05"
+    ],
+    "timeMin": 90,
+    "timeMax": 90,
+    "energyLevel": "F",
+    "budgetBand": "$$",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E2",
+    "text": "Aller prendre un repas ou une collation dans un nouvel endroit.",
+    "status": "published"
+  },
+  {
+    "id": "A35",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM04"
+    ],
+    "timeMin": 60,
+    "timeMax": 60,
+    "energyLevel": "M",
+    "budgetBand": "0",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Choisir un lieu proche que vous ne connaissez pas et partir l’explorer.",
+    "status": "published"
+  },
+  {
+    "id": "A36",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM07"
+    ],
+    "timeMin": 90,
+    "timeMax": 90,
+    "energyLevel": "H",
+    "budgetBand": "$$",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E2",
+    "text": "Planifier une activité sportive nouvelle avec option d’adaptation.",
+    "status": "published"
+  },
+  {
+    "id": "A37",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM08",
+      "TEM09"
+    ],
+    "timeMin": 90,
+    "timeMax": 90,
+    "energyLevel": "M",
+    "budgetBand": "$",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E1",
+    "text": "Préparer et partager un souper thématique.",
+    "status": "published"
+  },
+  {
+    "id": "A38",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM05",
+      "ATT10"
+    ],
+    "timeMin": 60,
+    "timeMax": 60,
+    "energyLevel": "F",
+    "budgetBand": "0",
+    "setting": [
+      "M"
+    ],
+    "childrenContext": "E2",
+    "text": "Revivre une époque de votre relation : photos, souvenirs, musique et anecdotes.",
+    "status": "published"
+  },
+  {
+    "id": "A39",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "COM10",
+      "SOU03"
+    ],
+    "timeMin": 60,
+    "timeMax": 120,
+    "energyLevel": "M",
+    "budgetBand": "$$",
+    "setting": [
+      "P"
+    ],
+    "childrenContext": "E0",
+    "text": "Planifier une escapade ou une activité spéciale avec répartition de la logistique.",
+    "status": "published"
+  },
+  {
+    "id": "A40",
+    "type": "activity",
+    "version": 1,
+    "locale": "fr-CA",
+    "linkedCards": [
+      "TEM06",
+      "COM04"
+    ],
+    "timeMin": 60,
+    "timeMax": 120,
+    "energyLevel": "M",
+    "budgetBand": "$",
+    "setting": [
+      "E"
+    ],
+    "childrenContext": "E1",
+    "text": "Préparer un pique-nique et trouver un lieu agréable, si la météo le permet.",
+    "status": "published"
+  }
+]

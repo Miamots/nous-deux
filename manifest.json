@@ -1,0 +1,11 @@
+{
+  "name": "Nous deux",
+  "short_name": "Nous deux",
+  "description": "Cultiver ce qui nous unit — Un espace privé et bienveillant à deux.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F8F4EB",
+  "theme_color": "#F8F4EB",
+  "lang": "fr-CA",
+  "icons": []
+}

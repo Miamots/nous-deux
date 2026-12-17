@@ -1,0 +1,602 @@
+[
+  {
+    "id": "PAR01",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu nommes précisément quelque chose que tu apprécies chez moi.",
+    "status": "published"
+  },
+  {
+    "id": "PAR02",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu remarques un effort que personne ne voit habituellement.",
+    "status": "published"
+  },
+  {
+    "id": "PAR03",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu me remercies pour quelque chose qui a compté pour toi.",
+    "status": "published"
+  },
+  {
+    "id": "PAR04",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu me dis que tu penses à moi pendant la journée.",
+    "status": "published"
+  },
+  {
+    "id": "PAR05",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu me dis ce que tu admires dans ma façon d’être.",
+    "status": "published"
+  },
+  {
+    "id": "PAR06",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu soulignes un petit progrès ou une réussite, même ordinaire.",
+    "status": "published"
+  },
+  {
+    "id": "PAR07",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu accueilles ce que je ressens sans minimiser ni chercher aussitôt une solution.",
+    "status": "published"
+  },
+  {
+    "id": "PAR08",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu me dis ce que tu aimes dans notre histoire.",
+    "status": "published"
+  },
+  {
+    "id": "PAR09",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu m’encourages dans mes projets personnels, sans m’en demander des comptes.",
+    "status": "published"
+  },
+  {
+    "id": "PAR10",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "PAR",
+    "familyLabel": "Paroles et reconnaissance",
+    "text": "Tu me fais un compliment spontané qui correspond à mes goûts (apparence, style, personnalité…).",
+    "status": "published"
+  },
+  {
+    "id": "TEM01",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "Tu me consacres quelques minutes sans téléphone.",
+    "status": "published"
+  },
+  {
+    "id": "TEM02",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "On prend un café ou une boisson ensemble sans se presser.",
+    "status": "published"
+  },
+  {
+    "id": "TEM03",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "Tu t’intéresses sincèrement à un sujet qui m’anime.",
+    "status": "published"
+  },
+  {
+    "id": "TEM04",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "On va marcher ensemble, sans avoir à organiser une grosse sortie.",
+    "status": "published"
+  },
+  {
+    "id": "TEM05",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "On s’installe côte à côte, même en silence.",
+    "status": "published"
+  },
+  {
+    "id": "TEM06",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "Tu réserves un moment juste pour nous, à l’avance.",
+    "status": "published"
+  },
+  {
+    "id": "TEM07",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "Tu m’écoutes jusqu’au bout lorsque j’ai quelque chose d’important à raconter.",
+    "status": "published"
+  },
+  {
+    "id": "TEM08",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "On mange ensemble sans parler uniquement des tâches à faire.",
+    "status": "published"
+  },
+  {
+    "id": "TEM09",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "On fait une activité habituelle ensemble avec une vraie attention l’un à l’autre.",
+    "status": "published"
+  },
+  {
+    "id": "TEM10",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEM",
+    "familyLabel": "Temps et présence",
+    "text": "Tu me proposes un petit rituel à deux qui me ressemble.",
+    "status": "published"
+  },
+  {
+    "id": "SOU01",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu remarques une responsabilité à prendre sans attendre que je te le demande.",
+    "status": "published"
+  },
+  {
+    "id": "SOU02",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu prends en charge une tâche du début à la fin, planification comprise.",
+    "status": "published"
+  },
+  {
+    "id": "SOU03",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu organises une sortie en tenant compte de la logistique.",
+    "status": "published"
+  },
+  {
+    "id": "SOU04",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu fais de la place pour que j’aie du temps réellement libre.",
+    "status": "published"
+  },
+  {
+    "id": "SOU05",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu respectes mon besoin de récupérer ou de rester seul(e).",
+    "status": "published"
+  },
+  {
+    "id": "SOU06",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu me demandes si j’ai besoin d’écoute, d’aide ou d’espace.",
+    "status": "published"
+  },
+  {
+    "id": "SOU07",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu anticipes un petit besoin du lendemain sans me demander de superviser.",
+    "status": "published"
+  },
+  {
+    "id": "SOU08",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu t’impliques dans une responsabilité familiale qu’on a convenu de partager.",
+    "status": "published"
+  },
+  {
+    "id": "SOU09",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu m’aides concrètement à avancer dans un projet qui compte pour moi, avec mon accord.",
+    "status": "published"
+  },
+  {
+    "id": "SOU10",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "SOU",
+    "familyLabel": "Soutien et initiatives",
+    "text": "Tu proposes une solution simple à une difficulté pratique, sans décider à ma place.",
+    "status": "published"
+  },
+  {
+    "id": "TEN01",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu me proposes un câlin et tu respectes ma réponse, quelle qu’elle soit.",
+    "status": "published"
+  },
+  {
+    "id": "TEN02",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu me prends la main quand on en a tous les deux envie.",
+    "status": "published"
+  },
+  {
+    "id": "TEN03",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu viens t’asseoir près de moi sans attendre quoi que ce soit.",
+    "status": "published"
+  },
+  {
+    "id": "TEN04",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu me proposes un massage des épaules sans attente sexuelle.",
+    "status": "published"
+  },
+  {
+    "id": "TEN05",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu me demandes quel type de toucher me ferait du bien maintenant.",
+    "status": "published"
+  },
+  {
+    "id": "TEN06",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu me proposes un baiser simplement pour exprimer ton affection.",
+    "status": "published"
+  },
+  {
+    "id": "TEN07",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu m’offres un moment de proximité tranquille avant de dormir.",
+    "status": "published"
+  },
+  {
+    "id": "TEN08",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu respectes mes préférences sensorielles : pression, texture, chaleur ou durée.",
+    "status": "published"
+  },
+  {
+    "id": "TEN09",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu respectes immédiatement mon besoin d’espace physique.",
+    "status": "published"
+  },
+  {
+    "id": "TEN10",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "TEN",
+    "familyLabel": "Tendresse et proximité",
+    "text": "Tu accueilles une envie de tendresse sans la transformer en invitation sexuelle.",
+    "status": "published"
+  },
+  {
+    "id": "ATT01",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu me prépares ma boisson ou ma collation préférée.",
+    "status": "published"
+  },
+  {
+    "id": "ATT02",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu m’envoies une photo ou un souvenir qui te fait penser à moi.",
+    "status": "published"
+  },
+  {
+    "id": "ATT03",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu te souviens d’un petit détail que je t’ai mentionné.",
+    "status": "published"
+  },
+  {
+    "id": "ATT04",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu me laisses un petit mot écrit avec tes propres mots.",
+    "status": "published"
+  },
+  {
+    "id": "ATT05",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu choisis une petite surprise qui ressemble à mes goûts.",
+    "status": "published"
+  },
+  {
+    "id": "ATT06",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu m’envoies une chanson ou un lien qui a une signification pour nous.",
+    "status": "published"
+  },
+  {
+    "id": "ATT07",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu prépares un espace confortable pour que je puisse me reposer.",
+    "status": "published"
+  },
+  {
+    "id": "ATT08",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu te rappelles un moment important de ma journée.",
+    "status": "published"
+  },
+  {
+    "id": "ATT09",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu gardes pour moi quelque chose que tu sais que j’aime.",
+    "status": "published"
+  },
+  {
+    "id": "ATT10",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "ATT",
+    "familyLabel": "Petites attentions",
+    "text": "Tu crées une petite tradition ou un souvenir qui nous ressemble.",
+    "status": "published"
+  },
+  {
+    "id": "COM01",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "Tu partages une niaiserie qui nous fait rire tous les deux.",
+    "status": "published"
+  },
+  {
+    "id": "COM02",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "Tu proposes un jeu juste pour avoir du plaisir.",
+    "status": "published"
+  },
+  {
+    "id": "COM03",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "Tu proposes une activité qu’on n’a jamais essayée ensemble.",
+    "status": "published"
+  },
+  {
+    "id": "COM04",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "Tu organises une petite aventure spontanée, si je suis disponible.",
+    "status": "published"
+  },
+  {
+    "id": "COM05",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "On se remémore des souvenirs drôles de nos débuts.",
+    "status": "published"
+  },
+  {
+    "id": "COM06",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "On découvre une passion ou un intérêt de l’autre.",
+    "status": "published"
+  },
+  {
+    "id": "COM07",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "Tu me proposes de bouger ou de faire du sport ensemble.",
+    "status": "published"
+  },
+  {
+    "id": "COM08",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "On cuisine, bricole ou crée quelque chose ensemble.",
+    "status": "published"
+  },
+  {
+    "id": "COM09",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "On joue à se redécouvrir sans se mettre de pression.",
+    "status": "published"
+  },
+  {
+    "id": "COM10",
+    "type": "preference_card",
+    "version": 1,
+    "locale": "fr-CA",
+    "family": "COM",
+    "familyLabel": "Plaisir et complicité",
+    "text": "On prend le temps de rêver à des aventures et des projets communs.",
+    "status": "published"
+  }
+]

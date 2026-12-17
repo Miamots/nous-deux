@@ -1,0 +1,502 @@
+[
+  {
+    "id": "E01",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Quel petit détail de notre quotidien te fait souvent sourire?",
+    "status": "published"
+  },
+  {
+    "id": "E02",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Si on avait un nom d’équipe, quel serait-il et pourquoi?",
+    "status": "published"
+  },
+  {
+    "id": "E03",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Quel fou rire te revient spontanément à l’esprit?",
+    "status": "published"
+  },
+  {
+    "id": "E04",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Quel jeu pourrais-tu jouer avec moi même un soir ordinaire?",
+    "status": "published"
+  },
+  {
+    "id": "E05",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Quelle habitude un peu drôle avons-nous développée ensemble?",
+    "status": "published"
+  },
+  {
+    "id": "E06",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Si notre couple avait une chanson thème amusante, laquelle choisirais-tu?",
+    "status": "published"
+  },
+  {
+    "id": "E07",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Quel personnage fictif nous ressemble un peu, selon toi?",
+    "status": "published"
+  },
+  {
+    "id": "E08",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Quelle nouvelle activité un peu inhabituelle aimerais-tu essayer avec moi?",
+    "status": "published"
+  },
+  {
+    "id": "E09",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Quel défi amusant et sans enjeu nous lancerais-tu?",
+    "status": "published"
+  },
+  {
+    "id": "E10",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "leger",
+    "optInRequired": false,
+    "text": "Quelle petite niaiserie aimerais-tu qu’on fasse plus souvent ensemble?",
+    "status": "published"
+  },
+  {
+    "id": "E11",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quel détail de notre rencontre te revient encore en tête?",
+    "status": "published"
+  },
+  {
+    "id": "E12",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quel souvenir de nous deux aimerais-tu revivre juste une fois?",
+    "status": "published"
+  },
+  {
+    "id": "E13",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quel moment ordinaire est devenu précieux avec les années?",
+    "status": "published"
+  },
+  {
+    "id": "E14",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quelle sortie ou aventure t’a particulièrement rapproché(e) de moi?",
+    "status": "published"
+  },
+  {
+    "id": "E15",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "De quel moment de notre histoire es-tu particulièrement fier ou fière?",
+    "status": "published"
+  },
+  {
+    "id": "E16",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quelle chanson, odeur ou ambiance te rappelle une époque de notre relation?",
+    "status": "published"
+  },
+  {
+    "id": "E17",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quelle photo de nous deux pourrais-tu regarder longtemps?",
+    "status": "published"
+  },
+  {
+    "id": "E18",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quel moment difficile avons-nous traversé d’une manière que tu apprécies, si tu souhaites en parler?",
+    "status": "published"
+  },
+  {
+    "id": "E19",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quelle première impression de moi te fait sourire aujourd’hui?",
+    "status": "published"
+  },
+  {
+    "id": "E20",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "souvenir",
+    "optInRequired": false,
+    "text": "Quel souvenir crois-tu que j’ai peut-être oublié?",
+    "status": "published"
+  },
+  {
+    "id": "E21",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "Quel geste récent de ma part t’a fait sentir que je pensais à toi?",
+    "status": "published"
+  },
+  {
+    "id": "E22",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "De quelle qualité chez moi aimerais-tu me parler aujourd’hui?",
+    "status": "published"
+  },
+  {
+    "id": "E23",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "Quel petit geste te fait du bien, mais auquel je ne pense pas forcément?",
+    "status": "published"
+  },
+  {
+    "id": "E24",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "Qu’est-ce que tu apprécies dans ma façon de te soutenir?",
+    "status": "published"
+  },
+  {
+    "id": "E25",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "Dans quel moment de notre quotidien te sens-tu particulièrement proche de moi?",
+    "status": "published"
+  },
+  {
+    "id": "E26",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "Quelle forme de reconnaissance te touche le plus?",
+    "status": "published"
+  },
+  {
+    "id": "E27",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "Quel petit plaisir pourrais-tu partager avec moi sans rien planifier?",
+    "status": "published"
+  },
+  {
+    "id": "E28",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "Qu’est-ce que tu aimes dans nos façons différentes de voir la vie?",
+    "status": "published"
+  },
+  {
+    "id": "E29",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "À quel moment te sens-tu vraiment écouté(e)?",
+    "status": "published"
+  },
+  {
+    "id": "E30",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "reconnaissance",
+    "optInRequired": false,
+    "text": "Quelle petite tradition aimerais-tu que nous gardions?",
+    "status": "published"
+  },
+  {
+    "id": "E31",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Quel intérêt as-tu découvert ou retrouvé récemment?",
+    "status": "published"
+  },
+  {
+    "id": "E32",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "De quoi aimerais-tu avoir davantage dans ta vie, pour toi-même?",
+    "status": "published"
+  },
+  {
+    "id": "E33",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Quelle expérience voudrais-tu que nous explorions ensemble un jour?",
+    "status": "published"
+  },
+  {
+    "id": "E34",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Comment imagines-tu un dimanche idéal dans quelques années?",
+    "status": "published"
+  },
+  {
+    "id": "E35",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Quelle chose aimerais-tu apprendre simplement par plaisir?",
+    "status": "published"
+  },
+  {
+    "id": "E36",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Qu’est-ce qui te donne de l’énergie ces temps-ci?",
+    "status": "published"
+  },
+  {
+    "id": "E37",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Quel projet personnel aimerais-tu que je comprenne mieux?",
+    "status": "published"
+  },
+  {
+    "id": "E38",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Quel équilibre entre moments seuls et moments à deux te convient maintenant?",
+    "status": "published"
+  },
+  {
+    "id": "E39",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Quelle petite aventure pourrait devenir un souvenir marquant pour nous?",
+    "status": "published"
+  },
+  {
+    "id": "E40",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "avenir",
+    "optInRequired": false,
+    "text": "Quelle valeur aimerais-tu continuer à faire vivre dans notre relation?",
+    "status": "published"
+  },
+  {
+    "id": "E41",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Qu’aimerais-tu que je comprenne mieux de ta réalité actuelle?",
+    "status": "published"
+  },
+  {
+    "id": "E42",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Quand tu as moins d’énergie, quel type de soutien te convient?",
+    "status": "published"
+  },
+  {
+    "id": "E43",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Comment pouvons-nous nous offrir plus de temps libre sans ajouter de pression?",
+    "status": "published"
+  },
+  {
+    "id": "E44",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Quel geste de tendresse te fait du bien lorsqu’il se présente au bon moment?",
+    "status": "published"
+  },
+  {
+    "id": "E45",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Comment aimes-tu qu’on te demande si tu souhaites de la proximité?",
+    "status": "published"
+  },
+  {
+    "id": "E46",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Qu’est-ce qui te permet de sentir que tu peux dire non sans que le lien soit menacé?",
+    "status": "published"
+  },
+  {
+    "id": "E47",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Quand une conversation devient exigeante, qu’est-ce qui pourrait t’aider à faire une pause?",
+    "status": "published"
+  },
+  {
+    "id": "E48",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Après une tension, qu’est-ce qui te permet parfois de te sentir disponible pour reprendre le lien?",
+    "status": "published"
+  },
+  {
+    "id": "E49",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Quelle petite chose en dehors de notre rôle de parent ou de nos responsabilités voudrais-tu retrouver ensemble?",
+    "status": "published"
+  },
+  {
+    "id": "E50",
+    "type": "envelope",
+    "version": 1,
+    "locale": "fr-CA",
+    "ambiance": "profond_tendresse",
+    "optInRequired": true,
+    "text": "Si tu pouvais choisir une intention douce pour nous ces temps-ci, laquelle serait-elle?",
+    "status": "published"
+  }
+]
