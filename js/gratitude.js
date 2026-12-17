@@ -1,3 +1,5 @@
+import { esc, loadJSON, saveJSON, todayFr } from './utils.js';
+
 const GRATITUDE_KEY = 'nous_deux_gratitudes';
 
 const DEFAULT_NOTES = [
@@ -10,17 +12,11 @@ const DEFAULT_NOTES = [
 ];
 
 export function loadGratitudes() {
-  try {
-    const raw = localStorage.getItem(GRATITUDE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return DEFAULT_NOTES;
+  return loadJSON(GRATITUDE_KEY, DEFAULT_NOTES);
 }
 
 export function saveGratitudes(list) {
-  try {
-    localStorage.setItem(GRATITUDE_KEY, JSON.stringify(list));
-  } catch {}
+  saveJSON(GRATITUDE_KEY, list);
 }
 
 let drawnNote = null;
@@ -36,7 +32,7 @@ export function renderGratitude(container) {
       <div class="card-kicker">Ce que j'aime de toi</div>
       <h2 class="card-title">Le bocal de reconnaissances</h2>
       <p class="helper-note">Aucun compteur ni performance : seulement des mots doux à relire quand ça fait du bien.</p>
-      ${drawnNote ? `<div class="jar-note">« ${drawnNote.text} »</div>` : ''}
+      ${drawnNote ? `<div class="jar-note">« ${esc(drawnNote.text)} »</div>` : ''}
       <div class="btn-row" style="justify-content:center;">
         <button id="btn-draw-note" class="btn">Piger un mot doux</button>
       </div>
@@ -71,7 +67,7 @@ export function renderGratitude(container) {
     const newNote = {
       id: 'grat-' + Date.now(),
       text,
-      date: new Date().toLocaleDateString('fr-CA'),
+      date: todayFr(),
       shared
     };
     list.unshift(newNote);

@@ -1,14 +1,23 @@
 // Moteur de suggestions déterministe (section 8 V1.1) + adaptation météo volontaire
-export async function loadGestes() {
-  const res = await fetch('./data/gestes.json');
-  return res.json();
+import { loadData } from './utils.js';
+
+export function loadGestes() {
+  return loadData('gestes');
 }
 
 export function filterAndPickGeste(
   gestes,
   { excludedIds = [], childrenContext = null, maxMinutes = 60, energy = null, needs = [] } = {}
 ) {
-  let eligible = gestes.filter((g) => {
+  const pool = gestes.filter((g) => g.status !== 'draft');
+  // Si toutes les idées ont été écartées, on repart à zéro (sans répéter la dernière).
+  if (pool.every((g) => excludedIds.includes(g.id))) {
+    const last = excludedIds[excludedIds.length - 1];
+    excludedIds.length = 0;
+    if (last) excludedIds.push(last);
+  }
+
+  let eligible = pool.filter((g) => {
     if (excludedIds.includes(g.id)) return false;
     if (g.timeMax && g.timeMax > maxMinutes) return false;
     if (childrenContext === 'E1' && g.childrenContext === 'E2') return false;
@@ -36,6 +45,7 @@ export function filterAndPickGeste(
     if (tem.length) eligible = tem;
   }
 
-  if (!eligible.length) return gestes[0];
+  if (!eligible.length) eligible = pool.filter((g) => !excludedIds.includes(g.id));
+  if (!eligible.length) return pool[0] || gestes[0];
   return eligible[Math.floor(Math.random() * eligible.length)];
 }

@@ -1,4 +1,19 @@
-export function renderJardin(container) {
+import { setSouvenirsCategory } from './souvenirs.js';
+
+const TARGETS = {
+  'Enveloppes': ['enveloppes'],
+  'Souvenirs': ['souvenirs', 'souvenirs'],
+  'Moment calme': ['accueil'],
+  'Nos projets': ['souvenirs', 'reves'],
+  'Gratitude': ['souvenirs', 'bocal'],
+  'Pas à pas': ['accueil'],
+  'Nos besoins': ['univers'],
+  'Ce qui éclaire': ['univers'],
+  'Complicité': ['univers'],
+  'Nos rêves': ['souvenirs', 'reves']
+};
+
+export function renderJardin(container, { navigate } = {}) {
   container.innerHTML = `
     <div class="greeting-block">
       <h1 class="greeting-title">Notre jardin</h1>
@@ -6,55 +21,63 @@ export function renderJardin(container) {
     </div>
 
     <div class="card garden-placeholder">
-      <img src="./assets/images/deux-arbres.png" alt="Nos deux arbres entrelacés" class="hero-trees" />
+      <img src="./assets/images/deux-arbres.webp" alt="Nos deux arbres entrelacés" class="hero-trees" />
       <h2 class="card-title">Le jardin commun</h2>
       <p class="card-text" style="margin-bottom:0;">Un espace calme pour visualiser vos repères, souvenirs et projets à deux.</p>
     </div>
 
     <div class="garden-grid">
-      <div class="garden-tile">
-        <img src="./assets/images/nav-enveloppes.png" alt="Enveloppes" />
+      <button type="button" class="garden-tile" data-tile="Enveloppes">
+        <img src="./assets/images/nav-enveloppes.webp" alt="Enveloppes" loading="lazy" />
         <div>Enveloppes</div>
-      </div>
-      <div class="garden-tile">
-        <img src="./assets/images/nav-polaroids.png" alt="Souvenirs photo" />
+      </button>
+      <button type="button" class="garden-tile" data-tile="Souvenirs">
+        <img src="./assets/images/nav-polaroids.webp" alt="Souvenirs photo" loading="lazy" />
         <div>Souvenirs</div>
-      </div>
-      <div class="garden-tile">
-        <img src="./assets/images/nav-banc.png" alt="Banc de repos" />
+      </button>
+      <button type="button" class="garden-tile" data-tile="Moment calme">
+        <img src="./assets/images/nav-banc.webp" alt="Banc de repos" loading="lazy" />
         <div>Moment calme</div>
-      </div>
-      <div class="garden-tile">
-        <img src="./assets/images/nav-pont.png" alt="Petit pont" />
+      </button>
+      <button type="button" class="garden-tile" data-tile="Nos projets">
+        <img src="./assets/images/nav-pont.webp" alt="Petit pont" loading="lazy" />
         <div>Nos projets</div>
-      </div>
-      <div class="garden-tile">
-        <img src="./assets/images/nav-etang.png" alt="Étang au nénuphar" />
+      </button>
+      <button type="button" class="garden-tile" data-tile="Gratitude">
+        <img src="./assets/images/nav-etang.webp" alt="Étang au nénuphar" loading="lazy" />
         <div>Gratitude</div>
-      </div>
-      <div class="garden-tile">
-        <img src="./assets/images/nav-sentier.png" alt="Sentier fleuri" />
+      </button>
+      <button type="button" class="garden-tile" data-tile="Pas à pas">
+        <img src="./assets/images/nav-sentier.webp" alt="Sentier fleuri" loading="lazy" />
         <div>Pas à pas</div>
-      </div>
+      </button>
     </div>
 
     <div class="garden-grid">
-      <div class="garden-tile">
-        <img src="./assets/images/jardin-pousses.png" alt="Jeunes pousses" />
+      <button type="button" class="garden-tile" data-tile="Nos besoins">
+        <img src="./assets/images/jardin-pousses.webp" alt="Jeunes pousses" loading="lazy" />
         <div>Nos besoins</div>
-      </div>
-      <div class="garden-tile">
-        <img src="./assets/images/jardin-lanterne.png" alt="Lanterne" />
+      </button>
+      <button type="button" class="garden-tile" data-tile="Ce qui éclaire">
+        <img src="./assets/images/jardin-lanterne.webp" alt="Lanterne" loading="lazy" />
         <div>Ce qui éclaire</div>
-      </div>
-      <div class="garden-tile">
-        <img src="./assets/images/jardin-oiseaux.png" alt="Oiseaux complices" />
+      </button>
+      <button type="button" class="garden-tile" data-tile="Complicité">
+        <img src="./assets/images/jardin-oiseaux.webp" alt="Oiseaux complices" loading="lazy" />
         <div>Complicité</div>
-      </div>
-      <div class="garden-tile">
-        <img src="./assets/images/jardin-boussole.png" alt="Boussole" />
+      </button>
+      <button type="button" class="garden-tile" data-tile="Nos rêves">
+        <img src="./assets/images/jardin-boussole.webp" alt="Boussole" loading="lazy" />
         <div>Nos rêves</div>
-      </div>
+      </button>
     </div>
   `;
+
+  container.querySelectorAll('[data-tile]').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const [tab, cat] = TARGETS[tile.dataset.tile] || ['accueil'];
+      if (cat) setSouvenirsCategory(cat);
+      navigate?.(tab);
+    });
+  });
 }

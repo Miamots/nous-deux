@@ -1,5 +1,6 @@
 import { loadGestes, filterAndPickGeste } from './suggestions.js';
 import { getCurrentUser } from './auth.js';
+import { esc, loadJSON, saveJSON, toast, todayFr } from './utils.js';
 
 const ENERGY_OPTIONS = [
   { id: 'pleine', emoji: '☀️', label: 'Pleine' },
@@ -38,38 +39,12 @@ const NOTE_TAGS = [
 const STORAGE_KEY = 'nous_deux_meteo';
 const DAILY_NOTES_KEY = 'nous_deux_daily_notes';
 
-function loadMeteo() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return {
-    energy: 'douce',
-    needs: ['calme'],
-    note: '',
-    shared: false
-  };
-}
+const DONE_KEY = 'nous_deux_gestes_faits';
 
-function saveMeteo(meteo) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(meteo));
-  } catch {}
-}
-
-function loadDailyNotes() {
-  try {
-    const raw = localStorage.getItem(DAILY_NOTES_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return [];
-}
-
-function saveDailyNotes(list) {
-  try {
-    localStorage.setItem(DAILY_NOTES_KEY, JSON.stringify(list));
-  } catch {}
-}
+const loadMeteo = () => loadJSON(STORAGE_KEY, { energy: 'douce', needs: ['calme'], note: '', shared: false });
+const saveMeteo = (meteo) => saveJSON(STORAGE_KEY, meteo);
+const loadDailyNotes = () => loadJSON(DAILY_NOTES_KEY, []);
+const saveDailyNotes = (list) => saveJSON(DAILY_NOTES_KEY, list);
 
 let excludedIds = [];
 let currentGeste = null;
@@ -77,11 +52,14 @@ let meteoOpen = false;
 let noteOpen = false;
 let selectedNoteTag = 'fierte';
 let noteConfirmation = false;
+let gesteLater = false;
+let gesteDone = false;
 
 export async function renderAccueil(container, { navigate }) {
   const user = getCurrentUser();
   const gestes = await loadGestes();
   const meteo = loadMeteo();
+  if (!Array.isArray(meteo.needs)) meteo.needs = [];
 
   if (!currentGeste) {
     currentGeste = filterAndPickGeste(gestes, {
@@ -100,12 +78,12 @@ export async function renderAccueil(container, { navigate }) {
 
   container.innerHTML = `
     <div class="greeting-block">
-      <h1 class="greeting-title">Bonjour ${user.displayName}</h1>
+      <h1 class="greeting-title">Bonjour ${esc(user.displayName)}</h1>
       <p class="greeting-date">Cultivons un petit moment simple aujourd'hui.</p>
     </div>
 
     <button id="btn-toggle-meteo" class="meteo-pill" aria-expanded="${meteoOpen}">
-      <span>${activeEnergy.emoji} <strong>Ma météo :</strong> ${activeEnergy.label}${needSummary ? ' • ' + needSummary : ''}${meteo.shared ? ' (partagée)' : ' (privée)'}</span>
+      <span>${activeEnergy.emoji} <strong>Ma météo :</strong> ${esc(activeEnergy.label)}${needSummary ? ' • ' + esc(needSummary) : ''}${meteo.shared ? ' (partagée)' : ' (privée)'}</span>
       <span>${meteoOpen ? 'Fermer' : 'Modifier'}</span>
     </button>
 
@@ -126,13 +104,13 @@ export async function renderAccueil(container, { navigate }) {
         <div class="chips-wrap">
           ${NEED_OPTIONS.map((n) => `
             <button type="button" class="chip ${meteo.needs.includes(n.id) ? 'selected' : ''}" data-need="${n.id}">
-              ${n.label}
+              ${esc(n.label)}
             </button>
           `).join('')}
         </div>
 
         <label class="field-label" for="meteo-note">Quelque chose que j'aimerais que tu saches</label>
-        <input id="meteo-note" class="text-input" type="text" placeholder="Ex. J'aimerais prendre 15 minutes pour décrocher en arrivant." value="${(meteo.note || '').replace(/"/g, '&quot;')}" />
+        <input id="meteo-note" class="text-input" type="text" placeholder="Ex. J'aimerais prendre 15 minutes pour décrocher en arrivant." value="${esc(meteo.note || '')}" />
 
         <label class="share-toggle">
           <input id="meteo-shared" type="checkbox" ${meteo.shared ? 'checked' : ''} />
@@ -157,7 +135,7 @@ export async function renderAccueil(container, { navigate }) {
         <div class="chips-wrap" style="margin-top:4px;">
           ${NOTE_TAGS.map((t) => `
             <button type="button" class="chip ${selectedNoteTag === t.id ? 'selected' : ''}" data-note-tag="${t.id}">
-              ${t.label}
+              ${esc(t.label)}
             </button>
           `).join('')}
         </div>
@@ -174,19 +152,27 @@ export async function renderAccueil(container, { navigate }) {
       `}
     </div>
 
+    ${gesteLater ? `
     <div class="card card-sage">
-      <div class="card-kicker">L'idée du jour • ~${currentGeste.timeMax} min</div>
-      <h2 class="card-title">${currentGeste.familyLabel}</h2>
-      <p class="card-text">${currentGeste.text}</p>
+      <div class="card-kicker">L'idée du jour</div>
+      <p class="card-text">C'est noté, on garde ça pour plus tard. Aucune pression.</p>
+      <button id="btn-back-idea" class="btn">Me proposer une idée</button>
+    </div>
+    ` : `
+    <div class="card card-sage">
+      <div class="card-kicker">L'idée du jour • ~${esc(currentGeste.timeMax)} min</div>
+      <h2 class="card-title">${esc(currentGeste.familyLabel)}</h2>
+      <p class="card-text">${esc(currentGeste.text)}</p>
       <div class="btn-row">
-        <button id="btn-faire" class="btn btn-primary">Faire</button>
+        <button id="btn-faire" class="btn btn-primary ${gesteDone ? 'is-done' : ''}" ${gesteDone ? 'disabled' : ''}>${gesteDone ? 'Fait ✓' : 'Faire'}</button>
         <button id="btn-autre" class="btn">Autre idée</button>
-        <button id="btn-later" class="btn">Pas maintenant</button>
+        ${gesteDone ? '' : '<button id="btn-later" class="btn">Pas maintenant</button>'}
       </div>
     </div>
+    `}
 
     <div class="card card-terracotta card-with-img">
-      <img src="./assets/images/nav-enveloppes.png" alt="Enveloppe" class="card-thumb" />
+      <img src="./assets/images/nav-enveloppes.webp" alt="Enveloppe" class="card-thumb" />
       <div>
         <div class="card-kicker">Nouveauté</div>
         <h2 class="card-title">Une enveloppe vous attend</h2>
@@ -198,19 +184,19 @@ export async function renderAccueil(container, { navigate }) {
     <h3 class="section-heading">Tes intentions</h3>
     <div class="intent-grid">
       <button class="intent-tile intent-sage intent-tile-img" data-go="univers">
-        <img src="./assets/images/jardin-bouquet.png" alt="" class="intent-thumb" />
+        <img src="./assets/images/jardin-bouquet.webp" alt="" class="intent-thumb" />
         <span>Lui faire plaisir</span>
       </button>
       <button class="intent-tile intent-ochre intent-tile-img" data-go="accueil">
-        <img src="./assets/images/famille-tem.png" alt="" class="intent-thumb" />
+        <img src="./assets/images/famille-tem.webp" alt="" class="intent-thumb" />
         <span>Passer un moment</span>
       </button>
       <button class="intent-tile intent-slate intent-tile-img" data-go="enveloppes">
-        <img src="./assets/images/nav-enveloppes.png" alt="" class="intent-thumb" />
+        <img src="./assets/images/nav-enveloppes.webp" alt="" class="intent-thumb" />
         <span>Mieux nous connaître</span>
       </button>
       <button class="intent-tile intent-terracotta intent-tile-img" data-go="souvenirs">
-        <img src="./assets/images/nav-polaroids.png" alt="" class="intent-thumb" />
+        <img src="./assets/images/nav-polaroids.webp" alt="" class="intent-thumb" />
         <span>Notre histoire</span>
       </button>
     </div>
@@ -283,7 +269,7 @@ export async function renderAccueil(container, { navigate }) {
       id: 'note-' + Date.now(),
       tag: tagLabel,
       text,
-      date: new Date().toLocaleDateString('fr-CA'),
+      date: todayFr(),
       shared,
       hearted: false,
       reply: ''
@@ -294,7 +280,27 @@ export async function renderAccueil(container, { navigate }) {
     renderAccueil(container, { navigate });
   });
 
+  container.querySelector('#btn-faire')?.addEventListener('click', () => {
+    const done = loadJSON(DONE_KEY, []);
+    done.unshift({ id: currentGeste.id, text: currentGeste.text, date: todayFr() });
+    saveJSON(DONE_KEY, done.slice(0, 200));
+    gesteDone = true;
+    toast('Beau geste 🌱 Il est noté pour toi seulement.');
+    renderAccueil(container, { navigate });
+  });
+
+  container.querySelector('#btn-later')?.addEventListener('click', () => {
+    gesteLater = true;
+    renderAccueil(container, { navigate });
+  });
+
+  container.querySelector('#btn-back-idea')?.addEventListener('click', () => {
+    gesteLater = false;
+    renderAccueil(container, { navigate });
+  });
+
   container.querySelector('#btn-autre')?.addEventListener('click', () => {
+    gesteDone = false;
     excludedIds.push(currentGeste.id);
     currentGeste = filterAndPickGeste(gestes, {
       excludedIds,

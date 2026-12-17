@@ -491,6 +491,10 @@
   text-align: center;
   font-size: 0.85rem;
   font-weight: 500;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  width: 100%;
+  cursor: pointer;
 }
 
 .garden-tile img {
@@ -501,3 +505,87 @@
   margin: 0 auto 8px;
   mix-blend-mode: multiply;
 }
+
+/* ---------- Ajouts : messages, panneau, quiz ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  transition: opacity .25s ease, transform .25s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(440px, calc(100% - 32px));
+  background: var(--text-main);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  z-index: 60;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.toast-btn {
+  border: 0;
+  background: var(--ochre);
+  color: var(--text-main);
+  font: 600 0.8rem var(--font-sans);
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(47, 51, 43, 0.35);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+}
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface-card);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+.quiz-progress {
+  height: 6px;
+  background: var(--sage-soft);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin: 4px 0 14px;
+}
+.quiz-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--sage);
+  transition: width .3s ease;
+}
+.quiz-option { text-align: left; width: 100%; }
+.quiz-option.selected { background: var(--sage-soft); border-color: var(--sage); }
+.quiz-result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.quiz-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--sage-soft);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.quiz-bar > span { display: block; height: 100%; background: var(--olive); }
+
+.btn.is-done { background: var(--sage-soft); border-color: var(--sage); }
+
+.garden-tile:active { transform: scale(0.98); }
+.btn:disabled { opacity: .5; cursor: default; }

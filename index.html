@@ -6,6 +6,10 @@
   <title>Nous deux — Cultiver ce qui nous unit</title>
   <meta name="theme-color" content="#F8F4EB" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Nous deux" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -20,13 +24,14 @@
         <span class="brand-subtitle">Cultiver ce qui nous unit</span>
       </div>
       <div class="header-actions">
-        <button id="btn-auth" class="icon-btn" aria-label="Profil et réglages">V</button>
+        <button id="btn-auth" class="icon-btn" aria-label="Profil et réglages" aria-haspopup="dialog">V</button>
       </div>
     </header>
 
     <main id="main-content" class="main-content" aria-live="polite">
-      <!-- Le contenu actif est injecté par les modules JS -->
+      <p class="helper-note" style="text-align:center; padding:40px 0;">Chargement…</p>
     </main>
+    <noscript><p style="padding:20px;">Cette application a besoin de JavaScript.</p></noscript>
 
     <nav class="bottom-nav" aria-label="Navigation principale">
       <button class="nav-item active" data-tab="accueil">

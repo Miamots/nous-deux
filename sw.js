@@ -1,5 +1,20 @@
-const CACHE_NAME = 'nous-deux-v1';
-const ASSETS = [
+/*
+ * Service worker de « Nous deux »
+ *
+ * Stratégie pensée pour que les mises à jour arrivent tout de suite :
+ *  - Code et contenus (HTML, JS, CSS, JSON) : RÉSEAU D'ABORD.
+ *    Chaque ouverture récupère la dernière version en ligne ; le cache
+ *    ne sert qu'en secours quand il n'y a pas de connexion.
+ *  - Images et polices : CACHE D'ABORD, puis rafraîchies en arrière-plan.
+ *
+ * Après une modification, il suffit de recharger la page.
+ * Pour forcer aussi le renouvellement des images, augmentez VERSION.
+ */
+const VERSION = '2026-12-17.1';
+const CODE_CACHE = `nous-deux-code-${VERSION}`;
+const MEDIA_CACHE = `nous-deux-media-${VERSION}`;
+
+const PRECACHE = [
   './',
   './index.html',
   './manifest.json',
@@ -8,6 +23,7 @@ const ASSETS = [
   './js/app.js',
   './js/firebase.js',
   './js/auth.js',
+  './js/utils.js',
   './js/accueil.js',
   './js/quiz.js',
   './js/univers.js',
@@ -27,23 +43,70 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CODE_CACHE)
+      .then((cache) => cache.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' }))))
+      .catch(() => {})
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== CODE_CACHE && k !== MEDIA_CACHE).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data === 'GET_VERSION') event.source?.postMessage({ type: 'VERSION', version: VERSION });
+});
+
+function isMedia(url) {
+  return /\.(webp|png|jpe?g|gif|svg|ico|woff2?)$/i.test(url.pathname) ||
+    url.hostname === 'fonts.gstatic.com';
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(CODE_CACHE);
+  try {
+    const fresh = await fetch(request, { cache: 'no-cache' });
+    if (fresh.ok) cache.put(request, fresh.clone());
+    return fresh;
+  } catch (err) {
+    const cached = await cache.match(request, { ignoreSearch: true }) ||
+      (request.mode === 'navigate' ? await cache.match('./index.html') : null);
+    if (cached) return cached;
+    throw err;
+  }
+}
+
+async function cacheFirst(request, event) {
+  const cache = await caches.open(MEDIA_CACHE);
+  const cached = await cache.match(request);
+  const refresh = fetch(request)
+    .then((res) => { if (res.ok || res.type === 'opaque') cache.put(request, res.clone()); return res; })
+    .catch(() => null);
+  if (cached) {
+    event.waitUntil(refresh);
+    return cached;
+  }
+  return (await refresh) || Response.error();
+}
+
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
-  );
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const sameOrigin = url.origin === self.location.origin;
+  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (!sameOrigin && !isFont) return; // Firebase, etc. : on ne touche à rien
+
+  if (isMedia(url)) {
+    event.respondWith(cacheFirst(request, event));
+  } else {
+    event.respondWith(networkFirst(request));
+  }
 });

@@ -1,4 +1,5 @@
-import { renderQuiz } from './quiz.js';
+import { renderQuiz, getQuizState } from './quiz.js';
+import { esc, loadData, loadJSON } from './utils.js';
 import { NEED_REFLECTION_QUESTIONS } from './assistant-ia.js';
 
 const NEEDS_KEY = 'nous_deux_essential_needs';
@@ -44,11 +45,7 @@ const DEFAULT_NEEDS = [
 ];
 
 function loadNeeds() {
-  try {
-    const raw = localStorage.getItem(NEEDS_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return DEFAULT_NEEDS;
+  return loadJSON(NEEDS_KEY, DEFAULT_NEEDS);
 }
 
 let expandedNeedId = null;
@@ -56,9 +53,11 @@ let showBank = false;
 let showQuestions = false;
 
 export async function renderUnivers(container) {
-  const res = await fetch('./data/preferences.json');
-  const prefs = await res.json();
+  const prefs = await loadData('preferences');
   const myNeeds = loadNeeds();
+  const quiz = getQuizState();
+  const quizStarted = Object.keys(quiz.answers || {}).length > 0;
+  const quizLabel = quiz.done ? 'Voir mes résultats' : quizStarted ? 'Reprendre le quiz' : 'Commencer le quiz';
 
   container.innerHTML = `
     <div class="greeting-block">
@@ -67,7 +66,7 @@ export async function renderUnivers(container) {
     </div>
 
     <div class="card garden-placeholder" style="padding:14px;">
-      <img src="./assets/images/deux-arbres.png" alt="Nos deux arbres" class="hero-trees" style="max-width:190px; margin-bottom:0;" />
+      <img src="./assets/images/deux-arbres.webp" alt="Nos deux arbres" class="hero-trees" style="max-width:190px; margin-bottom:0;" />
     </div>
 
     <h3 class="section-heading">Nos besoins respectifs</h3>
@@ -75,7 +74,7 @@ export async function renderUnivers(container) {
       <div class="universe-col universe-sage">
         <div class="card-kicker">Mon univers</div>
         <ul class="universe-list">
-          ${myNeeds.map((n) => `<li>${n.title.replace(/^Me sentir\s+/i, '').replace(/\(e\)/g, '')}</li>`).join('')}
+          ${myNeeds.map((n) => `<li>${esc(n.title.replace(/^Me sentir\s+/i, '').replace(/\(e\)/g, ''))}</li>`).join('')}
         </ul>
       </div>
       <div class="universe-col universe-terracotta">
@@ -92,8 +91,8 @@ export async function renderUnivers(container) {
     <h3 class="section-heading">Mes trois besoins essentiels</h3>
     ${myNeeds.map((need) => `
       <div class="card">
-        <h2 class="card-title">${need.title}</h2>
-        <p class="card-text">${need.description}</p>
+        <h2 class="card-title">${esc(need.title)}</h2>
+        <p class="card-text">${esc(need.description)}</p>
         <button class="btn" data-toggle-need="${need.id}">
           ${expandedNeedId === need.id ? 'Fermer l’exploration' : 'Explorer les façons de nourrir ce besoin'}
         </button>
@@ -102,17 +101,17 @@ export async function renderUnivers(container) {
           <div class="need-pillars">
             <div class="pillar-box pillar-sage">
               <div class="pillar-title">Ce que je peux cultiver moi-même</div>
-              <ul>${need.self.map((i) => `<li>${i}</li>`).join('')}</ul>
+              <ul>${need.self.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
             </div>
             <div class="pillar-box pillar-terracotta">
               <div class="pillar-title">Ce qui me fait du bien dans notre relation</div>
-              <ul>${need.couple.map((i) => `<li>${i}</li>`).join('')}</ul>
+              <ul>${need.couple.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
             </div>
             <div class="pillar-box pillar-ochre">
               <div class="pillar-title">Ce que je peux nourrir ailleurs dans ma vie</div>
-              <ul>${need.elsewhere.map((i) => `<li>${i}</li>`).join('')}</ul>
+              <ul>${need.elsewhere.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
             </div>
-            <p class="need-understanding"><strong>Ce que j’aimerais que tu comprennes :</strong> ${need.understanding}</p>
+            <p class="need-understanding"><strong>Ce que j’aimerais que tu comprennes :</strong> ${esc(need.understanding)}</p>
           </div>
         ` : ''}
       </div>
@@ -149,17 +148,17 @@ export async function renderUnivers(container) {
     <div class="card card-sage">
       <h2 class="card-title">Quiz : Ce qui me fait sentir aimé(e)</h2>
       <p class="card-text">12 situations concrètes pour explorer tes 6 familles de connexion.</p>
-      <button id="btn-start-quiz" class="btn btn-primary">Commencer le quiz</button>
+      <button id="btn-start-quiz" class="btn btn-primary">${quizLabel}</button>
     </div>
 
     <h3 class="section-heading">Aperçu des cartes de préférences</h3>
-    ${prefs.slice(0, 6).map((p) => `
+    ${Object.values(prefs.reduce((acc, p) => { acc[p.family] ??= p; return acc; }, {})).map((p) => `
       <div class="card">
         <div class="family-header">
-          <img src="./assets/images/famille-${(p.family || 'par').toLowerCase()}.png" alt="${p.family}" class="family-icon" />
-          <div class="card-kicker" style="margin-bottom:0;">${p.id} • ${p.familyLabel || p.family}</div>
+          <img src="./assets/images/famille-${(p.family || 'par').toLowerCase()}.webp" alt="" loading="lazy" class="family-icon" />
+          <div class="card-kicker" style="margin-bottom:0;">${esc(p.id)} • ${esc(p.familyLabel || p.family)}</div>
         </div>
-        <p class="card-text" style="margin-bottom:0;">${p.text}</p>
+        <p class="card-text" style="margin-bottom:0;">${esc(p.text)}</p>
       </div>
     `).join('')}
   `;
@@ -182,5 +181,8 @@ export async function renderUnivers(container) {
     renderUnivers(container);
   });
 
-  container.querySelector('#btn-start-quiz')?.addEventListener('click', () => renderQuiz(container));
+  container.querySelector('#btn-start-quiz')?.addEventListener('click', () => {
+    renderQuiz(container, { onExit: () => { renderUnivers(container); window.scrollTo({ top: 0 }); } });
+    window.scrollTo({ top: 0 });
+  });
 }

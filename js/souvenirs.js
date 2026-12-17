@@ -1,4 +1,5 @@
 import { renderGratitude, loadGratitudes } from './gratitude.js';
+import { esc, loadData, loadJSON, saveJSON, todayFr } from './utils.js';
 
 const STORIES_KEY = 'nous_deux_stories';
 const DAILY_NOTES_KEY = 'nous_deux_daily_notes';
@@ -14,39 +15,19 @@ const CATEGORIES = [
   { id: 'reves', label: 'Nos rêves' }
 ];
 
-function loadStories() {
-  try {
-    const raw = localStorage.getItem(STORIES_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return [];
-}
-
-function saveStories(list) {
-  try {
-    localStorage.setItem(STORIES_KEY, JSON.stringify(list));
-  } catch {}
-}
-
-function loadDailyNotes() {
-  try {
-    const raw = localStorage.getItem(DAILY_NOTES_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return [];
-}
-
-function saveDailyNotes(list) {
-  try {
-    localStorage.setItem(DAILY_NOTES_KEY, JSON.stringify(list));
-  } catch {}
-}
+const loadStories = () => loadJSON(STORIES_KEY, []);
+const saveStories = (list) => saveJSON(STORIES_KEY, list);
+const loadDailyNotes = () => loadJSON(DAILY_NOTES_KEY, []);
+const saveDailyNotes = (list) => saveJSON(DAILY_NOTES_KEY, list);
 
 let activeCategory = 'tous';
 
+export function setSouvenirsCategory(cat) {
+  if (CATEGORIES.some((c) => c.id === cat)) activeCategory = cat;
+}
+
 export async function renderSouvenirs(container) {
-  const res = await fetch('./data/photos.json');
-  const photos = await res.json();
+  const photos = await loadData('photos');
   const stories = loadStories();
   const dailyNotes = loadDailyNotes();
   const gratitudes = loadGratitudes();
@@ -60,13 +41,13 @@ export async function renderSouvenirs(container) {
     <div class="category-tabs" role="tablist">
       ${CATEGORIES.map((c) => `
         <button class="cat-tab ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}">
-          ${c.label}
+          ${esc(c.label)}
         </button>
       `).join('')}
     </div>
 
     <div class="card card-with-img" style="padding:12px 16px;">
-      <img src="./assets/images/nav-polaroids.png" alt="Souvenirs photo" class="card-thumb" style="width:56px; height:56px;" />
+      <img src="./assets/images/nav-polaroids.webp" alt="Souvenirs photo" class="card-thumb" style="width:56px; height:56px;" />
       <p class="helper-note" style="margin-bottom:0;">Seuls les contenus volontairement partagés viennent alimenter votre histoire commune.</p>
     </div>
     <div id="histoire-body"></div>
@@ -93,9 +74,9 @@ export async function renderSouvenirs(container) {
       dailyNotes.forEach((n) => {
         html += `
           <div class="card card-ochre">
-            <div class="memory-meta"><span>${n.tag} • ${n.shared ? 'Partagé' : 'Privé'}</span><span>${n.date}</span></div>
-            <p class="card-text" style="margin-bottom:10px;">${n.text}</p>
-            ${n.reply ? `<p class="helper-note" style="color:var(--olive); font-style:italic; margin-bottom:8px;">« ${n.reply} »</p>` : ''}
+            <div class="memory-meta"><span>${esc(n.tag)} • ${n.shared ? 'Partagé' : 'Privé'}</span><span>${esc(n.date)}</span></div>
+            <p class="card-text" style="margin-bottom:10px; white-space:pre-line;">${esc(n.text)}</p>
+            ${n.reply ? `<p class="helper-note" style="color:var(--olive); font-style:italic; margin-bottom:8px;">« ${esc(n.reply)} »</p>` : ''}
             <div class="btn-row" style="align-items:center;">
               <button class="btn" data-heart="${n.id}" aria-pressed="${!!n.hearted}">
                 ${n.hearted ? '♥' : '♡'}
@@ -130,8 +111,8 @@ export async function renderSouvenirs(container) {
     stories.forEach((s) => {
       html += `
         <div class="card">
-          <div class="memory-meta"><span>Petite histoire</span><span>${s.date}</span></div>
-          <p class="card-text" style="margin-bottom:0;">${s.text}</p>
+          <div class="memory-meta"><span>Petite histoire</span><span>${esc(s.date)}</span></div>
+          <p class="card-text" style="margin-bottom:0; white-space:pre-line;">${esc(s.text)}</p>
         </div>
       `;
     });
@@ -141,8 +122,8 @@ export async function renderSouvenirs(container) {
     const sample = gratitudes[0];
     html += `
       <div class="card card-ochre">
-        <div class="memory-meta"><span>Ce que j'aime de toi</span><span>${sample.date}</span></div>
-        <p class="card-text" style="margin-bottom:0; font-style:italic;">« ${sample.text} »</p>
+        <div class="memory-meta"><span>Ce que j'aime de toi</span><span>${esc(sample.date)}</span></div>
+        <p class="card-text" style="margin-bottom:0; font-style:italic;">« ${esc(sample.text)} »</p>
       </div>
     `;
   }
@@ -178,8 +159,8 @@ export async function renderSouvenirs(container) {
     html += `<h3 class="section-heading">Invitations photo</h3>`;
     html += photos.slice(0, 6).map((p) => `
       <div class="card">
-        <div class="card-kicker">${p.id}${p.requiresPartnerConsent ? ' • Accord mutuel requis' : ''}</div>
-        <p class="card-text" style="margin-bottom:0;">${p.text}</p>
+        <div class="card-kicker">${esc(p.id)}${p.requiresPartnerConsent ? ' • Accord mutuel requis' : ''}</div>
+        <p class="card-text" style="margin-bottom:0;">${esc(p.text)}</p>
       </div>
     `).join('');
   }
@@ -202,7 +183,7 @@ export async function renderSouvenirs(container) {
   body.querySelectorAll('[data-send-reply]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.sendReply;
-      const input = body.querySelector(`[data-reply-input="${id}"]`);
+      const input = body.querySelector(`[data-reply-input="${CSS.escape(id)}"]`);
       const text = input?.value?.trim();
       if (!text) return;
       const list = loadDailyNotes();
@@ -222,7 +203,7 @@ export async function renderSouvenirs(container) {
     list.unshift({
       id: 'story-' + Date.now(),
       text,
-      date: new Date().toLocaleDateString('fr-CA')
+      date: todayFr()
     });
     saveStories(list);
     renderSouvenirs(container);
