@@ -126,3 +126,4 @@ Rôle de chaque section : **Nos univers** comprendre et découvrir · **Cultiver
 - Activités : ajoutées au catalogue des idées (marque-pages, « Ça me tente ») mais jamais tirées comme inspiration du jour. Codes de la banque interprétés : énergie F/M/H = douce/moyenne/active; `childrenContext` E1 = possible avec les enfants autour.
 - Histoire › Nos enveloppes : les enveloppes ouvertes ensemble (lien vers l'onglet Enveloppes pour relire).
 - Jardin : chaque élément mène à la fonctionnalité qu'il représente (ex. Moment calme → Passer un moment, énergie douce).
+- Photo et vocal avant d’être relié·e : possibles, gardés pour soi seulement (Storage `users/{uid}/media/`, règle propriétaire seulement). Une fois reliés : partagés, comme avant.

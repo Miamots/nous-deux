@@ -534,13 +534,23 @@ async function storage() {
   return S;
 }
 
-/** Envoie une photo ou un vocal; renvoie { url, path }. Seuls les deux membres du couple peuvent le lire. */
+/** Photo ou vocal possible dès qu'on est connecté·e (avant d'être relié·e : gardé pour soi). */
+export const canUploadMedia = () => !!state.user;
+
+/**
+ * Envoie une photo ou un vocal; renvoie { url, path }.
+ * Relié·e : couples/{code}/media/{auteur}/… (lisible par vous deux).
+ * Pas encore relié·e : users/{uid}/media/… (lisible par soi seulement).
+ */
 export async function uploadMedia(blob, { kind, itemId }) {
-  if (!isLinked()) throw new Error('Reliez vos comptes pour envoyer une photo ou un vocal.');
+  if (!state.user) throw new Error('Connecte-toi pour ajouter une photo ou un vocal.');
   const { mod, st } = await storage();
   const type = blob.type || (kind === 'photo' ? 'image/jpeg' : 'audio/webm');
   const ext = kind === 'photo' ? 'jpg' : (type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm');
-  const path = `couples/${state.coupleId}/media/${state.user.uid}/${itemId}-${kind}.${ext}`;
+  const file = `${itemId}-${kind}.${ext}`;
+  const path = isLinked()
+    ? `couples/${state.coupleId}/media/${state.user.uid}/${file}`
+    : `users/${state.user.uid}/media/${file}`;
   const ref = mod.ref(st, path);
   await mod.uploadBytes(ref, blob, { contentType: type });
   return { url: await mod.getDownloadURL(ref), path };

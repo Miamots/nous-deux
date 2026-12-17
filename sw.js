@@ -10,7 +10,7 @@
  * Après une modification, il suffit de recharger la page.
  * Pour forcer aussi le renouvellement des images, augmentez VERSION.
  */
-const VERSION = '2026-12-17.13';
+const VERSION = '2026-12-17.14';
 const CODE_CACHE = `nous-deux-code-${VERSION}`;
 const MEDIA_CACHE = `nous-deux-media-${VERSION}`;
 

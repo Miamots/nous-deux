@@ -9,7 +9,7 @@ import { setUniversIntent } from './univers.js';
 import { setSouvenirsCategory } from './souvenirs.js';
 import { loadGratitudes, saveGratitudes } from './gratitude.js';
 import {
-  getPartner, partnerMeteo, isLinked, uploadMedia, sendInvite, answerInvite, envelopeExchange
+  getPartner, partnerMeteo, isLinked, uploadMedia, canUploadMedia, sendInvite, answerInvite, envelopeExchange
 } from './sync.js';
 import { nouveautes, markSeen, partnerMeteoIsNew } from './nouveautes.js';
 import { shrinkPhoto, createRecorder, voiceSupported, fmtDur, MAX_VOICE_SECONDS } from './media.js';
@@ -486,7 +486,7 @@ export async function renderAccueil(container, { navigate }) {
           </div>` : ''}
         <textarea id="daily-note-text" class="text-input" rows="4" placeholder="${esc(hasMedia ? 'Quelques mots pour accompagner (facultatif)…' : kind ? kind.hint : 'Écris ce que tu veux, comme ça vient…')}">${esc(composer.draft || '')}</textarea>
 
-        ${linked ? `
+        ${canUploadMedia() ? `
           <div class="media-block">
             ${composer.photo ? `
               <div class="media-preview">
@@ -513,7 +513,14 @@ export async function renderAccueil(container, { navigate }) {
               </div>` : ''}
           </div>` : ''}
 
-        ${hasMedia || composer.recording ? `
+        ${(hasMedia || composer.recording) && !linked ? `
+          ${composer.photo ? `
+            <label class="share-toggle photo-consent">
+              <input type="checkbox" id="photo-consent" ${composer.photoConsent ? 'checked' : ''} />
+              <span>J’ai l’accord des personnes qui apparaissent sur cette photo pour la garder ici.</span>
+            </label>` : ''}
+          <p class="helper-note">Pour l’instant, gardé pour toi seule ou seul : vos comptes ne sont pas encore reliés. Ensuite, les photos et les vocaux seront partagés avec ton partenaire.</p>
+        ` : hasMedia || composer.recording ? `
           ${composer.photo ? `
             <label class="share-toggle photo-consent">
               <input type="checkbox" id="photo-consent" ${composer.photoConsent ? 'checked' : ''} />
@@ -530,7 +537,7 @@ export async function renderAccueil(container, { navigate }) {
             : 'Visible par toi seulement, dans Notre histoire. Tu pourras choisir de le partager plus tard.'}</p>
         `}
         <div class="btn-row">
-          <button id="btn-save-daily-note" class="btn btn-primary" ${composer.recording ? 'disabled' : ''}>${hasMedia || composer.shared ? 'Partager' : 'Garder'}</button>
+          <button id="btn-save-daily-note" class="btn btn-primary" ${composer.recording ? 'disabled' : ''}>${(hasMedia && linked) || (!hasMedia && composer.shared) ? 'Partager' : 'Garder'}</button>
           <button id="btn-cancel-note" class="btn">Annuler</button>
         </div>
       `}
@@ -769,7 +776,7 @@ export async function renderAccueil(container, { navigate }) {
       $('#photo-consent')?.focus();
       return;
     }
-    const shared = withMedia ? true : !!composer.shared;
+    const shared = withMedia ? isLinked() : !!composer.shared;
     const prefix = composer.kind === 'aime' ? 'grat' : composer.kind === 'garder' ? 'story' : 'note';
     const id = `${prefix}-${Date.now()}`;
     const media = {};
@@ -790,7 +797,7 @@ export async function renderAccueil(container, { navigate }) {
         console.warn(err);
         toast('L’envoi n’a pas fonctionné. Vérifie ta connexion et réessaie.', { duration: 5000 });
         btn.disabled = false;
-        btn.textContent = 'Partager';
+        btn.textContent = isLinked() ? 'Partager' : 'Garder';
         return;
       }
     }
