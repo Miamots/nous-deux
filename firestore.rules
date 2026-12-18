@@ -119,6 +119,56 @@ service cloud.firestore {
         }
       }
 
+      // ---- v19 — Quiz à deux (« Je te découvre », « Nous nous découvrons ») ----
+      // Même protocole que les enveloppes : le document ne contient jamais les réponses.
+      // Le dévoilement n'est accepté que si les deux membres actuels ont répondu ET donné leur accord.
+      match /quizzes/{qid} {
+        function qAnswerExists(uid) {
+          return exists(/databases/$(database)/documents/couples/$(cid)/quizzes/$(qid)/answers/$(uid));
+        }
+        function qReadyAndAnswered() {
+          let m = coupleOf(cid).members;
+          return m.size() == 2
+            && request.resource.data.ready.get(m[0], false) == true
+            && request.resource.data.ready.get(m[1], false) == true
+            && request.resource.data.answered.get(m[0], false) == true
+            && request.resource.data.answered.get(m[1], false) == true
+            && qAnswerExists(m[0]) && qAnswerExists(m[1]);
+        }
+
+        allow read: if isMember(cid);
+
+        allow create: if isMember(cid)
+          && request.resource.data.from == me()
+          && request.resource.data.quizId is string
+          && request.resource.data.mode in ['toi', 'nous']
+          && (request.resource.data.mode == 'nous' || request.resource.data.about in coupleOf(cid).members)
+          && request.resource.data.revealed == false
+          && request.resource.data.answered == {}
+          && request.resource.data.ready == {};
+
+        allow update: if isMember(cid)
+          && !changed().hasAny(['quizId', 'mode', 'about', 'title', 'from', 'fromName', 'createdAt'])
+          && onlyMyKey('answered') && onlyMyKey('ready')
+          && (
+            request.resource.data.revealed == resource.data.revealed
+            || (resource.data.revealed == false && request.resource.data.revealed == true && qReadyAndAnswered())
+          );
+
+        // Une proposition pas encore dévoilée peut être annulée par l'un ou l'autre.
+        allow delete: if isMember(cid) && resource.data.revealed == false;
+
+        match /answers/{uid} {
+          function q() { return get(/databases/$(database)/documents/couples/$(cid)/quizzes/$(qid)).data; }
+          allow read: if isMember(cid) && (me() == uid || q().revealed == true);
+          allow create, update: if isMember(cid) && me() == uid
+            && q().revealed == false
+            && request.resource.data.text is string
+            && request.resource.data.text.size() <= 4000;
+          allow delete: if isMember(cid) && me() == uid;
+        }
+      }
+
       // ---- Invitations « moment à deux » ----
       match /invites/{iid} {
         allow read: if isMember(cid);

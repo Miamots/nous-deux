@@ -1,6 +1,6 @@
 import {
   getTodayInspiration, nextInspiration, setTodayHidden, showInspiration,
-  loadInspirations, loadBookmarks, isBookmarked, addBookmark, removeBookmark, partnerUniversAvailable
+  loadInspirations, loadBookmarks, isBookmarked, addBookmark, removeBookmark, partnerUniversAvailable, setEnvieShared
 } from './suggestions.js';
 import { getCurrentUser } from './auth.js';
 import { esc, loadData, loadJSON, saveJSON, toast, todayFr } from './utils.js';
@@ -91,7 +91,9 @@ const INSPIRATION_ART = {
   'G:ATT': `${IMG}/jardin-bouquet.webp`,
   'G:COM': `${ILLU}/inspiration-ecoute.webp`,
   ENV: `${IMG}/nav-enveloppes.webp`,
-  ACT: `${IMG}/famille-tem.webp`
+  ACT: `${IMG}/famille-tem.webp`,
+  QUIZ: `${IMG}/jardin-pousses.webp`,   // v19 : quiz « Je me découvre »
+  QUIZ2: `${IMG}/jardin-oiseaux.webp`   // v19 : quiz à deux
 };
 
 /** Depuis « Une attention pour toi », « Passer un moment » ou Nos univers : afficher cette idée et ouvrir son choix de suite. */
@@ -103,6 +105,16 @@ export function tryIdea(id) {
 }
 let justTried = false;
 let lastRerender = null;
+let scrollToShare = false;
+
+/** v19 — Depuis Mon jardin intérieur : un NOUVEAU brouillon de partage, avec seulement le texte choisi par l'auteur.
+ * La page du journal reste privée; rien ne part tant que la personne n'a pas touché « Partager ». */
+export function shareFromJournal(text) {
+  composer = freshComposer({ kind: null, draft: String(text || ''), shared: isLinked(), prompt: null });
+  confirmation = null;
+  chooserFor = null;
+  scrollToShare = true;
+}
 
 /* ---------- Petites inspirations prêtes à vivre (data/materiel.json) ----------
  * Questions à deviner (DEV01–DEV60) et petits jeux (JEU01–JEU20), raccordés aux inspirations existantes.
@@ -360,13 +372,31 @@ function nouveauteHTML(n) {
     const parts = [
       c('need') && (c('need') > 1 ? `${c('need')} besoins essentiels` : 'Un besoin essentiel'),
       c('pref') && (c('pref') > 1 ? `${c('pref')} choses qui le ou la touchent` : 'Une chose qui le ou la touche'),
-      c('quiz') && 'Ses familles de connexion'
+      c('quiz') && 'Ses familles de connexion',
+      c('decouverte') && (c('decouverte') > 1 ? `${c('decouverte')} découvertes` : 'Une découverte')
     ].filter(Boolean);
     const firstNeed = n.items.find((d) => d.kind === 'need');
     return card('card-sage', `${IMG}/deux-arbres.webp`, `${name} t’a partagé un peu de son univers.`,
       `${firstNeed ? `<p class="card-text" style="margin-bottom:2px;"><strong>${esc(firstNeed.title)}</strong></p>` : ''}
        <p class="helper-note" style="margin-bottom:10px;">${esc(parts.join(' · '))}</p>`,
       `<button class="btn" data-news-univers="1">Découvrir</button>`);
+  }
+  if (n.type === 'quiz-invite') {
+    return card('card-sage', `${IMG}/jardin-oiseaux.webp`, `${name} te propose un quiz à deux.`,
+      `<p class="card-text" style="margin-bottom:2px;"><strong>${esc(n.item.title || 'Un quiz')}</strong></p>
+       <p class="helper-note" style="margin-bottom:10px;">Vos réponses restent cachées jusqu’à ce que vous acceptiez tous les deux de les découvrir. Aucune obligation.</p>`,
+      `<button class="btn" data-news-quiz="${esc(n.item.id)}" data-news-key="${esc(n.key)}">Voir</button>
+       <button class="link-btn" data-news-seen="${esc(n.key)}" data-ts="${n.item.createdAt || Date.now()}">Plus tard</button>`);
+  }
+  if (n.type === 'quiz-reveal') {
+    return card('card-sage', `${IMG}/deux-arbres.webp`, 'Vos réponses au quiz sont prêtes à être découvertes.',
+      `<p class="card-text" style="margin-bottom:10px;"><strong>${esc(n.item.title || 'Quiz à deux')}</strong></p>`,
+      `<button class="btn" data-news-quiz="${esc(n.item.id)}" data-news-key="${esc(n.key)}" data-ts="${n.item.revealedAt || Date.now()}">Découvrir</button>`);
+  }
+  if (n.type === 'envie') {
+    return card('card-ochre', `${IMG}/nav-sentier.webp`, `${name} te propose une envie pour plus tard.`,
+      `<p class="card-text" style="margin-bottom:${n.items.length > 1 ? 2 : 10}px;"><strong>${esc(n.items[0].title)}</strong></p>${more(n.items.length, 'envies')}`,
+      `<button class="btn" data-news-envies="1">Voir dans le Jardin</button>`);
   }
   if (n.type === 'meteo') {
     const pm = n.item;
@@ -717,6 +747,15 @@ export async function renderAccueil(container, { navigate }) {
     setUniversIntent('ton-univers');
     navigate('univers');
   }));
+  container.querySelectorAll('[data-news-quiz]').forEach((btn) => btn.addEventListener('click', () => {
+    markSeen({ [btn.dataset.newsKey]: Number(btn.dataset.ts) || Date.now() });
+    location.hash = `#quiz/x-${btn.dataset.newsQuiz}`;
+  }));
+  container.querySelectorAll('[data-news-seen]').forEach((btn) => btn.addEventListener('click', () => {
+    markSeen({ [btn.dataset.newsSeen]: Number(btn.dataset.ts) || Date.now() });
+    rerender();
+  }));
+  container.querySelectorAll('[data-news-envies]').forEach((btn) => btn.addEventListener('click', () => { location.hash = '#jardin/envies'; }));
   container.querySelectorAll('[data-news-meteo]').forEach((btn) => btn.addEventListener('click', () => {
     markSeen({ [btn.dataset.newsMeteo]: Number(btn.dataset.ts) });
     rerender();
@@ -787,6 +826,7 @@ export async function renderAccueil(container, { navigate }) {
       return navigate('univers');
     }
     if (mode === 'inviter') return openInvite({ ...item, detail: materialForInvite(item, mat) }, rerender);
+    if (mode === 'quiz') { chooserFor = null; location.hash = `#quiz/${item.quizId}`; return; } // ouvre le quiz exact
     if (mode === 'enveloppe') {
       chooserFor = null;
       // Enveloppe suggérée par l'appli : la question de la banque. Sinon : la question de l'inspiration elle-même.
@@ -918,6 +958,11 @@ export async function renderAccueil(container, { navigate }) {
     navigate(el.dataset.go);
   }));
 
+  if (scrollToShare && composer.open) {
+    scrollToShare = false;
+    requestAnimationFrame(() => document.querySelector('#share-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  }
+
   // Arrivée depuis « Ça me tente » ailleurs dans l'appli : on montre l'idée et ses choix.
   if (choosing && justTried) {
     justTried = false;
@@ -984,11 +1029,12 @@ export function openInvite(item, rerender) {
 }
 
 /* ---------- Mes envies pour plus tard : liste privée, sans échéance ni compteur ---------- */
-async function openEnvies(rerender) {
+export async function openEnvies(rerender) {
   document.querySelector('.sheet-backdrop')?.remove();
   const pool = await loadInspirations();
   const mat = await loadData('materiel').catch(() => null);
   const list = loadBookmarks();
+  const partner = getPartner();
   const wrap = document.createElement('div');
   wrap.className = 'sheet-backdrop';
   wrap.innerHTML = `
@@ -997,14 +1043,20 @@ async function openEnvies(rerender) {
       <p class="helper-note" style="margin-bottom:12px;">Visible par toi seulement. Aucune échéance : reprends une idée quand ça te tente.</p>
       <div class="envies-list">
         ${list.length ? list.map((b) => {
-          const item = pool.find((i) => i.id === b.id);
+          const item = b.custom ? null : pool.find((i) => i.id === b.id);
           return `
             <div class="envie-item">
-              ${item
-                ? `<p class="envie-family">${esc(item.title || item.familyLabel)}</p><p class="envie-text">${esc(item.text)}</p>${b.questionId && mat ? `<p class="helper-note">Question gardée : « ${esc(mat.questions.find((q) => q.id === b.questionId)?.text || '')} »</p>` : ''}`
-                : `<p class="envie-text helper-note">Cette idée n'est plus disponible.</p>`}
+              ${b.custom
+                ? `<p class="envie-family">${esc(b.title || 'Mon envie')}</p>${b.prompt ? `<p class="helper-note">${esc(b.prompt)}</p>` : ''}<p class="envie-text">${esc(b.text)}</p>`
+                : item
+                  ? `<p class="envie-family">${esc(item.title || item.familyLabel)}</p><p class="envie-text">${esc(item.text)}</p>${b.questionId && mat ? `<p class="helper-note">Question gardée : « ${esc(mat.questions.find((q) => q.id === b.questionId)?.text || '')} »</p>` : ''}`
+                  : `<p class="envie-text helper-note">Cette idée n'est plus disponible.</p>`}
+              ${b.shared ? `<p class="helper-note envie-shared">Proposée à ${esc(partner?.name || 'ton partenaire')} ✓</p>` : ''}
               <div class="btn-row">
                 ${item ? `<button class="btn" data-envie-open="${esc(b.id)}">Revoir</button>` : ''}
+                ${isLinked() && (item || b.custom) ? (b.shared
+                  ? `<button class="btn" data-envie-unshare="${esc(b.id)}">Ne plus proposer</button>`
+                  : `<button class="btn" data-envie-share="${esc(b.id)}">J’aimerais te proposer cette idée</button>`) : ''}
                 <button class="btn" data-envie-remove="${esc(b.id)}">Retirer</button>
               </div>
             </div>`;
@@ -1020,8 +1072,27 @@ async function openEnvies(rerender) {
     removeBookmark(btn.dataset.envieRemove);
     close(); rerender(); openEnvies(rerender);
   }));
+  wrap.querySelectorAll('[data-envie-unshare]').forEach((btn) => btn.addEventListener('click', () => {
+    setEnvieShared(btn.dataset.envieUnshare, false);
+    toast('Ce n’est plus proposé. Ce qui a déjà été vu ne peut pas être effacé.');
+    close(); openEnvies(rerender);
+  }));
+  wrap.querySelectorAll('[data-envie-share]').forEach((btn) => btn.addEventListener('click', () => {
+    const b = list.find((x) => x.id === btn.dataset.envieShare);
+    const item = b && !b.custom ? pool.find((i) => i.id === b.id) : null;
+    if (!b) return;
+    close();
+    proposeEnvie({
+      id: b.id,
+      title: b.custom ? (b.title || 'Une envie') : (item.title || item.familyLabel),
+      text: b.custom ? b.text : item.text,
+      category: b.custom ? (b.category || 'reve') : (item.gardenKind || (item.type === 'quiz' ? 'quiz' : 'inspiration'))
+    }, () => openEnvies(rerender));
+  }));
   wrap.querySelectorAll('[data-envie-open]').forEach((btn) => btn.addEventListener('click', () => {
     const saved = list.find((b) => b.id === btn.dataset.envieOpen);
+    const target = pool.find((i) => i.id === saved?.id);
+    if (target?.route) { close(); location.hash = target.route; return; } // quiz ou idée du Jardin : là où elle vit
     if (saved?.questionId) chosenQuestion[saved.id] = saved.questionId; // la question réellement choisie revient
     showInspiration(btn.dataset.envieOpen);
     tempted = null; chooserFor = null;
@@ -1029,4 +1100,36 @@ async function openEnvies(rerender) {
     requestAnimationFrame(() => document.querySelector('#inspiration-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
   }));
   wrap.querySelector('button')?.focus();
+}
+
+/* ---------- v19 — « J'aimerais te proposer cette idée » : prévisualisation, puis envoi explicite ---------- */
+export function proposeEnvie(env, after) {
+  document.querySelector('.sheet-backdrop')?.remove();
+  const partner = getPartner();
+  const wrap = document.createElement('div');
+  wrap.className = 'sheet-backdrop';
+  wrap.innerHTML = `
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Proposer une envie">
+      <div class="card-kicker">Ce que ${esc(partner?.name || 'ton partenaire')} verra</div>
+      <h2 class="card-title">${esc(env.title)}</h2>
+      <p class="card-text">${esc(env.text)}</p>
+      <label class="field-label" for="envie-note">Un petit mot <span class="helper-note">(facultatif)</span></label>
+      <input id="envie-note" class="text-input" type="text" maxlength="300" placeholder="Ex. Ça me tenterait, un jour." />
+      <p class="helper-note">L’idée rejoint « Nos envies pour plus tard » dans le Jardin. Ce n’est ni une demande ni un engagement; ${esc(partner?.name || 'l’autre')} peut l’accueillir, ajouter une nuance, ou ne rien faire. Tu peux la retirer en tout temps.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="envie-send">Proposer</button>
+        <button class="btn" id="envie-cancel">Annuler</button>
+      </div>
+    </div>`;
+  document.body.appendChild(wrap);
+  const close = () => wrap.remove();
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) close(); });
+  wrap.querySelector('#envie-cancel').addEventListener('click', () => { close(); after?.(); });
+  wrap.querySelector('#envie-send').addEventListener('click', () => {
+    if (!isBookmarked(env.id) && !String(env.id).startsWith('ENVIE-')) addBookmark({ id: env.id });
+    setEnvieShared(env.id, true, { title: env.title, text: env.text, category: env.category, note: wrap.querySelector('#envie-note').value.trim() });
+    close();
+    toast(`Proposée à ${partner?.name || 'ton partenaire'}.`);
+    after?.();
+  });
 }

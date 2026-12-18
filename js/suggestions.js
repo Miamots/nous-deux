@@ -53,7 +53,15 @@ const NEED_BOOST = {
   etre_seul: ['SOI']
 };
 // « Être seul(e) » : on ne propose rien qui invite au contact.
-const SOLO_FAMILIES = new Set(['SOI', 'REC', 'PART', 'GRAT']);
+const SOLO_FAMILIES = new Set(['SOI', 'REC', 'PART', 'GRAT', 'QUIZ']); // QUIZ = quiz « Je me découvre » (privé)
+
+/* v19 — Quiz comme inspiration occasionnelle : environ une fois sur 7 à 10 inspirations, jamais deux de suite,
+ * jamais un quiz déjà commencé, jamais un quiz « intention explicite » (UQ01–03, 06, 11, 14). Aucun rappel. */
+const QUIZ_SHARE = 0.12;
+const QUIZ_ATTEMPTS_KEY = 'nous_deux_quiz_tentatives';
+const GARDEN_ROUTES = { pause: '#jardin/pause', reve: '#jardin/reves', rituel: '#jardin/rituels' };
+const GARDEN_LABELS = { pause: 'Une pause ensemble', reve: 'Nos rêves et projets', rituel: 'Nos petits rituels' };
+const minutes = (t) => { const m = String(t || '').match(/\d+/); return m ? Number(m[0]) : undefined; };
 
 let poolPromise = null;
 
@@ -62,8 +70,10 @@ export function loadInspirations() {
   if (!poolPromise) {
     poolPromise = Promise.all([
       loadData('inspirations'), loadData('gestes'), loadData('realisations').catch(() => ({})), loadData('enveloppes'),
-      loadData('activites').catch(() => [])
-    ]).then(([insp, gestes, real, envs, acts]) => {
+      loadData('activites').catch(() => []),
+      loadData('decouvertes').catch(() => ({ inspirations: [] })),
+      loadData('jardin-idees').catch(() => ({ ideas: [] }))
+    ]).then(([insp, gestes, real, envs, acts, quizBank, garden]) => {
       // Titre propre et suites de « Ça me tente » (data/realisations.json). Les textes ne changent pas.
       const withReal = (it) => {
         const r = real[it.id];
@@ -115,7 +125,23 @@ export function loadInspirations() {
           setting: a.setting || [], childrenContext: a.childrenContext, linkedCards: a.linkedCards || [],
           action: 'offline', modes: ['moment', 'inviter']
         }));
-      return [...fromBank, ...fromGestes, ...fromEnvelopes, ...fromActivities];
+      // v19 — Cartes d'inspiration des quiz (IQ01–IQ15) : « Ça me tente » ouvre le quiz exact.
+      const fromQuiz = (quizBank.inspirations || []).map((i) => {
+        const duo = i.eligibility.startsWith('duo');
+        return {
+          id: i.id, type: 'quiz', quizId: i.quizId, family: duo ? 'QUIZ2' : 'QUIZ', bucket: duo ? 'QUIZ2' : 'QUIZ',
+          familyLabel: duo ? 'Une découverte à deux' : 'Une découverte pour moi', title: i.title, text: i.text,
+          timeMax: minutes(i.duration), eligibility: i.eligibility, daily: !i.eligibility.includes('intention'),
+          requires: duo ? 'partner' : undefined, duo, modes: ['quiz'], route: `#quiz/${i.quizId}`
+        };
+      });
+      // v19 — Idées du Jardin (JP, JR, JT) : jamais tirées comme inspiration du jour; elles vivent dans le Jardin.
+      const fromGarden = (garden.ideas || []).map((g) => ({
+        id: g.id, type: 'jardin', gardenKind: g.kind, family: 'JARDIN', bucket: 'JARDIN', daily: false, duo: true,
+        familyLabel: GARDEN_LABELS[g.kind], title: g.title, text: g.text, timeMax: minutes(g.time), timeLabel: g.time || '',
+        modes: g.kind === 'reve' ? ['vive'] : ['moment', 'inviter'], route: GARDEN_ROUTES[g.kind], action: 'offline'
+      }));
+      return [...fromBank, ...fromGestes, ...fromEnvelopes, ...fromActivities, ...fromQuiz, ...fromGarden];
     }).catch((err) => { poolPromise = null; throw err; });
   }
   return poolPromise;
@@ -220,6 +246,18 @@ export function pickInspiration(pool, { needs = [], excludeIds = [] } = {}) {
   const avoid = new Set([...excludeIds, ...seen]);
   let eligible = pool.filter((i) => isEligible(i, needs));
   if (!eligible.length) return null;
+
+  // v19 — De temps en temps seulement, un quiz pas encore commencé (jamais deux de suite).
+  const attempts = loadJSON(QUIZ_ATTEMPTS_KEY, {});
+  const started = (qid) => Object.keys(attempts[qid]?.answers || {}).length > 0;
+  const lastWasQuiz = pool.find((i) => i.id === seen[0])?.type === 'quiz';
+  const quizCands = eligible.filter((i) => i.type === 'quiz' && !avoid.has(i.id) && !started(i.quizId));
+  const others = eligible.filter((i) => i.type !== 'quiz');
+  if (quizCands.length && (!others.length || (!lastWasQuiz && Math.random() < QUIZ_SHARE))) {
+    return quizCands[Math.floor(Math.random() * quizCands.length)];
+  }
+  eligible = others;
+  if (!eligible.length) return null;
   let fresh = eligible.filter((i) => !avoid.has(i.id));
   if (!fresh.length) fresh = eligible.filter((i) => !excludeIds.includes(i.id));
   if (!fresh.length) fresh = eligible;
@@ -302,6 +340,26 @@ export function addBookmark(item, extra = {}) {
 }
 export function removeBookmark(id) {
   saveJSON(BOOKMARKS_KEY, loadBookmarks().filter((b) => b.id !== id));
+}
+
+/** v19 — Une envie écrite dans mes mots (Nos rêves et projets, fin d'un quiz à deux…). Privée par défaut. */
+export function addCustomEnvie({ category = 'reve', title = '', text = '', prompt = '' }) {
+  const id = `ENVIE-${Date.now()}`;
+  const list = loadBookmarks();
+  list.unshift({ id, custom: true, category, title: String(title).slice(0, 120), text: String(text).slice(0, 1000), prompt: String(prompt).slice(0, 300), savedAt: Date.now() });
+  saveJSON(BOOKMARKS_KEY, list);
+  return id;
+}
+
+/** v19 — « J'aimerais te proposer cette idée » : la personne choisit explicitement de publier une envie (fil commun existant).
+ * snapshot = { title, text, category, note } : ce qui sera visible, prévisualisé avant l'envoi. Retirable en tout temps. */
+export function setEnvieShared(id, shared, snapshot = {}) {
+  const list = loadBookmarks();
+  const e = list.find((b) => b.id === id);
+  if (!e) return;
+  if (shared) Object.assign(e, snapshot, { shared: true, sharedAt: Date.now() });
+  else { e.shared = false; delete e.sharedAt; }
+  saveJSON(BOOKMARKS_KEY, list);
 }
 
 /** Rétrocompatibilité : la liste des gestes reste disponible pour d'autres écrans. */

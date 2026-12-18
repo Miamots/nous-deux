@@ -4,6 +4,8 @@ import { renderEnveloppes } from './enveloppes.js';
 import { renderSouvenirs } from './souvenirs.js';
 import { renderJardin } from './jardin.js';
 import { renderAttentions, renderMoments } from './liens.js';
+import { renderDecouvertes } from './decouvertes.js';
+import { renderJournal } from './journal.js';
 import { initAuth, getCurrentUser } from './auth.js';
 import { accountHTML, bindAccount } from './compte.js';
 import { familyContext, setFamilyContext } from './suggestions.js';
@@ -19,26 +21,32 @@ const routes = {
   souvenirs: renderSouvenirs,
   jardin: renderJardin,
   attentions: renderAttentions, // accès rapides de « Cultiver notre lien » (Aujourd'hui)
-  moments: renderMoments
+  moments: renderMoments,
+  quiz: renderDecouvertes,           // v19 : #quiz, #quiz/UQ04, #quiz/x-<échange>
+  'jardin-interieur': renderJournal  // v19 : #jardin-interieur, /piste, /relire, /p-<page>
 };
-const NAV_OF = { attentions: 'accueil', moments: 'accueil' };
+const NAV_OF = { attentions: 'accueil', moments: 'accueil', quiz: 'univers', 'jardin-interieur': 'univers' };
 
 let currentTab = 'accueil';
 let pendingRefresh = false;
 
 export async function navigate(tab, { scroll = true } = {}) {
-  if (!routes[tab]) tab = 'accueil';
+  // v19 : une route peut porter un paramètre après « / » (ex. quiz/UQ04, jardin/pause).
+  let [base, ...rest] = String(tab || '').split('/');
+  let param = rest.join('/') || undefined;
+  if (!routes[base]) { base = 'accueil'; param = undefined; }
+  tab = param ? `${base}/${param}` : base;
   currentTab = tab;
   pendingRefresh = false;
   clearToast();
   navButtons.forEach((btn) => {
-    const active = btn.dataset.tab === (NAV_OF[tab] || tab);
+    const active = btn.dataset.tab === (NAV_OF[base] || base);
     btn.classList.toggle('active', active);
     if (active) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
   });
   if (location.hash !== `#${tab}`) history.replaceState(null, '', `#${tab}`);
   try {
-    await routes[tab](mainEl, { navigate });
+    await routes[base](mainEl, { navigate, param });
   } catch (err) {
     console.error(err);
     mainEl.innerHTML = `

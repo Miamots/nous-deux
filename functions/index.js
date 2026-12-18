@@ -10,6 +10,7 @@
  *
  * notifyEnvelope : enveloppe reçue, réponse de l'autre, enveloppe prête à être ouverte.
  * notifyInvite   : invitation à un moment à deux, et sa réponse.
+ * notifyQuiz     : (v19) invitation à un quiz à deux, et dévoilement. Jamais de réponse ni de titre de journal.
  * À venir : unlinkCouple, assistantReflect.
  */
 const { onDocumentWritten } = require('firebase-functions/v2/firestore');
@@ -31,9 +32,10 @@ const NEW_ITEM = {
   note: { body: (n) => `${n} t’a partagé un petit morceau de sa journée.`, url: './#souvenirs' },
   story: { body: (n) => `${n} a gardé un moment dans votre histoire.`, url: './#souvenirs' },
   gratitude: { body: (n) => `${n} a déposé un mot doux pour toi.`, url: './#souvenirs' },
-  meteo: { body: (n) => `${n} a partagé sa météo intérieure.`, url: './#accueil' }
+  meteo: { body: (n) => `${n} a partagé sa météo intérieure.`, url: './#accueil' },
+  envie: { body: (n) => `${n} te propose une envie pour plus tard.`, url: './#jardin/envies' }
 };
-const UNIVERS_KINDS = new Set(['need', 'pref', 'quiz']);
+const UNIVERS_KINDS = new Set(['need', 'pref', 'quiz', 'decouverte']);
 
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
@@ -177,5 +179,24 @@ exports.notifyInvite = onDocumentWritten('couples/{coupleId}/invites/{inviteId}'
       ? `${c.nameOf(after.to)} accepte ton invitation avec plaisir.`
       : `${c.nameOf(after.to)} préfère une autre fois. Aucune pression.`;
     await sendTo(after.from, { body, url: './#accueil', tag });
+  }
+});
+
+/* v19 — Quiz à deux : invitation reçue, puis réponses prêtes à être découvertes. */
+exports.notifyQuiz = onDocumentWritten('couples/{coupleId}/quizzes/{quizId}', async (event) => {
+  const before = event.data?.before?.exists ? event.data.before.data() : null;
+  const after = event.data?.after?.exists ? event.data.after.data() : null;
+  if (!after) return;
+  const c = await loadCouple(event.params.coupleId);
+  if (!c) return;
+  const url = './#quiz';
+  const tag = `quiz-${event.params.quizId}`;
+  if (after.revealed && !before?.revealed) {
+    await Promise.all(c.members.map((m) => sendTo(m, { body: 'Vos réponses au quiz sont prêtes à être découvertes.', url, tag })));
+    return;
+  }
+  if (!before) {
+    const to = c.other(after.from);
+    if (to) await sendTo(to, { body: `${c.nameOf(after.from)} te propose un quiz à deux. Aucune obligation.`, url, tag });
   }
 });

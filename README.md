@@ -1,4 +1,4 @@
-# Nous deux — v18
+# Nous deux — v19
 
 Application web (PWA) en HTML/CSS/JS, sans étape de compilation.
 
@@ -34,7 +34,8 @@ js/compte.js                       panneau Compte : connexion, code d'invitation
 js/firebase.js                     clés du projet Firebase et clé Web Push
 js/utils.js                        outils communs (échappement, stockage, messages)
 js/accueil.js, univers.js, quiz.js, enveloppes.js, souvenirs.js, gratitude.js, jardin.js
-data/*.json                        contenus (quiz, gestes, enveloppes, préférences, photos, activités)
+js/decouvertes.js, journal.js      (v19) collection de quiz; Mon jardin intérieur
+data/*.json                        contenus (quiz, gestes, enveloppes, préférences, photos, activités; v19 : decouvertes, journal-pistes, jardin-idees)
 assets/images/*.webp               illustrations optimisées (WebP)
 assets/illustrations/accueil/      dessins de l'écran Aujourd'hui (arbre, brindille, météo, partage, oiseaux)
 assets/illustrations/menu/         icônes au trait des 5 onglets (SVG)
@@ -139,3 +140,17 @@ Source : dossier du 17 déc. 2026 (60 questions DEV01–DEV60, 20 jeux JEU01–J
 - Invitation : la question ou les consignes choisies partent figées dans le champ `detail`; l'autre voit exactement la même chose.
 - Garder pour plus tard : la question choisie est gardée avec le marque-page (`questionId`) et revient avec « Revoir ».
 - Passer un moment / Une attention pour toi : repère « 🎲 … prête à vivre » sur les idées concernées.
+
+## v19 — Quiz, Mon jardin intérieur, Jardin à quatre portes
+Source : lot du 18 déc. 2026 (copié dans `design/lot-2026-12-18-quiz-journal-jardin/`). Détails, décisions et points à vérifier : **INTEGRATION-v19.md**.
+
+- **Nos univers › Mon univers**, dans l'ordre : Mes trois besoins · Ce qui me fait du bien (cartes) · Mes découvertes (Explorer un quiz, découvertes confirmées, langages de l'amour) · Mon jardin intérieur · Confidentialité.
+- **Découvertes** (`js/decouvertes.js`, `data/decouvertes.json`) : route `#quiz`, filtres Je me découvre / Je te découvre / Nous nous découvrons. 15 quiz UQ01–UQ15 (120 questions) + le quiz d'origine Q01–Q12, inchangé (`#quiz/Q`).
+  - Jusqu'à 2 choix, « Ça dépend / Autre » (nuance facultative), « Passer », « Je ne sais pas encore » pour deviner. Options mélangées, ordre stable par tentative. Sortir/reprendre à tout moment.
+  - Synthèse privée et qualitative : moins de 3 réponses → pistes sans classement; égalité de 3+ → « réponses nuancées ». Aucun pourcentage. « Est-ce que tu t'y reconnais? » → découverte gardée (privée), partageable ensuite dans Mon univers (fil commun, `kind: 'decouverte'`).
+  - Quiz à deux : **de vive voix** (rien n'est enregistré) ou **chacun de notre côté** (`couples/{code}/quizzes`, révélation contrôlée par les règles). Ce second mode n'apparaît que si les règles sont déployées. Les nuances écrites ne quittent jamais l'appareil.
+- **Mon jardin intérieur** (`js/journal.js`, `data/journal-pistes.json`) : route `#jardin-interieur`. Écrire librement (dictée du téléphone si disponible), 60 pistes (les pistes « Prendre du recul » seulement si ce thème est choisi), relire, chercher, modifier, supprimer, télécharger ses pages. Privé : `users/{uid}/state/journal` seulement. « J'aimerais partager quelque chose » ouvre un nouveau brouillon dans « J'ai envie de te partager… » avec le passage choisi; la page reste privée. Pas de porte IA tant que Gemini n'est pas branché.
+- **Inspiration du jour** : environ 1 sur 10 est un quiz (IQ04, 05, 07, 08, 09; IQ10, 12, 13, 15 une fois reliés), jamais deux de suite, jamais un quiz déjà commencé. « Ça me tente » ouvre le quiz exact.
+- **Jardin** (`js/jardin.js`, `data/jardin-idees.json`) : arbre + quatre portes. Une pause ensemble (JP01–12, Inviter) · Nos rêves et projets (JR01–12, Juste en jaser / Garder une envie) · Nos envies pour plus tard (ce qui a été explicitement proposé, `kind: 'envie'`; « Mes envies pour plus tard » si pas reliés) · Nos petits rituels (JT01–12). Les 10 anciens raccourcis sont retirés du Jardin; aucun contenu supprimé.
+- Nouvelles clés privées (`nous_deux_`) : `journal`, `journal_brouillon`, `quiz_tentatives`, `decouvertes`, `jardin_pause`.
+- **À déployer** : `firebase deploy --only firestore:rules,functions` (bloc `quizzes`, fonction `notifyQuiz`, notifications « envie » et « découverte »).

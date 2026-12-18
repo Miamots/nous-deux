@@ -237,7 +237,8 @@ export async function renderSouvenirs(container) {
     html += `
       <div class="card card-ochre">
         <div class="card-kicker">Nos rêves</div>
-        <p class="card-text" style="margin-bottom:0;">Les expériences et les petites aventures que vous aimeriez vivre ensemble.</p>
+        <p class="card-text">Les expériences et les petites aventures que vous aimeriez vivre ensemble.</p>
+        <button class="btn" data-go-reves>Ouvrir Nos rêves et projets</button>
       </div>
     `;
   }
@@ -257,6 +258,7 @@ export async function renderSouvenirs(container) {
   }
 
   body.innerHTML = html;
+  body.querySelector('[data-go-reves]')?.addEventListener('click', () => { location.hash = '#jardin/reves'; });
 
   body.querySelectorAll('[data-photo-invite]').forEach((btn) => btn.addEventListener('click', () => {
     sharePhotoFrom(btn.dataset.photoInvite); // la galerie ou l'appareil photo s'ouvre dans le même geste

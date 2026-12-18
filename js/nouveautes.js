@@ -8,12 +8,14 @@
  *  - mots doux (gratitudes) pas encore lus
  *  - partages personnels (journée, moments à garder) pas encore lus
  *  - météo partagée nouvelle ou changée
- *  - un peu de son univers (besoins, cartes « ce qui me touche », familles du quiz) nouvellement partagé
+ *  - un peu de son univers (besoins, cartes « ce qui me touche », familles du quiz, découvertes confirmées) nouvellement partagé
+ *  - v19 : quiz à deux proposé par mon partenaire (pas encore répondu), réponses prêtes à être découvertes,
+ *          envie proposée pour plus tard. Jamais rien du journal privé (il n'est pas dans le fil commun).
  *
  * « Déjà vu » est gardé dans nous_deux_vus (privé, synchronisé sur mes appareils).
  */
 import { loadJSON, saveJSON } from './utils.js';
-import { getPartner, partnerItems, partnerMeteo, envelopeExchanges, invitesList, myUid, isLinked } from './sync.js';
+import { getPartner, partnerItems, partnerMeteo, envelopeExchanges, invitesList, myUid, isLinked, quizExchanges } from './sync.js';
 
 const VUS_KEY = 'nous_deux_vus';
 
@@ -76,7 +78,17 @@ export function nouveautes() {
     .sort((a, b) => (b.ts || 0) - (a.ts || 0));
   if (shares.length) out.push({ type: 'share', key: 'share', items: shares, partner });
 
-  const univers = ['need', 'pref', 'quiz'].flatMap((k) => partnerItems(k)).filter((d) => unseen(v, feedKey(d), d.ts));
+  quizExchanges()
+    .filter((x) => x.revealed && unseen(v, `qzr:${x.id}`, x.revealedAt))
+    .forEach((x) => out.push({ type: 'quiz-reveal', key: `qzr:${x.id}`, item: x, partner }));
+  quizExchanges()
+    .filter((x) => !x.revealed && x.from === partner.uid && !x.answered?.[me] && unseen(v, `qz:${x.id}`, x.createdAt))
+    .forEach((x) => out.push({ type: 'quiz-invite', key: `qz:${x.id}`, item: x, partner }));
+
+  const envies = partnerItems('envie').filter((d) => unseen(v, feedKey(d), d.ts));
+  if (envies.length) out.push({ type: 'envie', key: 'envie', items: envies, partner });
+
+  const univers = ['need', 'pref', 'quiz', 'decouverte'].flatMap((k) => partnerItems(k)).filter((d) => unseen(v, feedKey(d), d.ts));
   if (univers.length) out.push({ type: 'univers', key: 'univers', items: univers, partner });
 
   const pm = partnerMeteo();

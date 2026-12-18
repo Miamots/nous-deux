@@ -10,7 +10,7 @@
  * Après une modification, il suffit de recharger la page.
  * Pour forcer aussi le renouvellement des images, augmentez VERSION.
  */
-const VERSION = '2026-12-18.2';
+const VERSION = '2026-12-18.3'; // v19
 const CODE_CACHE = `nous-deux-code-${VERSION}`;
 const MEDIA_CACHE = `nous-deux-media-${VERSION}`;
 
@@ -38,6 +38,8 @@ const PRECACHE = [
   './js/souvenirs.js',
   './js/assistant-ia.js',
   './js/jardin.js',
+  './js/decouvertes.js',
+  './js/journal.js',
   './data/quiz.json',
   './data/preferences.json',
   './data/gestes.json',
@@ -47,6 +49,9 @@ const PRECACHE = [
   './data/inspirations.json',
   './data/realisations.json',
   './data/materiel.json',
+  './data/decouvertes.json',
+  './data/journal-pistes.json',
+  './data/jardin-idees.json',
   './assets/illustrations/menu/aujourdhui.svg',
   './assets/illustrations/menu/nos-univers.svg',
   './assets/illustrations/menu/enveloppes.svg',

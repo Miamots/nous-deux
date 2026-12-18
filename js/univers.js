@@ -9,7 +9,8 @@
 import { renderQuiz, getQuizState, FAMILIES } from './quiz.js';
 import { esc, loadData, loadJSON, saveJSON, toast } from './utils.js';
 import { NEED_REFLECTION_QUESTIONS } from './assistant-ia.js';
-import { isLinked, getPartner, partnerItems, partnerMeteo, envelopeExchanges } from './sync.js';
+import { isLinked, getPartner, partnerItems, partnerMeteo, envelopeExchanges, quizExchanges } from './sync.js';
+import { loadDiscoveries, saveDiscoveries, loadQuizBank, setQuizFilter } from './decouvertes.js';
 import { loadInspirations, DIMENSION_BOOST } from './suggestions.js';
 import { tryIdea } from './accueil.js';
 import { markSeen, feedKey } from './nouveautes.js';
@@ -168,8 +169,9 @@ export async function renderUnivers(container) {
   const pNeeds = linked ? partnerItems('need') : [];
   const pPrefs = linked ? partnerItems('pref') : [];
   const pQuiz = linked ? partnerItems('quiz')[0] : null;
+  const pDecs = linked ? partnerItems('decouverte') : [];
   const pm = linked ? partnerMeteo() : null;
-  const pHasAny = pNeeds.length || pPrefs.length || pQuiz;
+  const pHasAny = pNeeds.length || pPrefs.length || pQuiz || pDecs.length;
 
   if (pendingIntent) {
     if (['ton-univers', 'toi'].includes(pendingIntent)) space = linked ? 'toi' : 'mon';
@@ -191,6 +193,8 @@ export async function renderUnivers(container) {
   /* ---------------- Mon univers ---------------- */
   const sharedNeedsCount = myNeeds.filter((n) => n.shared).length;
   const sharedCardsCount = u.cards.filter((id) => u.sharedCards[id]).length;
+  const myDiscoveries = loadDiscoveries();
+  const sharedDecCount = myDiscoveries.filter((d) => d.shared).length;
   const monHTML = `
     <h3 class="section-heading" id="univers-besoins">Mes trois besoins essentiels</h3>
     ${myNeeds.map((need) => `
@@ -222,17 +226,7 @@ export async function renderUnivers(container) {
         <button class="btn btn-primary" id="btn-add-need">${myNeeds.length ? 'Ajouter un besoin' : 'Choisir mes besoins'}</button>
       </div>` : ''}
 
-    <h3 class="section-heading">Mes langages de l’amour</h3>
-    <div class="card card-sage">
-      <h2 class="card-title">Ce qui me fait sentir aimé(e)</h2>
-      ${quiz.done && myTop.length ? `<p class="card-text">${esc(myTop.map((f) => FAMILIES[f] || f).join(' · '))}</p>` : '<p class="card-text">12 situations concrètes pour explorer tes 6 familles de connexion. Tes réponses restent privées.</p>'}
-      <div class="btn-row">
-        <button id="btn-start-quiz" class="btn btn-primary">${quizLabel}</button>
-        ${quiz.done ? shareBtn(!!u.quizShared, 'data-share-quiz="1"', `Partager mes familles principales avec ${pName}`) : ''}
-      </div>
-    </div>
-
-    <h3 class="section-heading" id="univers-cartes">Mes cartes de préférences</h3>
+    <h3 class="section-heading" id="univers-cartes">Ce qui me fait du bien</h3>
     <div class="card">
       <div class="card-kicker">Ce qui me touche vraiment</div>
       ${u.cards.length ? `
@@ -250,7 +244,40 @@ export async function renderUnivers(container) {
       `}
     </div>
 
-    <h3 class="section-heading">Mes découvertes personnelles</h3>
+    <h3 class="section-heading" id="univers-decouvertes">Mes découvertes</h3>
+    <div class="card card-with-img quiz-entry">
+      <img src="./assets/images/jardin-pousses.webp" alt="" class="card-thumb" />
+      <div>
+        <h2 class="card-title">Explorer un quiz</h2>
+        <p class="card-text">Je me découvre, je te découvre, nous nous découvrons. Pas de score, pas de bonne réponse.</p>
+        <button class="btn btn-primary" data-quiz-filter="moi">Voir les quiz</button>
+      </div>
+    </div>
+    ${myDiscoveries.length ? `
+      <div class="card">
+        <div class="card-kicker">Ce que j’ai reconnu de moi</div>
+        ${myDiscoveries.map((d) => `
+          <div class="discovery-item">
+            <p class="helper-note" style="margin:0;">${esc(d.quizTitle || '')}</p>
+            ${d.pistes?.length ? `<ul class="piste-list">${d.pistes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+            ${d.text ? `<p class="card-text">« ${esc(d.text)} »</p>` : ''}
+            <div class="btn-row">
+              ${shareBtn(!!d.shared, `data-share-dec="${esc(d.id)}"`)}
+              <button class="link-btn" data-open-quiz="${esc(d.quizId)}">Revoir</button>
+            </div>
+          </div>`).join('')}
+      </div>` : ''}
+    <h3 class="section-heading" style="font-size:1rem;">Mes langages de l’amour</h3>
+    <div class="card card-sage">
+      <h2 class="card-title">Ce qui me fait sentir aimé(e)</h2>
+      ${quiz.done && myTop.length ? `<p class="card-text">${esc(myTop.map((f) => FAMILIES[f] || f).join(' · '))}</p>` : '<p class="card-text">12 situations concrètes pour explorer tes 6 familles de connexion. Tes réponses restent privées.</p>'}
+      <div class="btn-row">
+        <button id="btn-start-quiz" class="btn btn-primary">${quizLabel}</button>
+        ${quiz.done ? shareBtn(!!u.quizShared, 'data-share-quiz="1"', `Partager mes familles principales avec ${pName}`) : ''}
+      </div>
+    </div>
+
+    <h3 class="section-heading" style="font-size:1rem;">Pour aller plus loin</h3>
     <div class="btn-row" style="margin-bottom:14px;">
       <button id="btn-toggle-bank" class="btn">${showBank ? 'Masquer la banque de besoins' : 'Banque de besoins (7 dimensions)'}</button>
       <button id="btn-toggle-ai-q" class="btn">${showQuestions ? 'Masquer les questions' : 'Questions de réflexion'}</button>
@@ -268,6 +295,15 @@ export async function renderUnivers(container) {
         <ul class="reflection-list">${NEED_REFLECTION_QUESTIONS.map((q) => `<li>${q}</li>`).join('')}</ul>
       </div>` : ''}
 
+    <h3 class="section-heading">Mon jardin intérieur</h3>
+    <button type="button" class="card card-with-img journal-entry" data-go-route="jardin-interieur">
+      <img src="./assets/images/nav-etang.webp" alt="" class="card-thumb" />
+      <span>
+        <strong class="card-title" style="display:block;">Un espace juste pour moi <span aria-label="Privé">🔒</span></strong>
+        <span class="card-text" style="display:block; margin:0;">Déposer ce que je vis, une piste de réflexion, relire. Rien n’est partagé.</span>
+      </span>
+    </button>
+
     <h3 class="section-heading">Mes choix de confidentialité et de partage</h3>
     <div class="card privacy-card">
       ${linked ? `
@@ -276,12 +312,23 @@ export async function renderUnivers(container) {
           <li><span>Mes cartes de préférences</span><strong>${sharedCardsCount ? `${sharedCardsCount} sur ${u.cards.length} partagée${sharedCardsCount > 1 ? 's' : ''}` : 'Privées'}</strong></li>
           <li><span>Mes langages de l’amour</span><strong>${u.quizShared ? 'Familles principales partagées' : 'Privés'}</strong></li>
           <li><span>Le détail de mes réponses au quiz</span><strong>Toujours privé</strong></li>
+          <li><span>Mes découvertes</span><strong>${sharedDecCount ? `${sharedDecCount} sur ${myDiscoveries.length} partagée${sharedDecCount > 1 ? 's' : ''}` : 'Privées'}</strong></li>
+          <li><span>Mon jardin intérieur</span><strong>Toujours privé</strong></li>
         </ul>
         <p class="helper-note" style="margin:8px 0 0;">${esc(pName)} voit seulement ce qui est marqué partagé. Tu peux remettre chaque élément en privé en tout temps, avec son bouton.</p>
       ` : '<p class="card-text" style="margin:0;">Tout ton univers reste sur ton compte. Une fois vos comptes reliés, tu choisiras quoi partager, élément par élément.</p>'}
     </div>`;
 
   /* ---------------- L'univers de l'autre (seulement ce qui est partagé) ---------------- */
+  const toiQuizCard = `
+    <div class="card card-with-img quiz-entry">
+      <img src="./assets/images/jardin-oiseaux.webp" alt="" class="card-thumb" />
+      <div>
+        <h2 class="card-title">Je te découvre</h2>
+        <p class="card-text">Deviner ce qui fait du bien à ${esc(pName)}, puis l’écouter. Une supposition n’est jamais sa préférence.</p>
+        <button class="btn" data-quiz-filter="toi">Voir les quiz</button>
+      </div>
+    </div>`;
   const gestes = pool.filter((i) => i.type === 'gesture');
   const ideasForDimension = (dim) => {
     const buckets = DIMENSION_BOOST[dim] || [];
@@ -314,10 +361,22 @@ export async function renderUnivers(container) {
         <div class="card-kicker">Partagé dans sa météo</div>
         <p class="card-text" style="margin:0;">${esc(pm.needs.map((n) => NEED_LABELS[n] || n).join(' · '))}</p>
       </div>` : ''}
+    ${pDecs.length ? `
+      <h3 class="section-heading">Ses découvertes</h3>
+      <div class="card from-partner">
+        ${pDecs.map((d) => `
+          <div class="discovery-item">
+            <p class="helper-note" style="margin:0;">${esc(d.title || '')}</p>
+            ${d.pistes?.length ? `<ul class="piste-list">${d.pistes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+            ${d.text ? `<p class="card-text">« ${esc(d.text)} »</p>` : ''}
+          </div>`).join('')}
+      </div>` : ''}
     <div class="btn-row"><button class="btn" data-go-route="attentions">Une attention pour ${esc(pName)}</button></div>
     <p class="helper-note">Ce que ${esc(pName)} partage informe et inspire. Ce n’est jamais une demande, ni un accord pour un geste.</p>
+    ${toiQuizCard}
   ` : `
     <div class="card"><p class="card-text" style="margin-bottom:0;">${esc(pName)} n’a encore rien partagé de son univers. Chacun partage à son rythme, quand ça lui tente.</p></div>
+    ${toiQuizCard}
   `) : '';
 
   /* ---------------- Notre univers (à partir de ce que chacun a partagé) ---------------- */
@@ -344,6 +403,9 @@ export async function renderUnivers(container) {
   const fam = (f) => FAMILIES[f] || f;
   const nousAny = mine.dims.size + mine.cards.size + mine.top.size > 0 && theirs.dims.size + theirs.cards.size + theirs.top.size > 0;
   const revealed = envelopeExchanges().filter((e) => e.revealed).sort((a, b) => (b.revealedAt || 0) - (a.revealedAt || 0));
+  const quizBank = linked ? await loadQuizBank().catch(() => ({ quizzes: [] })) : { quizzes: [] };
+  const revealedQuizzes = linked ? quizExchanges().filter((x) => x.revealed) : [];
+  const quizTitle = (x) => quizBank.quizzes.find((q) => q.id === x.quizId)?.title || x.title || 'Quiz à deux';
   // Pistes : activités reliées à ce que vous avez en commun (sinon à ce que l'un ou l'autre a partagé).
   const focusFams = new Set(commonTop.length ? commonTop : [...mine.top, ...theirs.top, ...[...commonCards].map((c) => c.slice(0, 3))]);
   const focusCards = new Set(commonCards.length ? commonCards : [...mine.cards, ...theirs.cards]);
@@ -379,6 +441,18 @@ export async function renderUnivers(container) {
       <div class="btn-row"><button class="btn" data-go-route="enveloppes">${revealed.length ? 'Relire ou ouvrir une enveloppe' : 'Ouvrir une enveloppe ensemble'}</button></div>
     </div>
 
+    <h3 class="section-heading">Nos quiz à deux</h3>
+    <div class="card card-with-img quiz-entry">
+      <img src="./assets/images/deux-arbres.webp" alt="" class="card-thumb" />
+      <div>
+        ${revealedQuizzes.length ? `
+          <p class="card-text">Découverts ensemble :</p>
+          <ul class="reflection-list">${revealedQuizzes.slice(0, 4).map((x) => `<li><button class="link-btn" data-quiz-x="${esc(x.id)}">${esc(quizTitle(x))}</button></li>`).join('')}</ul>`
+          : '<p class="card-text">Une même question, chacun répond pour soi. Seulement des nuances à découvrir, aucun pourcentage.</p>'}
+        <button class="btn" data-quiz-filter="nous">Nous nous découvrons</button>
+      </div>
+    </div>
+
     <h3 class="section-heading">Des pistes pour nourrir notre lien</h3>
     ${activities.length ? activities.map((a) => `
       <div class="card idea-card"><p class="card-text">${esc(a.text)}</p><div class="btn-row">${tryBtn(a)}</div></div>`).join('') : ''}
@@ -409,7 +483,7 @@ export async function renderUnivers(container) {
 
 
   // Ce qui est affiché de l'univers de l'autre compte comme vu.
-  if (linked && space === 'toi') markSeen(Object.fromEntries([...pNeeds, ...pPrefs, ...(pQuiz ? [pQuiz] : [])].map((d) => [feedKey(d), d.ts || Date.now()])));
+  if (linked && space === 'toi') markSeen(Object.fromEntries([...pNeeds, ...pPrefs, ...pDecs, ...(pQuiz ? [pQuiz] : [])].map((d) => [feedKey(d), d.ts || Date.now()])));
 
   const $ = (sel) => container.querySelector(sel);
 
@@ -553,6 +627,21 @@ export async function renderUnivers(container) {
     rerender();
   });
 
+  /* ----- v19 : découvertes et quiz ----- */
+  container.querySelectorAll('[data-share-dec]').forEach((b) => b.addEventListener('click', () => {
+    const list = loadDiscoveries();
+    const d = list.find((x) => x.id === b.dataset.shareDec);
+    if (!d) return;
+    d.shared = !d.shared;
+    if (d.shared) d.sharedAt = Date.now(); else delete d.sharedAt;
+    saveDiscoveries(list);
+    toast(d.shared ? `Partagée avec ${pName}. Tes réponses au quiz restent privées.` : 'Remise en privé.');
+    rerender();
+  }));
+  container.querySelectorAll('[data-quiz-filter]').forEach((b) => b.addEventListener('click', () => { setQuizFilter(b.dataset.quizFilter); location.hash = '#quiz'; }));
+  container.querySelectorAll('[data-open-quiz]').forEach((b) => b.addEventListener('click', () => { location.hash = `#quiz/${b.dataset.openQuiz}`; }));
+  container.querySelectorAll('[data-quiz-x]').forEach((b) => b.addEventListener('click', () => { location.hash = `#quiz/x-${b.dataset.quizX}`; }));
+
   $('#btn-toggle-bank')?.addEventListener('click', () => { showBank = !showBank; rerender(); });
   $('#btn-toggle-ai-q')?.addEventListener('click', () => { showQuestions = !showQuestions; rerender(); });
   $('#btn-start-quiz')?.addEventListener('click', () => {
@@ -574,6 +663,8 @@ export async function renderUnivers(container) {
     requestAnimationFrame(() => {
       if (intent === 'quiz') $('#btn-start-quiz')?.click();
       if (intent === 'besoins') $('#univers-besoins')?.scrollIntoView({ block: 'start' });
+      if (intent === 'cartes') $('#univers-cartes')?.scrollIntoView({ block: 'start' });
+      if (intent === 'decouvertes') $('#univers-decouvertes')?.scrollIntoView({ block: 'start' });
       if (['ton-univers', 'toi', 'notre', 'nous'].includes(intent)) $('.univers-tabs')?.scrollIntoView({ block: 'start' });
     });
   }

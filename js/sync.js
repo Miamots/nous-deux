@@ -21,7 +21,11 @@ const P = 'nous_deux_';
 /* Données personnelles recopiées sur tes autres appareils (jamais vues par le partenaire). */
 const PRIVATE_KEYS = [
   'meteo', 'daily_notes', 'stories', 'gratitudes', 'enveloppes_reponses',
-  'envies', 'quiz', 'essential_needs', 'vus', 'contexte', 'univers'
+  'envies', 'quiz', 'essential_needs', 'vus', 'contexte', 'univers',
+  // v19 : Mon jardin intérieur (journal privé), tentatives de quiz et découvertes confirmées.
+  // Elles vont seulement dans users/{uid}/state (règle : propriétaire seulement). Jamais dans le fil commun,
+  // ni dans un compteur, une nouveauté ou une notification. Seule une découverte marquée « shared » est publiée.
+  'journal', 'journal_brouillon', 'quiz_tentatives', 'decouvertes'
 ];
 /* Clés dont certains éléments peuvent être partagés avec le partenaire. */
 const SHARED_SOURCES = ['meteo', 'daily_notes', 'stories', 'gratitudes'];
@@ -41,6 +45,8 @@ const state = {
   feedLoaded: false,
   envelopes: new Map(), // id d'enveloppe → échange à deux (sans les réponses)
   invites: new Map(),   // invitations « moment à deux »
+  quizzes: new Map(),   // v19 : quiz à deux (sans les réponses)
+  quizAsync: 'unknown', // v19 : 'on' si les règles serveur des quiz à deux sont déployées, 'off' sinon
   push: 'off',       // off | on | denied | unsupported | busy
   error: null
 };
@@ -108,6 +114,7 @@ function stopCoupleListeners() {
   coupleUnsubs.forEach((u) => u()); coupleUnsubs = [];
   state.couple = null; state.feedLoaded = false;
   state.envelopes = new Map(); state.invites = new Map();
+  state.quizzes = new Map(); state.quizAsync = 'unknown';
 }
 
 async function handleUser(user) {
@@ -231,7 +238,7 @@ function onLocalSave(key) {
   if (!key.startsWith(P) || !state.user) return;
   const shortKey = key.slice(P.length);
   if (PRIVATE_KEYS.includes(shortKey)) pushKey(shortKey);
-  if (SHARED_SOURCES.includes(shortKey) || ['essential_needs', 'univers', 'quiz'].includes(shortKey)) schedulePublish();
+  if (SHARED_SOURCES.includes(shortKey) || ['essential_needs', 'univers', 'quiz', 'decouvertes', 'envies'].includes(shortKey)) schedulePublish();
 }
 
 /* ---------- 2. Couple et fil commun ---------- */
@@ -266,6 +273,25 @@ function listenFeed(coupleId) {
     });
     if (!snap.metadata.hasPendingWrites) emit('data');
   }, report));
+  // v19 — Quiz à deux. Si les règles de couples/{code}/quizzes ne sont pas encore déployées, la lecture est refusée :
+  // on note simplement que la réponse « chacun de notre côté » n'est pas disponible (aucun faux bouton).
+  coupleUnsubs.push(F.onSnapshot(F.collection(db, 'couples', coupleId, 'quizzes'), (snap) => {
+    state.quizzes = new Map(snap.docs.map((d) => [d.id, { ...d.data(), id: d.id }]));
+    const was = state.quizAsync;
+    state.quizAsync = 'on';
+    const p = getPartner();
+    state.quizzes.forEach((q) => {
+      const both = (m) => p && m?.[state.user.uid] && m?.[p.uid];
+      if (!q.revealed && both(q.answered) && both(q.ready)) {
+        F.updateDoc(quizRef(q.id), { revealed: true, revealedAt: Date.now() }).catch(() => {});
+      }
+    });
+    if (!snap.metadata.hasPendingWrites || was !== 'on') emit('data');
+  }, (err) => {
+    console.info('Quiz à deux indisponibles (règles non déployées ?)', err?.code || err);
+    state.quizAsync = 'off';
+    emit('data');
+  }));
   coupleUnsubs.push(F.onSnapshot(F.collection(db, 'couples', coupleId, 'invites'), (snap) => {
     state.invites = new Map(snap.docs.map((d) => [d.id, { ...d.data(), id: d.id }]));
     if (!snap.metadata.hasPendingWrites) emit('data');
@@ -325,10 +351,33 @@ function desiredFeed() {
       if (top.length) out.set(`${uid}_quiz`, { kind: 'quiz', top, ts: u.quizSharedAt || Date.now() });
     }
   }
+
+  // v19 — Découvertes confirmées dans un quiz « Je me découvre » : seulement celles que la personne a choisi de partager,
+  // dans ses propres mots. Ni les réponses, ni les notes, ni la synthèse automatique.
+  const decs = readLocal(P + 'decouvertes');
+  (Array.isArray(decs) ? decs : []).forEach((d) => {
+    if (!d?.shared || !d.id || !(d.text || d.pistes?.length)) return;
+    out.set(`${uid}_dec_${d.id}`, {
+      kind: 'decouverte', localId: d.id, quizId: String(d.quizId || ''), title: String(d.quizTitle || '').slice(0, 120),
+      text: String(d.text || '').slice(0, 1000), pistes: (Array.isArray(d.pistes) ? d.pistes : []).map((x) => String(x).slice(0, 200)).slice(0, 4),
+      ts: d.sharedAt || Date.now()
+    });
+  });
+
+  // v19 — Mes envies pour plus tard : une envie n'est publiée que si la personne l'a explicitement proposée à l'autre.
+  const envies = readLocal(P + 'envies');
+  (Array.isArray(envies) ? envies : []).forEach((e) => {
+    if (!e?.shared || !e.id || !(e.title || e.text)) return;
+    out.set(`${uid}_envie_${e.id}`, {
+      kind: 'envie', localId: e.id, refId: e.custom ? '' : String(e.id), category: String(e.category || ''),
+      title: String(e.title || '').slice(0, 120), text: String(e.text || '').slice(0, 1000), note: String(e.note || '').slice(0, 500),
+      ts: e.sharedAt || Date.now()
+    });
+  });
   return out;
 }
 
-const CONTENT_FIELDS = ['kind', 'text', 'tag', 'date', 'weathers', 'needs', 'note', 'photoUrl', 'audioUrl', 'title', 'understanding', 'couple', 'self', 'cardId', 'top', 'dimension'];
+const CONTENT_FIELDS = ['kind', 'text', 'tag', 'date', 'weathers', 'needs', 'note', 'photoUrl', 'audioUrl', 'title', 'understanding', 'couple', 'self', 'cardId', 'top', 'dimension', 'quizId', 'pistes', 'refId', 'category'];
 const sameContent = (a, b) => CONTENT_FIELDS.every((f) => JSON.stringify(a?.[f] ?? null) === JSON.stringify(b?.[f] ?? null));
 
 let publishTimer = null;
@@ -637,4 +686,90 @@ export async function sendInvite({ inspirationId = '', title, text = '', detail 
 
 export async function answerInvite(id, status) {
   await F.updateDoc(F.doc(db, 'couples', state.coupleId, 'invites', id), { status, answeredAt: Date.now() });
+}
+
+/* ---------- v19 — Quiz à deux (« Je te découvre », « Nous nous découvrons ») ----------
+ * Même protocole que les enveloppes, dans une collection à part pour ne jamais les mélanger :
+ * couples/{code}/quizzes/{id}              : { quizId, mode, about, title, from, answered:{uid}, ready:{uid}, revealed }
+ * couples/{code}/quizzes/{id}/answers/{uid} : { text } — JSON des choix; lisible par son auteur seulement jusqu'au dévoilement.
+ * Le dévoilement est vérifié par les règles Firestore (deux réponses + deux accords), jamais par le seul client.
+ * Les nuances écrites restent sur l'appareil : elles ne sont pas envoyées.
+ */
+const quizRef = (id) => F.doc(db, 'couples', state.coupleId, 'quizzes', id);
+const quizAnswerRef = (id, uid) => F.doc(db, 'couples', state.coupleId, 'quizzes', id, 'answers', uid);
+
+export const quizAsyncAvailable = () => isLinked() && state.quizAsync === 'on';
+export const quizExchanges = () => [...state.quizzes.values()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+export const quizExchange = (id) => state.quizzes.get(id) || null;
+
+/** Proposer un quiz à deux. mode 'toi' : about = la personne découverte. Rien n'est envoyé avant ce geste. */
+export async function startQuizExchange({ quizId, mode, title, about }) {
+  if (!quizAsyncAvailable()) throw new Error('unavailable');
+  const id = `qz-${quizId}-${Date.now()}`;
+  const data = {
+    quizId, mode, title: String(title || '').slice(0, 120), from: state.user.uid, fromName: state.user.name,
+    createdAt: Date.now(), answered: {}, ready: {}, revealed: false
+  };
+  if (mode === 'toi') data.about = about;
+  await F.setDoc(quizRef(id), data);
+  return id;
+}
+
+/** Mes réponses (lecture de la mienne seulement, avant le dévoilement). */
+export async function myQuizAnswer(id) {
+  if (!isLinked() || !state.quizzes.has(id)) return null;
+  try { const s = await F.getDoc(quizAnswerRef(id, state.user.uid)); return s.exists() ? JSON.parse(s.data().text || 'null') : null; } catch { return null; }
+}
+
+export async function saveQuizAnswer(id, payload, { ready }) {
+  const ex = state.quizzes.get(id);
+  if (!ex) throw new Error('missing');
+  if (ex.revealed) throw new Error('Ce quiz est déjà dévoilé.');
+  const text = JSON.stringify(payload);
+  if (text.length > 4000) throw new Error('too-long');
+  await F.setDoc(quizAnswerRef(id, state.user.uid), { text, updatedAt: Date.now() });
+  await setQuizState(id, { answered: true, ready: !!ready });
+}
+
+export async function setQuizReady(id, ready = true) {
+  await setQuizState(id, { ready });
+}
+
+/** Retirer ma réponse avant le dévoilement : elle est vidée et mon accord est retiré. */
+export async function withdrawQuizAnswer(id) {
+  const ex = state.quizzes.get(id);
+  if (!ex || ex.revealed) return;
+  await F.setDoc(quizAnswerRef(id, state.user.uid), { text: JSON.stringify({ v: 1, withdrawn: true, a: {} }), updatedAt: Date.now() });
+  await F.updateDoc(quizRef(id), { [`answered.${state.user.uid}`]: false, [`ready.${state.user.uid}`]: false });
+}
+
+/** Annuler une proposition pas encore dévoilée. */
+export async function cancelQuizExchange(id) {
+  const ex = state.quizzes.get(id);
+  if (!ex || ex.revealed) return;
+  await F.deleteDoc(quizAnswerRef(id, state.user.uid)).catch(() => {});
+  await F.deleteDoc(quizRef(id));
+}
+
+async function setQuizState(id, { answered, ready }) {
+  const uid = state.user.uid;
+  const cur = state.quizzes.get(id) || { answered: {}, ready: {} };
+  const p = getPartner();
+  const patch = {};
+  if (answered !== undefined) patch[`answered.${uid}`] = !!answered;
+  if (ready !== undefined) patch[`ready.${uid}`] = !!ready;
+  const nowA = { ...(cur.answered || {}), ...(answered !== undefined ? { [uid]: !!answered } : {}) };
+  const nowR = { ...(cur.ready || {}), ...(ready !== undefined ? { [uid]: !!ready } : {}) };
+  if (p && nowA[uid] && nowA[p.uid] && nowR[uid] && nowR[p.uid]) { patch.revealed = true; patch.revealedAt = Date.now(); }
+  await F.updateDoc(quizRef(id), patch);
+}
+
+/** Les deux réponses, une fois le dévoilement autorisé par le serveur. */
+export async function revealedQuizAnswers(id) {
+  const ex = state.quizzes.get(id);
+  if (!ex?.revealed) return null;
+  const p = getPartner();
+  const read = (u) => F.getDoc(quizAnswerRef(id, u)).then((s) => JSON.parse(s.data()?.text || 'null')).catch(() => null);
+  const [mine, theirs] = await Promise.all([read(state.user.uid), read(p.uid)]);
+  return { mine, theirs };
 }
