@@ -1,0 +1,234 @@
+{
+ "version": 1,
+ "locale": "fr-CA",
+ "ideas": [
+  {
+   "id": "JP01",
+   "kind": "pause",
+   "title": "Une boisson, deux présences",
+   "text": "Préparer chacun une boisson, puis s'asseoir ensemble cinq minutes sans avoir de sujet à trouver.",
+   "time": "5 min"
+  },
+  {
+   "id": "JP02",
+   "kind": "pause",
+   "title": "Le calme côte à côte",
+   "text": "Proposer de partager le même espace sans nécessairement parler.",
+   "time": "5–10 min"
+  },
+  {
+   "id": "JP03",
+   "kind": "pause",
+   "title": "Un petit tour dehors",
+   "text": "Prendre l'air ensemble si ça vous tente, même juste jusqu'au coin de la rue.",
+   "time": "5–15 min"
+  },
+  {
+   "id": "JP04",
+   "kind": "pause",
+   "title": "Une chanson chacun",
+   "text": "Choisir une chanson que vous avez envie de faire découvrir à l'autre et l'écouter si le moment convient.",
+   "time": "8 min"
+  },
+  {
+   "id": "JP05",
+   "kind": "pause",
+   "title": "Comment est ton ciel?",
+   "text": "Demander si l'autre souhaite partager sa météo et l'écouter sans chercher de solution.",
+   "time": "2 min"
+  },
+  {
+   "id": "JP06",
+   "kind": "pause",
+   "title": "Le petit bon moment",
+   "text": "Raconter chacun un détail agréable de la journée, ou simplement écouter si l'autre préfère.",
+   "time": "5 min"
+  },
+  {
+   "id": "JP07",
+   "kind": "pause",
+   "title": "Une pause sans écran",
+   "text": "Mettre volontairement les écrans de côté un petit moment et choisir ensemble ce qui vous fait du bien.",
+   "time": "5 min"
+  },
+  {
+   "id": "JP08",
+   "kind": "pause",
+   "title": "Respirer un peu",
+   "text": "S'asseoir dans un endroit confortable et prendre un moment tranquille; nul besoin de synchroniser vos respirations.",
+   "time": "3 min"
+  },
+  {
+   "id": "JP09",
+   "kind": "pause",
+   "title": "Fenêtre ouverte",
+   "text": "Regarder dehors et remarquer chacun quelque chose : lumière, oiseaux, ciel ou autre.",
+   "time": "2 min"
+  },
+  {
+   "id": "JP10",
+   "kind": "pause",
+   "title": "Une collation improvisée",
+   "text": "Partager quelque chose de bon, si vous en avez envie, sans faire de préparation compliquée.",
+   "time": "5 min"
+  },
+  {
+   "id": "JP11",
+   "kind": "pause",
+   "title": "Juste de la présence",
+   "text": "Demander « Ça te ferait du bien que je reste près de toi? » et respecter la réponse.",
+   "time": "2 min ou plus"
+  },
+  {
+   "id": "JP12",
+   "kind": "pause",
+   "title": "Une petite parenthèse",
+   "text": "Choisir ensemble ce qui vous permettrait de souffler; une pause individuelle est aussi une réponse valable.",
+   "time": "5 min"
+  },
+  {
+   "id": "JR01",
+   "kind": "reve",
+   "title": "Une petite escapade",
+   "text": "Si on avait une journée libre, quel endroit aimerais-tu découvrir?"
+  },
+  {
+   "id": "JR02",
+   "kind": "reve",
+   "title": "Un coin bien à nous",
+   "text": "Quel espace de notre quotidien aimerais-tu rendre plus agréable?"
+  },
+  {
+   "id": "JR03",
+   "kind": "reve",
+   "title": "Un projet à inventer",
+   "text": "Qu'est-ce qu'on trouverait plaisant de créer ensemble un jour?"
+  },
+  {
+   "id": "JR04",
+   "kind": "reve",
+   "title": "Une aventure sans horaire",
+   "text": "Quelle sortie aimerais-tu vivre sans programme chargé?"
+  },
+  {
+   "id": "JR05",
+   "kind": "reve",
+   "title": "Apprendre quelque chose",
+   "text": "Y a-t-il quelque chose que tu serais curieux d'essayer à deux?"
+  },
+  {
+   "id": "JR06",
+   "kind": "reve",
+   "title": "Notre rythme rêvé",
+   "text": "Si on pouvait alléger un peu notre semaine, qu'aimerais-tu retrouver?"
+  },
+  {
+   "id": "JR07",
+   "kind": "reve",
+   "title": "Une première fois",
+   "text": "Quelle expérience nouvelle aimerais-tu explorer, sans devoir la réaliser?"
+  },
+  {
+   "id": "JR08",
+   "kind": "reve",
+   "title": "Les quatre saisons",
+   "text": "Quelle petite sortie aimerais-tu faire à ta saison préférée?"
+  },
+  {
+   "id": "JR09",
+   "kind": "reve",
+   "title": "Un plaisir à retrouver",
+   "text": "Quelle activité qu'on faisait autrefois aimerais-tu peut-être revisiter?"
+  },
+  {
+   "id": "JR10",
+   "kind": "reve",
+   "title": "Une soirée hors routine",
+   "text": "À quoi ressemblerait une soirée différente de notre habitude?"
+  },
+  {
+   "id": "JR11",
+   "kind": "reve",
+   "title": "Rêver à petit budget",
+   "text": "Quel moment simple et peu coûteux pourrait nous faire plaisir?"
+  },
+  {
+   "id": "JR12",
+   "kind": "reve",
+   "title": "Ce qu'on veut préserver",
+   "text": "Qu'est-ce qu'on aimerait garder vivant dans notre lien quand le quotidien change?"
+  },
+  {
+   "id": "JT01",
+   "kind": "rituel",
+   "title": "Le petit bonjour",
+   "text": "Prendre un instant pour se dire bonjour d'une façon qui vous ressemble."
+  },
+  {
+   "id": "JT02",
+   "kind": "rituel",
+   "title": "La météo du soir",
+   "text": "Quand ça vous tente, partager où vous en êtes, sans avoir à résoudre les problèmes."
+  },
+  {
+   "id": "JT03",
+   "kind": "rituel",
+   "title": "Notre chanson",
+   "text": "Garder une chanson qui évoque un beau moment et l'écouter à l'occasion."
+  },
+  {
+   "id": "JT04",
+   "kind": "rituel",
+   "title": "Un peu de jasette",
+   "text": "Choisir parfois une question légère à se poser, sans obligation de répondre."
+  },
+  {
+   "id": "JT05",
+   "kind": "rituel",
+   "title": "Le café tranquille",
+   "text": "Se retrouver autour d'une boisson quand vous en avez envie."
+  },
+  {
+   "id": "JT06",
+   "kind": "rituel",
+   "title": "Une niaiserie qui revient",
+   "text": "Cultiver votre petit humour commun, en gardant le respect de chacun."
+  },
+  {
+   "id": "JT07",
+   "kind": "rituel",
+   "title": "La balade improvisée",
+   "text": "Partir faire un tour si vos énergies et envies s'accordent."
+  },
+  {
+   "id": "JT08",
+   "kind": "rituel",
+   "title": "Un merci qui compte",
+   "text": "Nommer une chose précise que vous avez appréciée, quand les mots viennent naturellement."
+  },
+  {
+   "id": "JT09",
+   "kind": "rituel",
+   "title": "Le souvenir surprise",
+   "text": "Relire une anecdote ou regarder une photo qui est déjà consentie et partagée."
+  },
+  {
+   "id": "JT10",
+   "kind": "rituel",
+   "title": "Les choses qu'on aime",
+   "text": "Se faire découvrir un intérêt, une chanson, un objet ou une trouvaille."
+  },
+  {
+   "id": "JT11",
+   "kind": "rituel",
+   "title": "Une pause en parallèle",
+   "text": "Choisir chacun une activité personnelle dans le même espace."
+  },
+  {
+   "id": "JT12",
+   "kind": "rituel",
+   "title": "Un moment sans plan",
+   "text": "Se demander « Qu'est-ce qui nous tenterait maintenant? » et accepter aussi « rien »."
+  }
+ ]
+}

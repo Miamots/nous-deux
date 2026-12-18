@@ -1,0 +1,349 @@
+{
+ "version": 1,
+ "locale": "fr-CA",
+ "themes": [
+  {
+   "id": "quotidien",
+   "label": "Mon quotidien",
+   "title": "Ce que je vis — léger ou quotidien"
+  },
+  {
+   "id": "victoires",
+   "label": "Petites victoires",
+   "title": "Mes petites victoires et mes gratitudes"
+  },
+  {
+   "id": "besoins",
+   "label": "Mes besoins",
+   "title": "Mes besoins et mon énergie"
+  },
+  {
+   "id": "recul",
+   "label": "Prendre du recul",
+   "title": "Prendre du recul — sujet sensible, uniquement si choisi",
+   "sensitive": true
+  },
+  {
+   "id": "moi",
+   "label": "Moi",
+   "title": "Moi, en dehors du couple"
+  },
+  {
+   "id": "lien",
+   "label": "Notre lien",
+   "title": "Mon lien, à ma façon"
+  }
+ ],
+ "prompts": [
+  {
+   "id": "J01",
+   "theme": "quotidien",
+   "text": "Qu'est-ce qui occupe le plus de place dans ma tête présentement?"
+  },
+  {
+   "id": "J02",
+   "theme": "quotidien",
+   "text": "Si je pouvais déposer une seule chose de cette journée ici, ce serait quoi?"
+  },
+  {
+   "id": "J03",
+   "theme": "quotidien",
+   "text": "Quel petit détail a rendu ma journée différente des autres?"
+  },
+  {
+   "id": "J04",
+   "theme": "quotidien",
+   "text": "De quoi aurais-je envie de parler, même si ce n'est pas important?"
+  },
+  {
+   "id": "J05",
+   "theme": "quotidien",
+   "text": "Qu'est-ce qui me surprend dans ma façon de me sentir aujourd'hui?"
+  },
+  {
+   "id": "J06",
+   "theme": "quotidien",
+   "text": "À quel moment ai-je senti que j'avais un peu d'air?"
+  },
+  {
+   "id": "J07",
+   "theme": "quotidien",
+   "text": "Y a-t-il une pensée qui revient et que j'aimerais simplement noter?"
+  },
+  {
+   "id": "J08",
+   "theme": "quotidien",
+   "text": "Quelle image ou phrase résume mon moment présent?"
+  },
+  {
+   "id": "J09",
+   "theme": "quotidien",
+   "text": "Qu'est-ce que j'aimerais ne pas oublier de cette période?"
+  },
+  {
+   "id": "J10",
+   "theme": "quotidien",
+   "text": "Si je n'avais pas à expliquer ce que je ressens, quels mots me viendraient?"
+  },
+  {
+   "id": "J11",
+   "theme": "victoires",
+   "text": "Qu'est-ce que j'ai fait récemment qui me donne un sentiment de fierté?"
+  },
+  {
+   "id": "J12",
+   "theme": "victoires",
+   "text": "Quel effort ai-je fourni que personne n'a nécessairement remarqué?"
+  },
+  {
+   "id": "J13",
+   "theme": "victoires",
+   "text": "À quel moment ai-je senti que j'en étais capable?"
+  },
+  {
+   "id": "J14",
+   "theme": "victoires",
+   "text": "Qui ou quoi m'a apporté un peu de douceur?"
+  },
+  {
+   "id": "J15",
+   "theme": "victoires",
+   "text": "Quel compliment, geste ou souvenir m'a fait du bien?"
+  },
+  {
+   "id": "J16",
+   "theme": "victoires",
+   "text": "Qu'est-ce que j'ai aimé faire, simplement pour le plaisir?"
+  },
+  {
+   "id": "J17",
+   "theme": "victoires",
+   "text": "Quelle chose difficile ai-je traversée à ma façon?"
+  },
+  {
+   "id": "J18",
+   "theme": "victoires",
+   "text": "Quelle qualité de moi ai-je aperçue récemment?"
+  },
+  {
+   "id": "J19",
+   "theme": "victoires",
+   "text": "Quel petit hasard m'a fait sourire?"
+  },
+  {
+   "id": "J20",
+   "theme": "victoires",
+   "text": "Si je pouvais me donner un peu de reconnaissance aujourd'hui, pour quoi serait-ce?"
+  },
+  {
+   "id": "J21",
+   "theme": "besoins",
+   "text": "De quoi ai-je besoin en ce moment, même si je ne sais pas encore comment y répondre?"
+  },
+  {
+   "id": "J22",
+   "theme": "besoins",
+   "text": "Quel besoin ai-je déjà réussi à nourrir par moi-même?"
+  },
+  {
+   "id": "J23",
+   "theme": "besoins",
+   "text": "Quelle petite chose sous mon contrôle pourrait me donner un peu de répit?"
+  },
+  {
+   "id": "J24",
+   "theme": "besoins",
+   "text": "Qu'est-ce qui a rempli mes batteries récemment?"
+  },
+  {
+   "id": "J25",
+   "theme": "besoins",
+   "text": "Quelle attente pourrais-je relâcher, juste pour aujourd'hui?"
+  },
+  {
+   "id": "J26",
+   "theme": "besoins",
+   "text": "Qu'est-ce qui m'aide à sentir que mon rythme est respecté?"
+  },
+  {
+   "id": "J27",
+   "theme": "besoins",
+   "text": "Si j'avais une heure qui m'appartenait, que voudrais-je en faire?"
+  },
+  {
+   "id": "J28",
+   "theme": "besoins",
+   "text": "Quelle limite m'aiderait à prendre soin de moi?"
+  },
+  {
+   "id": "J29",
+   "theme": "besoins",
+   "text": "De quel soutien aurais-je envie, et de qui pourrais-je le demander si je le souhaite?"
+  },
+  {
+   "id": "J30",
+   "theme": "besoins",
+   "text": "Quel besoin revient souvent dans mes pensées? Comment aimerais-je le nommer?"
+  },
+  {
+   "id": "J31",
+   "theme": "recul",
+   "text": "Qu'est-ce qui s'est passé, en distinguant ce que j'ai observé de ce que j'ai interprété?",
+   "sensitive": true
+  },
+  {
+   "id": "J32",
+   "theme": "recul",
+   "text": "Quelle émotion ai-je remarquée chez moi?",
+   "sensitive": true
+  },
+  {
+   "id": "J33",
+   "theme": "recul",
+   "text": "Quel besoin ou quelle valeur pourrait expliquer pourquoi ça m'a touché?",
+   "sensitive": true
+  },
+  {
+   "id": "J34",
+   "theme": "recul",
+   "text": "Qu'est-ce que je ne sais pas encore sur cette situation?",
+   "sensitive": true
+  },
+  {
+   "id": "J35",
+   "theme": "recul",
+   "text": "De quoi ai-je besoin avant de réfléchir davantage?",
+   "sensitive": true
+  },
+  {
+   "id": "J36",
+   "theme": "recul",
+   "text": "Quelle partie de la situation dépend de moi, et quelle partie ne dépend pas de moi?",
+   "sensitive": true
+  },
+  {
+   "id": "J37",
+   "theme": "recul",
+   "text": "Qu'est-ce que j'aimerais comprendre pour moi-même, indépendamment de la réaction de l'autre?",
+   "sensitive": true
+  },
+  {
+   "id": "J38",
+   "theme": "recul",
+   "text": "Si je souhaite revenir sur ce sujet, quel moment ou cadre me semblerait suffisamment sûr?",
+   "sensitive": true
+  },
+  {
+   "id": "J39",
+   "theme": "recul",
+   "text": "Qu'aimerais-je nommer sans être obligé de résoudre quoi que ce soit maintenant?",
+   "sensitive": true
+  },
+  {
+   "id": "J40",
+   "theme": "recul",
+   "text": "Qu'est-ce que je veux préserver de moi, peu importe la suite?",
+   "sensitive": true
+  },
+  {
+   "id": "J41",
+   "theme": "moi",
+   "text": "Quel intérêt aimerais-je retrouver ou explorer?"
+  },
+  {
+   "id": "J42",
+   "theme": "moi",
+   "text": "Quand est-ce que je me sens particulièrement moi-même?"
+  },
+  {
+   "id": "J43",
+   "theme": "moi",
+   "text": "Qu'est-ce qui me donne le sentiment de grandir?"
+  },
+  {
+   "id": "J44",
+   "theme": "moi",
+   "text": "Qu'est-ce que j'apprécie dans ma façon de voir le monde?"
+  },
+  {
+   "id": "J45",
+   "theme": "moi",
+   "text": "Quel projet personnel me ferait plaisir, même s'il reste un rêve?"
+  },
+  {
+   "id": "J46",
+   "theme": "moi",
+   "text": "Quel moment de solitude choisie m'a fait du bien?"
+  },
+  {
+   "id": "J47",
+   "theme": "moi",
+   "text": "Quelle personne ou quel lieu me rappelle une partie importante de moi?"
+  },
+  {
+   "id": "J48",
+   "theme": "moi",
+   "text": "Quel souvenir de mon parcours ai-je envie de raconter?"
+  },
+  {
+   "id": "J49",
+   "theme": "moi",
+   "text": "Qu'est-ce que je voudrais apprendre par curiosité?"
+  },
+  {
+   "id": "J50",
+   "theme": "moi",
+   "text": "Quelle chose n'ai-je pas besoin de réussir pour qu'elle ait de la valeur?"
+  },
+  {
+   "id": "J51",
+   "theme": "lien",
+   "text": "Quel moment récent m'a donné un sentiment de proximité avec l'autre?"
+  },
+  {
+   "id": "J52",
+   "theme": "lien",
+   "text": "Qu'est-ce que j'aime de la façon dont on se découvre encore?"
+  },
+  {
+   "id": "J53",
+   "theme": "lien",
+   "text": "Quelle petite attention m'a touché, et pourquoi?"
+  },
+  {
+   "id": "J54",
+   "theme": "lien",
+   "text": "Quelle différence entre nous me rend curieux?"
+  },
+  {
+   "id": "J55",
+   "theme": "lien",
+   "text": "Quel souvenir commun me rappelle quelque chose qui compte pour moi?"
+  },
+  {
+   "id": "J56",
+   "theme": "lien",
+   "text": "Quel aspect de ma réalité aimerais-je peut-être mieux expliquer un jour?"
+  },
+  {
+   "id": "J57",
+   "theme": "lien",
+   "text": "Qu'est-ce qui me fait me sentir bien avec l'autre tout en restant moi-même?"
+  },
+  {
+   "id": "J58",
+   "theme": "lien",
+   "text": "Quel geste de lien me vient naturellement?"
+  },
+  {
+   "id": "J59",
+   "theme": "lien",
+   "text": "Quel souhait doux ai-je pour notre quotidien, sans en faire une attente?"
+  },
+  {
+   "id": "J60",
+   "theme": "lien",
+   "text": "Qu'est-ce que je choisis de garder pour moi aujourd'hui, si j'en ai envie?"
+  }
+ ]
+}

@@ -1,0 +1,3152 @@
+{
+ "version": 1,
+ "locale": "fr-CA",
+ "source": "Kit 18 déc. 2026 — 02-BANQUE-QUIZ.md",
+ "quizzes": [
+  {
+   "id": "UQ01",
+   "version": 1,
+   "mode": "moi",
+   "title": "Ce dont j'ai profondément besoin",
+   "questions": [
+    {
+     "id": "UQ01-01",
+     "prompt": "Dans le quotidien, qu'est-ce qui me donne le sentiment d'être bien dans notre relation?",
+     "options": [
+      {
+       "code": "SEC",
+       "text": "Savoir que nos engagements tiennent."
+      },
+      {
+       "code": "REC",
+       "text": "Sentir que ma contribution est remarquée."
+      },
+      {
+       "code": "LIB",
+       "text": "Pouvoir décider de certaines choses à ma façon."
+      },
+      {
+       "code": "LIE",
+       "text": "Avoir de petits moments où on se retrouve."
+      }
+     ]
+    },
+    {
+     "id": "UQ01-02",
+     "prompt": "Après une période chargée, qu'est-ce qui me manque le plus?",
+     "options": [
+      {
+       "code": "SEC",
+       "text": "Retrouver un rythme rassurant."
+      },
+      {
+       "code": "REC",
+       "text": "Que mes efforts soient reconnus."
+      },
+      {
+       "code": "LIB",
+       "text": "Un peu de temps sans attentes."
+      },
+      {
+       "code": "LIE",
+       "text": "Sentir qu'on est une équipe."
+      }
+     ]
+    },
+    {
+     "id": "UQ01-03",
+     "prompt": "Quand je parle de quelque chose d'important, qu'est-ce qui m'aide?",
+     "options": [
+      {
+       "code": "SEC",
+       "text": "Savoir que je peux parler sans crainte."
+      },
+      {
+       "code": "REC",
+       "text": "Sentir que mon point de vue est pris au sérieux."
+      },
+      {
+       "code": "LIB",
+       "text": "Avoir le droit de ne pas tout expliquer."
+      },
+      {
+       "code": "LIE",
+       "text": "Recevoir une vraie présence."
+      }
+     ]
+    },
+    {
+     "id": "UQ01-04",
+     "prompt": "Qu'est-ce qui me pèse le plus quand ça dure?",
+     "options": [
+      {
+       "code": "SEC",
+       "text": "L'incertitude sur ce qui s'en vient."
+      },
+      {
+       "code": "REC",
+       "text": "Le sentiment de ne pas compter aux yeux de l’autre."
+      },
+      {
+       "code": "LIB",
+       "text": "Le manque de liberté."
+      },
+      {
+       "code": "LIE",
+       "text": "Le manque de moments ensemble."
+      }
+     ]
+    },
+    {
+     "id": "UQ01-05",
+     "prompt": "Dans une décision commune, qu'est-ce qui compte?",
+     "options": [
+      {
+       "code": "SEC",
+       "text": "Une entente claire."
+      },
+      {
+       "code": "REC",
+       "text": "Que mon avis soit considéré."
+      },
+      {
+       "code": "LIB",
+       "text": "Garder un choix qui m'appartient."
+      },
+      {
+       "code": "LIE",
+       "text": "Prendre le temps d'en parler ensemble."
+      }
+     ]
+    },
+    {
+     "id": "UQ01-06",
+     "prompt": "Quel geste me parle le plus sans être spectaculaire?",
+     "options": [
+      {
+       "code": "SEC",
+       "text": "Prévenir d'un imprévu."
+      },
+      {
+       "code": "REC",
+       "text": "Souligner un effort précis."
+      },
+      {
+       "code": "LIB",
+       "text": "Respecter mon besoin de solitude."
+      },
+      {
+       "code": "LIE",
+       "text": "S'asseoir près de moi pour jaser."
+      }
+     ]
+    },
+    {
+     "id": "UQ01-07",
+     "prompt": "Quand on ne se comprend pas, qu'est-ce qui me rassure?",
+     "options": [
+      {
+       "code": "SEC",
+       "text": "Savoir qu'on pourra revenir sur le sujet."
+      },
+      {
+       "code": "REC",
+       "text": "Entendre que mon vécu est légitime."
+      },
+      {
+       "code": "LIB",
+       "text": "Pouvoir prendre une pause à mon rythme."
+      },
+      {
+       "code": "LIE",
+       "text": "Sentir une volonté de se retrouver."
+      }
+     ]
+    },
+    {
+     "id": "UQ01-08",
+     "prompt": "Quel espace aimerais-je cultiver davantage?",
+     "options": [
+      {
+       "code": "SEC",
+       "text": "La confiance dans nos repères."
+      },
+      {
+       "code": "REC",
+       "text": "La place accordée à ce que je vis."
+      },
+      {
+       "code": "LIB",
+       "text": "Le respect de mon individualité."
+      },
+      {
+       "code": "LIE",
+       "text": "La qualité de notre présence ensemble."
+      }
+     ]
+    }
+   ],
+   "description": "Mettre des mots sur ce qui compte pour moi dans le lien, sans devoir choisir définitivement.",
+   "note": "Ne pas déduire automatiquement mes trois besoins.",
+   "tags": {
+    "SEC": {
+     "label": "sécurité et prévisibilité",
+     "piste": "J'apprécie de savoir où j'en suis et de pouvoir compter sur une présence."
+    },
+    "REC": {
+     "label": "reconnaissance",
+     "piste": "J'aime sentir que ce que je vis et apporte compte."
+    },
+    "LIB": {
+     "label": "autonomie",
+     "piste": "J'ai besoin de marge pour être moi-même."
+    },
+    "LIE": {
+     "label": "lien",
+     "piste": "Je recherche des moments de proximité et d'attention mutuelle."
+    }
+   },
+   "duration": "5 min",
+   "inspirationId": "IQ01",
+   "explicitOnly": true
+  },
+  {
+   "id": "UQ02",
+   "version": 1,
+   "mode": "moi",
+   "title": "Ma façon de communiquer",
+   "questions": [
+    {
+     "id": "UQ02-01",
+     "prompt": "Quand je raconte ma journée, je préfère…",
+     "options": [
+      {
+       "code": "ECO",
+       "text": "Qu'on me laisse aller au bout."
+      },
+      {
+       "code": "CLA",
+       "text": "Qu'on me demande ce dont j'ai besoin."
+      },
+      {
+       "code": "TEM",
+       "text": "Pouvoir raconter plus tard."
+      },
+      {
+       "code": "CHA",
+       "text": "Sentir une curiosité chaleureuse."
+      }
+     ]
+    },
+    {
+     "id": "UQ02-02",
+     "prompt": "Si un sujet délicat arrive au mauvais moment, je voudrais…",
+     "options": [
+      {
+       "code": "ECO",
+       "text": "Qu'on m'écoute avant tout."
+      },
+      {
+       "code": "CLA",
+       "text": "Convenir d'un autre moment précis."
+      },
+      {
+       "code": "TEM",
+       "text": "Avoir la possibilité de laisser retomber."
+      },
+      {
+       "code": "CHA",
+       "text": "Que ce soit amené avec douceur."
+      }
+     ]
+    },
+    {
+     "id": "UQ02-03",
+     "prompt": "Quand une demande m'est faite, qu'est-ce qui aide?",
+     "options": [
+      {
+       "code": "ECO",
+       "text": "Qu'on écoute aussi ma réalité."
+      },
+      {
+       "code": "CLA",
+       "text": "Comprendre clairement ce qui est demandé."
+      },
+      {
+       "code": "TEM",
+       "text": "Un délai pour y penser."
+      },
+      {
+       "code": "CHA",
+       "text": "Une formulation ouverte, sans reproche."
+      }
+     ]
+    },
+    {
+     "id": "UQ02-04",
+     "prompt": "Quand je ne suis pas d'accord, je préfère…",
+     "options": [
+      {
+       "code": "ECO",
+       "text": "Expliquer mon point de vue."
+      },
+      {
+       "code": "CLA",
+       "text": "Nommer concrètement le désaccord."
+      },
+      {
+       "code": "TEM",
+       "text": "Réfléchir avant d'en reparler."
+      },
+      {
+       "code": "CHA",
+       "text": "Garder une façon de se parler respectueuse."
+      }
+     ]
+    },
+    {
+     "id": "UQ02-05",
+     "prompt": "Quel petit changement ferait du bien à nos échanges?",
+     "options": [
+      {
+       "code": "ECO",
+       "text": "Moins d'interruptions."
+      },
+      {
+       "code": "CLA",
+       "text": "Moins de sous-entendus."
+      },
+      {
+       "code": "TEM",
+       "text": "Plus de temps pour trouver mes mots."
+      },
+      {
+       "code": "CHA",
+       "text": "Plus de douceur dans nos débuts de discussion."
+      }
+     ]
+    },
+    {
+     "id": "UQ02-06",
+     "prompt": "Si je reste en silence, qu'apprécierais-je?",
+     "options": [
+      {
+       "code": "ECO",
+       "text": "Une invitation à parler si je le souhaite."
+      },
+      {
+       "code": "CLA",
+       "text": "Une question simple plutôt que des suppositions."
+      },
+      {
+       "code": "TEM",
+       "text": "Qu'on respecte mon silence."
+      },
+      {
+       "code": "CHA",
+       "text": "Une présence calme sans pression."
+      }
+     ]
+    },
+    {
+     "id": "UQ02-07",
+     "prompt": "Quand je reçois un retour sur une situation, j'aime…",
+     "options": [
+      {
+       "code": "ECO",
+       "text": "Pouvoir expliquer ce que j'ai vécu."
+      },
+      {
+       "code": "CLA",
+       "text": "Comprendre ce qui est concret et modifiable."
+      },
+      {
+       "code": "TEM",
+       "text": "Avoir le temps d'y repenser."
+      },
+      {
+       "code": "CHA",
+       "text": "Qu'on sépare le problème de ma valeur comme personne."
+      }
+     ]
+    },
+    {
+     "id": "UQ02-08",
+     "prompt": "Une bonne conversation pour moi, c'est surtout…",
+     "options": [
+      {
+       "code": "ECO",
+       "text": "Sentir qu'on nous écoute vraiment."
+      },
+      {
+       "code": "CLA",
+       "text": "Se comprendre sans devoir deviner."
+      },
+      {
+       "code": "TEM",
+       "text": "Avoir chacun notre rythme."
+      },
+      {
+       "code": "CHA",
+       "text": "Se parler sans se blesser."
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "ECO": {
+     "label": "écoute",
+     "piste": "Je me sens mieux quand on prend le temps de m'écouter."
+    },
+    "CLA": {
+     "label": "clarté",
+     "piste": "J'apprécie les demandes et repères concrets."
+    },
+    "TEM": {
+     "label": "temps de réflexion",
+     "piste": "J'ai parfois besoin de réfléchir avant de répondre."
+    },
+    "CHA": {
+     "label": "chaleur",
+     "piste": "Le ton et la délicatesse m'aident à rester en lien."
+    }
+   },
+   "duration": "5 min",
+   "description": "Découvre les façons de communiquer qui te font du bien.",
+   "inspirationId": "IQ02",
+   "explicitOnly": true
+  },
+  {
+   "id": "UQ03",
+   "version": 1,
+   "mode": "moi",
+   "title": "Quand c'est plus difficile",
+   "questions": [
+    {
+     "id": "UQ03-01",
+     "prompt": "Quand une discussion devient trop intense, mon premier besoin est souvent…",
+     "options": [
+      {
+       "code": "PAU",
+       "text": "Un moment pour respirer."
+      },
+      {
+       "code": "ACC",
+       "text": "Que mon émotion soit accueillie."
+      },
+      {
+       "code": "ACT",
+       "text": "Savoir comment on peut simplifier la situation."
+      },
+      {
+       "code": "REP",
+       "text": "Savoir qu'on pourra se retrouver plus tard."
+      }
+     ]
+    },
+    {
+     "id": "UQ03-02",
+     "prompt": "Après une journée éprouvante, je préférerais…",
+     "options": [
+      {
+       "code": "PAU",
+       "text": "Décompresser seul un peu."
+      },
+      {
+       "code": "ACC",
+       "text": "Raconter ce que j'ai sur le cœur."
+      },
+      {
+       "code": "ACT",
+       "text": "Un coup de main avec le quotidien."
+      },
+      {
+       "code": "REP",
+       "text": "Un petit moment ensemble sans parler du problème."
+      }
+     ]
+    },
+    {
+     "id": "UQ03-03",
+     "prompt": "Si nos perceptions diffèrent, qu'est-ce qui m'aide?",
+     "options": [
+      {
+       "code": "PAU",
+       "text": "Mettre la conversation sur pause si nécessaire."
+      },
+      {
+       "code": "ACC",
+       "text": "Pouvoir expliquer mon vécu sans être contredit d'emblée."
+      },
+      {
+       "code": "ACT",
+       "text": "Trouver un point concret sur lequel on peut s'entendre."
+      },
+      {
+       "code": "REP",
+       "text": "Reconnaître qu'on peut tenir à l'autre malgré le désaccord."
+      }
+     ]
+    },
+    {
+     "id": "UQ03-04",
+     "prompt": "Après une parole blessante, de quoi pourrais-je avoir besoin?",
+     "options": [
+      {
+       "code": "PAU",
+       "text": "Du temps avant de reparler."
+      },
+      {
+       "code": "ACC",
+       "text": "Que l'effet sur moi soit entendu."
+      },
+      {
+       "code": "ACT",
+       "text": "Un changement concret dans la façon de se parler."
+      },
+      {
+       "code": "REP",
+       "text": "Une reconnaissance sincère du tort, sans pression de pardonner."
+      }
+     ]
+    },
+    {
+     "id": "UQ03-05",
+     "prompt": "Quand je me sens à bout, une réponse aidante pourrait être…",
+     "options": [
+      {
+       "code": "PAU",
+       "text": "M'offrir de l'espace."
+      },
+      {
+       "code": "ACC",
+       "text": "Me laisser nommer ce qui se passe."
+      },
+      {
+       "code": "ACT",
+       "text": "M'aider à réduire une demande."
+      },
+      {
+       "code": "REP",
+       "text": "Me proposer une présence tranquille, si je le souhaite."
+      }
+     ]
+    },
+    {
+     "id": "UQ03-06",
+     "prompt": "Quand je regrette ma propre réaction, je préfère…",
+     "options": [
+      {
+       "code": "PAU",
+       "text": "Trouver mes mots avant de revenir."
+      },
+      {
+       "code": "ACC",
+       "text": "Comprendre ce qui se passait en moi."
+      },
+      {
+       "code": "ACT",
+       "text": "Identifier ce que je pourrai faire autrement."
+      },
+      {
+       "code": "REP",
+       "text": "Revenir vers l'autre pour reconnaître mon geste, si c'est approprié."
+      }
+     ]
+    },
+    {
+     "id": "UQ03-07",
+     "prompt": "Dans un moment de tension, j'aimerais éviter…",
+     "options": [
+      {
+       "code": "PAU",
+       "text": "D'être pressé de répondre."
+      },
+      {
+       "code": "ACC",
+       "text": "Que mon ressenti soit minimisé."
+      },
+      {
+       "code": "ACT",
+       "text": "Qu'on rajoute des complications."
+      },
+      {
+       "code": "REP",
+       "text": "Qu'on fasse comme si rien ne s'était passé."
+      }
+     ]
+    },
+    {
+     "id": "UQ03-08",
+     "prompt": "Qu'est-ce qui m'aide à retrouver un peu de stabilité?",
+     "options": [
+      {
+       "code": "PAU",
+       "text": "Une activité calme en solo."
+      },
+      {
+       "code": "ACC",
+       "text": "Une écoute sans jugement."
+      },
+      {
+       "code": "ACT",
+       "text": "Un petit plan réaliste."
+      },
+      {
+       "code": "REP",
+       "text": "Un échange respectueux quand le moment s'y prête."
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "PAU": {
+     "label": "pause",
+     "piste": "Prendre du recul peut m'aider à retrouver mes mots."
+    },
+    "ACC": {
+     "label": "accueil",
+     "piste": "Recevoir une écoute sans solution immédiate peut me faire du bien."
+    },
+    "ACT": {
+     "label": "soutien concret",
+     "piste": "Une aide ou un repère concret peut alléger le moment."
+    },
+    "REP": {
+     "label": "réparation",
+     "piste": "J'accorde de la valeur à pouvoir revenir doucement au lien."
+    }
+   },
+   "duration": "7 min",
+   "description": "Prends un moment pour réfléchir à ce qui t'aide dans les jours exigeants.",
+   "inspirationId": "IQ03",
+   "explicitOnly": true
+  },
+  {
+   "id": "UQ04",
+   "version": 1,
+   "mode": "moi",
+   "title": "Ce qui recharge mes batteries",
+   "questions": [
+    {
+     "id": "UQ04-01",
+     "prompt": "Après une longue journée, je choisirais volontiers…",
+     "options": [
+      {
+       "code": "SOL",
+       "text": "Du temps seul dans le calme."
+      },
+      {
+       "code": "PRE",
+       "text": "Une boisson avec toi, sans demandes."
+      },
+      {
+       "code": "MOU",
+       "text": "Une petite marche ou un changement d'air."
+      },
+      {
+       "code": "LEG",
+       "text": "Quelque chose qui me fait rire."
+      }
+     ]
+    },
+    {
+     "id": "UQ04-02",
+     "prompt": "Pendant une journée libre, qu'est-ce qui me recharge?",
+     "options": [
+      {
+       "code": "SOL",
+       "text": "Une activité à mon rythme."
+      },
+      {
+       "code": "PRE",
+       "text": "Une activité paisible côte à côte."
+      },
+      {
+       "code": "MOU",
+       "text": "Explorer un endroit ou bouger."
+      },
+      {
+       "code": "LEG",
+       "text": "Faire quelque chose de spontané et amusant."
+      }
+     ]
+    },
+    {
+     "id": "UQ04-03",
+     "prompt": "Quand il y a eu beaucoup de bruit et de demandes, j'aime…",
+     "options": [
+      {
+       "code": "SOL",
+       "text": "Réduire les stimulations."
+      },
+      {
+       "code": "PRE",
+       "text": "Être proche de quelqu'un sans devoir parler."
+      },
+      {
+       "code": "MOU",
+       "text": "Sortir prendre l'air."
+      },
+      {
+       "code": "LEG",
+       "text": "Décrocher avec une activité légère."
+      }
+     ]
+    },
+    {
+     "id": "UQ04-04",
+     "prompt": "Quelle pause de dix minutes me ferait du bien?",
+     "options": [
+      {
+       "code": "SOL",
+       "text": "Lire ou fermer les yeux."
+      },
+      {
+       "code": "PRE",
+       "text": "Prendre une boisson en silence ensemble."
+      },
+      {
+       "code": "MOU",
+       "text": "M'étirer ou sortir dehors."
+      },
+      {
+       "code": "LEG",
+       "text": "Regarder une petite vidéo drôle."
+      }
+     ]
+    },
+    {
+     "id": "UQ04-05",
+     "prompt": "Si j'ai peu d'énergie, je préfère…",
+     "options": [
+      {
+       "code": "SOL",
+       "text": "Me retirer sans avoir à me justifier."
+      },
+      {
+       "code": "PRE",
+       "text": "Garder un lien doux et simple."
+      },
+      {
+       "code": "MOU",
+       "text": "Faire une chose active mais courte."
+      },
+      {
+       "code": "LEG",
+       "text": "Jaser d'un sujet qui me change les idées."
+      }
+     ]
+    },
+    {
+     "id": "UQ04-06",
+     "prompt": "À la fin d'une semaine intense, mon petit luxe serait…",
+     "options": [
+      {
+       "code": "SOL",
+       "text": "Une plage horaire juste pour moi."
+      },
+      {
+       "code": "PRE",
+       "text": "Un moment tranquille à deux."
+      },
+      {
+       "code": "MOU",
+       "text": "Une sortie au grand air."
+      },
+      {
+       "code": "LEG",
+       "text": "Un jeu, une comédie ou une niaiserie."
+      }
+     ]
+    },
+    {
+     "id": "UQ04-07",
+     "prompt": "Quand j'ai à nouveau de l'énergie, j'ai envie de…",
+     "options": [
+      {
+       "code": "SOL",
+       "text": "Reprendre mes propres intérêts."
+      },
+      {
+       "code": "PRE",
+       "text": "Prendre le temps de me rapprocher."
+      },
+      {
+       "code": "MOU",
+       "text": "Me lancer dans une activité dynamique."
+      },
+      {
+       "code": "LEG",
+       "text": "Improviser quelque chose de plaisant."
+      }
+     ]
+    },
+    {
+     "id": "UQ04-08",
+     "prompt": "Si je pouvais demander une forme de soutien pour me ressourcer…",
+     "options": [
+      {
+       "code": "SOL",
+       "text": "Qu'on protège mon temps seul."
+      },
+      {
+       "code": "PRE",
+       "text": "Qu'on me propose une compagnie sans attentes."
+      },
+      {
+       "code": "MOU",
+       "text": "Qu'on m'aide à dégager un moment pour bouger."
+      },
+      {
+       "code": "LEG",
+       "text": "Qu'on laisse un peu de place au plaisir."
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "SOL": {
+     "label": "solitude choisie",
+     "piste": "Mes moments à moi me ressourcent"
+    },
+    "PRE": {
+     "label": "présence tranquille",
+     "piste": "Une présence calme peut me faire du bien"
+    },
+    "MOU": {
+     "label": "mouvement et élan",
+     "piste": "Bouger ou changer d'air peut me redonner de l'élan"
+    },
+    "LEG": {
+     "label": "légèreté",
+     "piste": "Une touche de plaisir ou d'humour peut m'alléger"
+    }
+   },
+   "duration": "5 min",
+   "description": "Explore ce qui te redonne de l'énergie.",
+   "inspirationId": "IQ04",
+   "explicitOnly": false
+  },
+  {
+   "id": "UQ05",
+   "version": 1,
+   "mode": "moi",
+   "title": "Ma façon de prendre soin du lien",
+   "questions": [
+    {
+     "id": "UQ05-01",
+     "prompt": "Quand je veux montrer que je tiens à l'autre, je pense à…",
+     "options": [
+      {
+       "code": "MOT",
+       "text": "Dire ce que j'apprécie."
+      },
+      {
+       "code": "MOM",
+       "text": "Proposer un moment ensemble."
+      },
+      {
+       "code": "AID",
+       "text": "Prendre en charge quelque chose avec son accord."
+      },
+      {
+       "code": "ATT",
+       "text": "Choisir une petite attention."
+      }
+     ]
+    },
+    {
+     "id": "UQ05-02",
+     "prompt": "Si l'autre vit une réussite, j'aurais envie de…",
+     "options": [
+      {
+       "code": "MOT",
+       "text": "Nommer ce qui m'impressionne."
+      },
+      {
+       "code": "MOM",
+       "text": "Prendre le temps d'en entendre l'histoire."
+      },
+      {
+       "code": "AID",
+       "text": "Lui dégager un moment pour célébrer."
+      },
+      {
+       "code": "ATT",
+       "text": "Lui offrir un clin d'œil choisi."
+      }
+     ]
+    },
+    {
+     "id": "UQ05-03",
+     "prompt": "Quand l'autre est fatigué, ce qui me vient naturellement…",
+     "options": [
+      {
+       "code": "MOT",
+       "text": "Un mot de soutien."
+      },
+      {
+       "code": "MOM",
+       "text": "Une écoute disponible."
+      },
+      {
+       "code": "AID",
+       "text": "Un coup de main concret."
+      },
+      {
+       "code": "ATT",
+       "text": "Préparer quelque chose qu'il ou elle aime."
+      }
+     ]
+    },
+    {
+     "id": "UQ05-04",
+     "prompt": "Pour faire sentir à l'autre que je pense à lui ou elle…",
+     "options": [
+      {
+       "code": "MOT",
+       "text": "Envoyer un petit mot personnel."
+      },
+      {
+       "code": "MOM",
+       "text": "Proposer de se retrouver."
+      },
+      {
+       "code": "AID",
+       "text": "Penser à une responsabilité à alléger."
+      },
+      {
+       "code": "ATT",
+       "text": "Garder une surprise simple pour la bonne occasion."
+      }
+     ]
+    },
+    {
+     "id": "UQ05-05",
+     "prompt": "Dans une journée ordinaire, je suis plutôt porté à…",
+     "options": [
+      {
+       "code": "MOT",
+       "text": "Remercier pour un détail."
+      },
+      {
+       "code": "MOM",
+       "text": "Me rendre disponible."
+      },
+      {
+       "code": "AID",
+       "text": "Remarquer où je peux aider."
+      },
+      {
+       "code": "ATT",
+       "text": "Remarquer ce que l'autre aime."
+      }
+     ]
+    },
+    {
+     "id": "UQ05-06",
+     "prompt": "Si je manque d'énergie, le geste de lien le plus accessible pour moi…",
+     "options": [
+      {
+       "code": "MOT",
+       "text": "Quelques mots vrais."
+      },
+      {
+       "code": "MOM",
+       "text": "Quelques minutes sans écran."
+      },
+      {
+       "code": "AID",
+       "text": "Une petite initiative réalisable."
+      },
+      {
+       "code": "ATT",
+       "text": "Une petite chose déjà à portée de main."
+      }
+     ]
+    },
+    {
+     "id": "UQ05-07",
+     "prompt": "Qu'aimerais-je apprendre à faire plus naturellement?",
+     "options": [
+      {
+       "code": "MOT",
+       "text": "Exprimer ma reconnaissance."
+      },
+      {
+       "code": "MOM",
+       "text": "Créer de petits moments."
+      },
+      {
+       "code": "AID",
+       "text": "Offrir un soutien qui convient vraiment."
+      },
+      {
+       "code": "ATT",
+       "text": "Imaginer des attentions qui ressemblent à l'autre."
+      }
+     ]
+    },
+    {
+     "id": "UQ05-08",
+     "prompt": "Ce que j'aimerais que l'autre comprenne de mes gestes…",
+     "options": [
+      {
+       "code": "MOT",
+       "text": "Mes mots viennent à ma façon."
+      },
+      {
+       "code": "MOM",
+       "text": "Le temps que je donne compte pour moi."
+      },
+      {
+       "code": "AID",
+       "text": "Mon aide est une façon de prendre soin."
+      },
+      {
+       "code": "ATT",
+       "text": "J'aime montrer que je me souviens des détails."
+      }
+     ]
+    }
+   ],
+   "note": "Ne présume pas de ce que l'autre souhaite recevoir.",
+   "tags": {
+    "MOT": {
+     "label": "mots de soutien",
+     "piste": "J'aime nommer ce que j'apprécie"
+    },
+    "MOM": {
+     "label": "temps offert",
+     "piste": "J'aime offrir ma présence"
+    },
+    "AID": {
+     "label": "gestes concrets",
+     "piste": "J'aime alléger le quotidien"
+    },
+    "ATT": {
+     "label": "attentions personnelles",
+     "piste": "J'aime choisir une petite attention personnelle"
+    }
+   },
+   "duration": "5 min",
+   "description": "Découvre les gestes de lien qui te viennent naturellement.",
+   "inspirationId": "IQ05",
+   "explicitOnly": false
+  },
+  {
+   "id": "UQ06",
+   "version": 1,
+   "mode": "moi",
+   "title": "Proche de toi, bien avec moi",
+   "questions": [
+    {
+     "id": "UQ06-01",
+     "prompt": "Un soir libre ressemble idéalement à…",
+     "options": [
+      {
+       "code": "AUT",
+       "text": "Une activité à moi."
+      },
+      {
+       "code": "COT",
+       "text": "Une soirée côte à côte."
+      },
+      {
+       "code": "INT",
+       "text": "Un moment choisi à deux."
+      },
+      {
+       "code": "FLE",
+       "text": "Décider ensemble sur le moment."
+      }
+     ]
+    },
+    {
+     "id": "UQ06-02",
+     "prompt": "Quand chacun a ses intérêts, j'aime…",
+     "options": [
+      {
+       "code": "AUT",
+       "text": "Les explorer librement."
+      },
+      {
+       "code": "COT",
+       "text": "En profiter parfois dans la même pièce."
+      },
+      {
+       "code": "INT",
+       "text": "Découvrir de temps en temps ceux de l'autre."
+      },
+      {
+       "code": "FLE",
+       "text": "Pouvoir alterner selon nos envies."
+      }
+     ]
+    },
+    {
+     "id": "UQ06-03",
+     "prompt": "Si mes plans de soirée changent, j'apprécie…",
+     "options": [
+      {
+       "code": "AUT",
+       "text": "Pouvoir garder une partie à moi."
+      },
+      {
+       "code": "COT",
+       "text": "Qu'on conserve un peu de présence ensemble."
+      },
+      {
+       "code": "INT",
+       "text": "Qu'on choisisse un autre moment pour se retrouver."
+      },
+      {
+       "code": "FLE",
+       "text": "Qu'on s'adapte sans reproche."
+      }
+     ]
+    },
+    {
+     "id": "UQ06-04",
+     "prompt": "Qu'est-ce qui me fait me sentir proche sans effort?",
+     "options": [
+      {
+       "code": "AUT",
+       "text": "Me sentir libre d'être moi-même."
+      },
+      {
+       "code": "COT",
+       "text": "Partager un espace même en faisant des choses différentes."
+      },
+      {
+       "code": "INT",
+       "text": "Avoir une conversation qui compte."
+      },
+      {
+       "code": "FLE",
+       "text": "Un mélange différent selon les jours."
+      }
+     ]
+    },
+    {
+     "id": "UQ06-05",
+     "prompt": "Si j'ai un besoin de solitude, je voudrais…",
+     "options": [
+      {
+       "code": "AUT",
+       "text": "Pouvoir le nommer sans justification."
+      },
+      {
+       "code": "COT",
+       "text": "Savoir qu'on peut retrouver une présence plus tard."
+      },
+      {
+       "code": "INT",
+       "text": "Être libre de proposer un autre moment de connexion."
+      },
+      {
+       "code": "FLE",
+       "text": "Que chacun puisse ajuster son besoin."
+      }
+     ]
+    },
+    {
+     "id": "UQ06-06",
+     "prompt": "Pour préserver mon équilibre, j'aimerais…",
+     "options": [
+      {
+       "code": "AUT",
+       "text": "Des plages personnelles."
+      },
+      {
+       "code": "COT",
+       "text": "Des routines paisibles ensemble."
+      },
+      {
+       "code": "INT",
+       "text": "Des rendez-vous choisis de temps en temps."
+      },
+      {
+       "code": "FLE",
+       "text": "Peu de règles fixes."
+      }
+     ]
+    },
+    {
+     "id": "UQ06-07",
+     "prompt": "Après avoir passé du temps chacun de notre côté…",
+     "options": [
+      {
+       "code": "AUT",
+       "text": "Je peux rester dans mon activité si ça me fait du bien."
+      },
+      {
+       "code": "COT",
+       "text": "J'aime retrouver la même pièce."
+      },
+      {
+       "code": "INT",
+       "text": "J'aime raconter un peu ce que j'ai vécu."
+      },
+      {
+       "code": "FLE",
+       "text": "J'écoute ce dont j'ai envie ce jour-là."
+      }
+     ]
+    },
+    {
+     "id": "UQ06-08",
+     "prompt": "Une relation qui me ressemble laisse de la place à…",
+     "options": [
+      {
+       "code": "AUT",
+       "text": "Mon individualité."
+      },
+      {
+       "code": "COT",
+       "text": "Une proximité sans performance."
+      },
+      {
+       "code": "INT",
+       "text": "Des occasions de se découvrir."
+      },
+      {
+       "code": "FLE",
+       "text": "Des besoins qui changent sans culpabilité."
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "AUT": {
+     "label": "espace individuel",
+     "piste": "Mon espace personnel compte"
+    },
+    "COT": {
+     "label": "proximité ordinaire",
+     "piste": "J'aime être ensemble dans le quotidien"
+    },
+    "INT": {
+     "label": "échange intentionnel",
+     "piste": "J'aime les moments où on se choisit consciemment"
+    },
+    "FLE": {
+     "label": "flexibilité",
+     "piste": "Je préfère pouvoir ajuster selon mon énergie et le contexte"
+    }
+   },
+   "duration": "5 min",
+   "description": "Réfléchis à l'équilibre entre proximité et espace pour toi.",
+   "inspirationId": "IQ06",
+   "explicitOnly": true
+  },
+  {
+   "id": "UQ07",
+   "version": 1,
+   "mode": "moi",
+   "title": "Ce qui compte vraiment pour moi",
+   "questions": [
+    {
+     "id": "UQ07-01",
+     "prompt": "Dans une relation que j'apprécie, ce que je remarque…",
+     "options": [
+      {
+       "code": "STA",
+       "text": "La parole tenue."
+      },
+      {
+       "code": "EQU",
+       "text": "Le respect des besoins de chacun."
+      },
+      {
+       "code": "CRO",
+       "text": "La possibilité de changer et d'apprendre."
+      },
+      {
+       "code": "JOI",
+       "text": "Les moments qu'on savoure."
+      }
+     ]
+    },
+    {
+     "id": "UQ07-02",
+     "prompt": "Si on envisage un projet, je veux surtout…",
+     "options": [
+      {
+       "code": "STA",
+       "text": "Une base stable."
+      },
+      {
+       "code": "EQU",
+       "text": "Une décision équitable."
+      },
+      {
+       "code": "CRO",
+       "text": "Une possibilité d'explorer."
+      },
+      {
+       "code": "JOI",
+       "text": "Qu'on y trouve du plaisir."
+      }
+     ]
+    },
+    {
+     "id": "UQ07-03",
+     "prompt": "Quel souvenir me toucherait particulièrement?",
+     "options": [
+      {
+       "code": "STA",
+       "text": "Un moment où on a pu compter l'un sur l'autre."
+      },
+      {
+       "code": "EQU",
+       "text": "Un moment où chacun a trouvé sa place."
+      },
+      {
+       "code": "CRO",
+       "text": "Une découverte faite ensemble."
+      },
+      {
+       "code": "JOI",
+       "text": "Un fou rire inattendu."
+      }
+     ]
+    },
+    {
+     "id": "UQ07-04",
+     "prompt": "Dans une semaine normale, à quoi voudrais-je faire plus de place?",
+     "options": [
+      {
+       "code": "STA",
+       "text": "Des repères simples."
+      },
+      {
+       "code": "EQU",
+       "text": "Un partage plus juste des responsabilités."
+      },
+      {
+       "code": "CRO",
+       "text": "De nouvelles expériences."
+      },
+      {
+       "code": "JOI",
+       "text": "De petits moments agréables."
+      }
+     ]
+    },
+    {
+     "id": "UQ07-05",
+     "prompt": "Une qualité que j'aime voir dans le couple…",
+     "options": [
+      {
+       "code": "STA",
+       "text": "La fiabilité."
+      },
+      {
+       "code": "EQU",
+       "text": "La considération."
+      },
+      {
+       "code": "CRO",
+       "text": "L'ouverture."
+      },
+      {
+       "code": "JOI",
+       "text": "La capacité de s'amuser."
+      }
+     ]
+    },
+    {
+     "id": "UQ07-06",
+     "prompt": "Quand nos priorités diffèrent, je valorise…",
+     "options": [
+      {
+       "code": "STA",
+       "text": "La clarté des ententes."
+      },
+      {
+       "code": "EQU",
+       "text": "Que les deux points de vue comptent."
+      },
+      {
+       "code": "CRO",
+       "text": "La recherche d'autres possibilités."
+      },
+      {
+       "code": "JOI",
+       "text": "Préserver aussi des moments légers."
+      }
+     ]
+    },
+    {
+     "id": "UQ07-07",
+     "prompt": "Si on repense à l'année écoulée, qu'aimerais-je célébrer?",
+     "options": [
+      {
+       "code": "STA",
+       "text": "Ce qu'on a réussi à préserver."
+      },
+      {
+       "code": "EQU",
+       "text": "Les gestes de soutien mutuel."
+      },
+      {
+       "code": "CRO",
+       "text": "Ce qu'on a appris."
+      },
+      {
+       "code": "JOI",
+       "text": "Les bons moments vécus."
+      }
+     ]
+    },
+    {
+     "id": "UQ07-08",
+     "prompt": "Pour l'avenir, je souhaite cultiver…",
+     "options": [
+      {
+       "code": "STA",
+       "text": "Une base rassurante."
+      },
+      {
+       "code": "EQU",
+       "text": "Un respect actif de chacun."
+      },
+      {
+       "code": "CRO",
+       "text": "La liberté de grandir."
+      },
+      {
+       "code": "JOI",
+       "text": "La joie dans le quotidien."
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "STA": {
+     "label": "stabilité",
+     "piste": "La fiabilité compte dans mes choix"
+    },
+    "EQU": {
+     "label": "équité et respect",
+     "piste": "J'accorde de l'importance à la considération mutuelle"
+    },
+    "CRO": {
+     "label": "curiosité et évolution",
+     "piste": "J'aime apprendre et évoluer"
+    },
+    "JOI": {
+     "label": "joie et présence",
+     "piste": "Je valorise le plaisir et les moments vécus"
+    }
+   },
+   "duration": "5 min",
+   "description": "Explore les valeurs qui comptent pour toi.",
+   "inspirationId": "IQ07",
+   "explicitOnly": false
+  },
+  {
+   "id": "UQ08",
+   "version": 1,
+   "mode": "moi",
+   "title": "Ma recette du plaisir",
+   "questions": [
+    {
+     "id": "UQ08-01",
+     "prompt": "Si on avait trente minutes libres, je choisirais…",
+     "options": [
+      {
+       "code": "DRI",
+       "text": "Un petit jeu drôle."
+      },
+      {
+       "code": "CRE",
+       "text": "Créer quelque chose ensemble."
+      },
+      {
+       "code": "EXP",
+       "text": "Faire un tour dehors."
+      },
+      {
+       "code": "DOU",
+       "text": "Une collation et une jasette."
+      }
+     ]
+    },
+    {
+     "id": "UQ08-02",
+     "prompt": "Une sortie qui m'attire…",
+     "options": [
+      {
+       "code": "DRI",
+       "text": "Un spectacle d'humour ou un jeu."
+      },
+      {
+       "code": "CRE",
+       "text": "Un atelier ou une activité artistique."
+      },
+      {
+       "code": "EXP",
+       "text": "Un nouvel endroit à explorer."
+      },
+      {
+       "code": "DOU",
+       "text": "Un café ou un repas tranquille."
+      }
+     ]
+    },
+    {
+     "id": "UQ08-03",
+     "prompt": "Un dimanche pluvieux, j'aimerais…",
+     "options": [
+      {
+       "code": "DRI",
+       "text": "Un jeu de devinettes."
+      },
+      {
+       "code": "CRE",
+       "text": "Un projet créatif sans attente."
+      },
+      {
+       "code": "EXP",
+       "text": "Découvrir un nouveau lieu intérieur."
+      },
+      {
+       "code": "DOU",
+       "text": "Une couverture et un film."
+      }
+     ]
+    },
+    {
+     "id": "UQ08-04",
+     "prompt": "Quand je repense aux bons moments, je souris à…",
+     "options": [
+      {
+       "code": "DRI",
+       "text": "Nos niaiseries."
+      },
+      {
+       "code": "CRE",
+       "text": "Ce qu'on a inventé ensemble."
+      },
+      {
+       "code": "EXP",
+       "text": "Nos petites aventures."
+      },
+      {
+       "code": "DOU",
+       "text": "Nos moments simples."
+      }
+     ]
+    },
+    {
+     "id": "UQ08-05",
+     "prompt": "Quel type de surprise me tente?",
+     "options": [
+      {
+       "code": "DRI",
+       "text": "Un défi amusant et facultatif."
+      },
+      {
+       "code": "CRE",
+       "text": "Une idée de création."
+      },
+      {
+       "code": "EXP",
+       "text": "Une destination mystère raisonnable."
+      },
+      {
+       "code": "DOU",
+       "text": "Quelque chose que j'aime déjà."
+      }
+     ]
+    },
+    {
+     "id": "UQ08-06",
+     "prompt": "Si j'ai juste cinq minutes, je préfère…",
+     "options": [
+      {
+       "code": "DRI",
+       "text": "Une question insolite."
+      },
+      {
+       "code": "CRE",
+       "text": "Griffonner un dessin."
+      },
+      {
+       "code": "EXP",
+       "text": "Sortir respirer."
+      },
+      {
+       "code": "DOU",
+       "text": "Savourer une boisson."
+      }
+     ]
+    },
+    {
+     "id": "UQ08-07",
+     "prompt": "Si je propose une activité à deux, je souhaite surtout…",
+     "options": [
+      {
+       "code": "DRI",
+       "text": "Rire ensemble."
+      },
+      {
+       "code": "CRE",
+       "text": "Avoir du plaisir à inventer."
+      },
+      {
+       "code": "EXP",
+       "text": "Changer de décor."
+      },
+      {
+       "code": "DOU",
+       "text": "Être bien sans complication."
+      }
+     ]
+    },
+    {
+     "id": "UQ08-08",
+     "prompt": "Quand je veux décrocher, je me tourne vers…",
+     "options": [
+      {
+       "code": "DRI",
+       "text": "L'humour."
+      },
+      {
+       "code": "CRE",
+       "text": "Une activité manuelle."
+      },
+      {
+       "code": "EXP",
+       "text": "Le mouvement ou la découverte."
+      },
+      {
+       "code": "DOU",
+       "text": "Le confort."
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "DRI": {
+     "label": "rire et spontanéité",
+     "piste": "J'aime le côté ludique"
+    },
+    "CRE": {
+     "label": "créer et imaginer",
+     "piste": "Inventer ou fabriquer m'attire"
+    },
+    "EXP": {
+     "label": "explorer et bouger",
+     "piste": "J'aime découvrir et changer d'air"
+    },
+    "DOU": {
+     "label": "simplicité et confort",
+     "piste": "Les plaisirs simples me rejoignent"
+    }
+   },
+   "duration": "4 min",
+   "description": "Découvre ta recette du plaisir.",
+   "inspirationId": "IQ08",
+   "explicitOnly": false
+  },
+  {
+   "id": "UQ09",
+   "version": 1,
+   "mode": "moi",
+   "title": "Mon quotidien idéal",
+   "questions": [
+    {
+     "id": "UQ09-01",
+     "prompt": "Au début de la journée, j'aimerais…",
+     "options": [
+      {
+       "code": "ORG",
+       "text": "Savoir ce qui est prévu."
+      },
+      {
+       "code": "REL",
+       "text": "Un petit bonjour qui compte."
+      },
+      {
+       "code": "SOI",
+       "text": "Avoir un peu de temps pour moi."
+      },
+      {
+       "code": "SOU",
+       "text": "Démarrer sans plan rigide."
+      }
+     ]
+    },
+    {
+     "id": "UQ09-02",
+     "prompt": "Dans le retour à la maison, ce qui m'aide…",
+     "options": [
+      {
+       "code": "ORG",
+       "text": "Des responsabilités claires."
+      },
+      {
+       "code": "REL",
+       "text": "Un moment pour prendre des nouvelles."
+      },
+      {
+       "code": "SOI",
+       "text": "Une pause avant les demandes."
+      },
+      {
+       "code": "SOU",
+       "text": "Adapter la soirée à ce qui se passe."
+      }
+     ]
+    },
+    {
+     "id": "UQ09-03",
+     "prompt": "Pour les repas, j'apprécie…",
+     "options": [
+      {
+       "code": "ORG",
+       "text": "Moins de décisions de dernière minute."
+      },
+      {
+       "code": "REL",
+       "text": "Un moment où on se retrouve."
+      },
+      {
+       "code": "SOI",
+       "text": "Des options simples qui laissent du repos."
+      },
+      {
+       "code": "SOU",
+       "text": "De la spontanéité."
+      }
+     ]
+    },
+    {
+     "id": "UQ09-04",
+     "prompt": "Si on a une période très chargée, je privilégie…",
+     "options": [
+      {
+       "code": "ORG",
+       "text": "Clarifier les priorités."
+      },
+      {
+       "code": "REL",
+       "text": "Garder un petit espace de connexion."
+      },
+      {
+       "code": "SOI",
+       "text": "Protéger un temps de récupération."
+      },
+      {
+       "code": "SOU",
+       "text": "Abandonner ce qui n'est pas nécessaire."
+      }
+     ]
+    },
+    {
+     "id": "UQ09-05",
+     "prompt": "Quand il reste des choses à faire, je préfère…",
+     "options": [
+      {
+       "code": "ORG",
+       "text": "Savoir qui s'occupe de quoi."
+      },
+      {
+       "code": "REL",
+       "text": "S'entraider en se parlant."
+      },
+      {
+       "code": "SOI",
+       "text": "Pouvoir prendre une vraie pause."
+      },
+      {
+       "code": "SOU",
+       "text": "Ajuster selon l'énergie de chacun."
+      }
+     ]
+    },
+    {
+     "id": "UQ09-06",
+     "prompt": "Le soir, un élément important pour moi…",
+     "options": [
+      {
+       "code": "ORG",
+       "text": "Une transition prévisible."
+      },
+      {
+       "code": "REL",
+       "text": "Une petite jasette ou présence."
+      },
+      {
+       "code": "SOI",
+       "text": "Du temps pour décompresser."
+      },
+      {
+       "code": "SOU",
+       "text": "Une fin de journée qui peut varier."
+      }
+     ]
+    },
+    {
+     "id": "UQ09-07",
+     "prompt": "Le week-end, je voudrais…",
+     "options": [
+      {
+       "code": "ORG",
+       "text": "Quelques repères mais du temps libre."
+      },
+      {
+       "code": "REL",
+       "text": "Un moment choisi à deux."
+      },
+      {
+       "code": "SOI",
+       "text": "Une plage horaire personnelle."
+      },
+      {
+       "code": "SOU",
+       "text": "Décider au jour le jour."
+      }
+     ]
+    },
+    {
+     "id": "UQ09-08",
+     "prompt": "Mon quotidien idéal me laisse le sentiment…",
+     "options": [
+      {
+       "code": "ORG",
+       "text": "De savoir où je m'en vais."
+      },
+      {
+       "code": "REL",
+       "text": "De sentir le lien."
+      },
+      {
+       "code": "SOI",
+       "text": "D'avoir de l'air."
+      },
+      {
+       "code": "SOU",
+       "text": "De pouvoir m'adapter."
+      }
+     ]
+    }
+   ],
+   "tags": {
+    "ORG": {
+     "label": "repères",
+     "piste": "Des repères me libèrent de la charge mentale"
+    },
+    "REL": {
+     "label": "lien quotidien",
+     "piste": "De petits moments de lien comptent"
+    },
+    "SOI": {
+     "label": "repos personnel",
+     "piste": "J'ai besoin de vraies pauses"
+    },
+    "SOU": {
+     "label": "souplesse",
+     "piste": "J'apprécie pouvoir ajuster le quotidien"
+    }
+   },
+   "duration": "5 min",
+   "description": "Imagine un quotidien qui te ressemble.",
+   "inspirationId": "IQ09",
+   "explicitOnly": false
+  },
+  {
+   "id": "UQ10",
+   "version": 1,
+   "mode": "toi",
+   "title": "Tes petits plaisirs",
+   "questions": [
+    {
+     "id": "UQ10-01",
+     "prompt": "Quel petit plaisir choisirais-je un matin libre?",
+     "promptGuess": "Quel petit plaisir choisirais-tu un matin libre?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un long déjeuner."
+      },
+      {
+       "code": "B",
+       "text": "Rester au lit un peu."
+      },
+      {
+       "code": "C",
+       "text": "Sortir prendre l'air."
+      },
+      {
+       "code": "D",
+       "text": "Faire une activité à moi."
+      }
+     ]
+    },
+    {
+     "id": "UQ10-02",
+     "prompt": "Quel type de surprise me ferait sourire?",
+     "promptGuess": "Quel type de surprise te ferait sourire?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un petit mot."
+      },
+      {
+       "code": "B",
+       "text": "Une collation préférée."
+      },
+      {
+       "code": "C",
+       "text": "Une sortie proposée."
+      },
+      {
+       "code": "D",
+       "text": "Un clin d'œil drôle."
+      }
+     ]
+    },
+    {
+     "id": "UQ10-03",
+     "prompt": "Quel décor m'attire pour décrocher?",
+     "promptGuess": "Quel décor t'attire pour décrocher?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Près de l'eau."
+      },
+      {
+       "code": "B",
+       "text": "Dans le bois."
+      },
+      {
+       "code": "C",
+       "text": "Dans un petit café."
+      },
+      {
+       "code": "D",
+       "text": "À la maison."
+      }
+     ]
+    },
+    {
+     "id": "UQ10-04",
+     "prompt": "Quel type de soirée me tente le plus ces temps-ci?",
+     "promptGuess": "Quel type de soirée te tente le plus ces temps-ci?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Jeux."
+      },
+      {
+       "code": "B",
+       "text": "Film ou série."
+      },
+      {
+       "code": "C",
+       "text": "Jasette tranquille."
+      },
+      {
+       "code": "D",
+       "text": "Chacun son activité."
+      }
+     ]
+    },
+    {
+     "id": "UQ10-05",
+     "prompt": "Si j'avais une petite heure pour moi, je commencerais par…",
+     "promptGuess": "Si tu avais une petite heure pour toi, tu commencerais par…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Bouger."
+      },
+      {
+       "code": "B",
+       "text": "Me reposer."
+      },
+      {
+       "code": "C",
+       "text": "Créer ou bricoler."
+      },
+      {
+       "code": "D",
+       "text": "Plonger dans un intérêt personnel."
+      }
+     ]
+    },
+    {
+     "id": "UQ10-06",
+     "prompt": "Quel souvenir aimerais-je revivre?",
+     "promptGuess": "Quel type de souvenir aimerais-tu revivre?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une aventure."
+      },
+      {
+       "code": "B",
+       "text": "Une soirée de rire."
+      },
+      {
+       "code": "C",
+       "text": "Un voyage paisible."
+      },
+      {
+       "code": "D",
+       "text": "Une journée toute simple."
+      }
+     ]
+    },
+    {
+     "id": "UQ10-07",
+     "prompt": "Quel genre de cadeau me ressemble?",
+     "promptGuess": "Quel genre de cadeau te ressemble?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une expérience choisie."
+      },
+      {
+       "code": "B",
+       "text": "Un objet utile."
+      },
+      {
+       "code": "C",
+       "text": "Quelque chose fait maison."
+      },
+      {
+       "code": "D",
+       "text": "Une attention symbolique."
+      }
+     ]
+    },
+    {
+     "id": "UQ10-08",
+     "prompt": "Quel petit moment me ferait dire « ça, c'était le fun »?",
+     "promptGuess": "Quel petit moment te ferait dire « ça, c'était le fun »?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un fou rire."
+      },
+      {
+       "code": "B",
+       "text": "Une découverte."
+      },
+      {
+       "code": "C",
+       "text": "Un moment dehors."
+      },
+      {
+       "code": "D",
+       "text": "Un échange sans être pressé."
+      }
+     ]
+    }
+   ],
+   "duration": "5 min",
+   "description": "Une occasion légère de découvrir les goûts de l'autre.",
+   "inspirationId": "IQ10",
+   "explicitOnly": false
+  },
+  {
+   "id": "UQ11",
+   "version": 1,
+   "mode": "toi",
+   "title": "Ce qui te fait du bien",
+   "questions": [
+    {
+     "id": "UQ11-01",
+     "prompt": "Après une journée lourde, qu'apprécierais-je d'abord?",
+     "promptGuess": "Après une journée lourde, qu'apprécierais-tu d'abord?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Du calme."
+      },
+      {
+       "code": "B",
+       "text": "Une écoute."
+      },
+      {
+       "code": "C",
+       "text": "Un coup de main proposé."
+      },
+      {
+       "code": "D",
+       "text": "Une activité légère."
+      }
+     ]
+    },
+    {
+     "id": "UQ11-02",
+     "prompt": "Quand je ressens de la fierté pour une réussite, qu'aimerais-je recevoir?",
+     "promptGuess": "Quand tu ressens de la fierté pour une réussite, qu'aimerais-tu recevoir?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Des mots précis."
+      },
+      {
+       "code": "B",
+       "text": "Des questions sur ce que j'ai fait."
+      },
+      {
+       "code": "C",
+       "text": "Une célébration simple."
+      },
+      {
+       "code": "D",
+       "text": "Une présence attentive."
+      }
+     ]
+    },
+    {
+     "id": "UQ11-03",
+     "prompt": "Quand j'ai pris du retard, qu'est-ce qui me soulage?",
+     "promptGuess": "Quand tu as pris du retard, qu'est-ce qui te soulage?",
+     "options": [
+      {
+       "code": "A",
+       "text": "De l'aide si je la souhaite."
+      },
+      {
+       "code": "B",
+       "text": "Du temps sans pression."
+      },
+      {
+       "code": "C",
+       "text": "Un plan simplifié."
+      },
+      {
+       "code": "D",
+       "text": "Recevoir des encouragements sans pression."
+      }
+     ]
+    },
+    {
+     "id": "UQ11-04",
+     "prompt": "Si quelque chose me préoccupe, quelle façon d'aborder le sujet me convient?",
+     "promptGuess": "Si quelque chose te préoccupe, quelle façon d'aborder le sujet te convient?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une invitation ouverte à parler."
+      },
+      {
+       "code": "B",
+       "text": "Une question précise et douce."
+      },
+      {
+       "code": "C",
+       "text": "Attendre que je vienne en parler."
+      },
+      {
+       "code": "D",
+       "text": "Choisir un autre moment ensemble."
+      }
+     ]
+    },
+    {
+     "id": "UQ11-05",
+     "prompt": "Quel geste de reconnaissance me rejoint?",
+     "promptGuess": "Quel geste de reconnaissance te rejoint?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un merci concret."
+      },
+      {
+       "code": "B",
+       "text": "Un intérêt pour ce que je fais."
+      },
+      {
+       "code": "C",
+       "text": "Du temps mis de côté."
+      },
+      {
+       "code": "D",
+       "text": "Une petite attention."
+      }
+     ]
+    },
+    {
+     "id": "UQ11-06",
+     "prompt": "Quand je souhaite me ressourcer, quelle aide me ferait du bien?",
+     "promptGuess": "Quand tu souhaites te ressourcer, quelle aide te ferait du bien?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Respecter mon temps seul."
+      },
+      {
+       "code": "B",
+       "text": "Me proposer une compagnie calme."
+      },
+      {
+       "code": "C",
+       "text": "M'aider à libérer du temps."
+      },
+      {
+       "code": "D",
+       "text": "Me proposer de changer d'air."
+      }
+     ]
+    },
+    {
+     "id": "UQ11-07",
+     "prompt": "Quel genre de proximité peut me faire du bien si j'en ai envie?",
+     "promptGuess": "Quel genre de proximité peut te faire du bien si tu en as envie?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un câlin proposé."
+      },
+      {
+       "code": "B",
+       "text": "Être assis côte à côte."
+      },
+      {
+       "code": "C",
+       "text": "Une conversation."
+      },
+      {
+       "code": "D",
+       "text": "Une activité partagée."
+      }
+     ]
+    },
+    {
+     "id": "UQ11-08",
+     "prompt": "Qu'est-ce qui m'aide à sentir que mon rythme est respecté?",
+     "promptGuess": "Qu'est-ce qui t'aide à sentir que ton rythme est respecté?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Avoir le droit de dire non."
+      },
+      {
+       "code": "B",
+       "text": "Pouvoir demander un délai."
+      },
+      {
+       "code": "C",
+       "text": "Qu'on me consulte avant de planifier."
+      },
+      {
+       "code": "D",
+       "text": "Pouvoir changer d'idée."
+      }
+     ]
+    }
+   ],
+   "duration": "6 min",
+   "description": "Devine ce qui fait du bien à l'autre, puis écoute sa vraie réponse si l'autre veut la partager.",
+   "inspirationId": "IQ11",
+   "explicitOnly": true
+  },
+  {
+   "id": "UQ12",
+   "version": 1,
+   "mode": "toi",
+   "title": "Tes envies et tes rêves",
+   "questions": [
+    {
+     "id": "UQ12-01",
+     "prompt": "Quel genre de voyage me tente ces temps-ci?",
+     "promptGuess": "Quel genre de voyage te tente ces temps-ci?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Nature."
+      },
+      {
+       "code": "B",
+       "text": "Ville et culture."
+      },
+      {
+       "code": "C",
+       "text": "Repos près de l'eau."
+      },
+      {
+       "code": "D",
+       "text": "Découverte improvisée."
+      }
+     ]
+    },
+    {
+     "id": "UQ12-02",
+     "prompt": "Quel projet personnel me ferait envie?",
+     "promptGuess": "Quel projet personnel te ferait envie?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Apprendre quelque chose."
+      },
+      {
+       "code": "B",
+       "text": "Créer ou rénover."
+      },
+      {
+       "code": "C",
+       "text": "Bouger davantage à mon rythme."
+      },
+      {
+       "code": "D",
+       "text": "Me réserver du temps pour un intérêt."
+      }
+     ]
+    },
+    {
+     "id": "UQ12-03",
+     "prompt": "Quel genre de moment à deux voudrais-je essayer?",
+     "promptGuess": "Quel genre de moment à deux voudrais-tu essayer?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une petite escapade."
+      },
+      {
+       "code": "B",
+       "text": "Un atelier."
+      },
+      {
+       "code": "C",
+       "text": "Une nouvelle activité de plein air."
+      },
+      {
+       "code": "D",
+       "text": "Une soirée à thème à la maison."
+      }
+     ]
+    },
+    {
+     "id": "UQ12-04",
+     "prompt": "Si on aménageait un coin de la maison, je choisirais…",
+     "promptGuess": "Si on aménageait un coin de la maison, tu choisirais…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un coin repos."
+      },
+      {
+       "code": "B",
+       "text": "Un espace créatif."
+      },
+      {
+       "code": "C",
+       "text": "Un coin pour recevoir."
+      },
+      {
+       "code": "D",
+       "text": "Un espace pratique."
+      }
+     ]
+    },
+    {
+     "id": "UQ12-05",
+     "prompt": "Quelle tradition facultative me parle?",
+     "promptGuess": "Quelle tradition facultative te parle?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une promenade."
+      },
+      {
+       "code": "B",
+       "text": "Un repas spécial."
+      },
+      {
+       "code": "C",
+       "text": "Une photo souvenir."
+      },
+      {
+       "code": "D",
+       "text": "Une découverte surprise."
+      }
+     ]
+    },
+    {
+     "id": "UQ12-06",
+     "prompt": "Dans les prochains mois, je voudrais surtout faire plus de place à…",
+     "promptGuess": "Dans les prochains mois, tu voudrais surtout faire plus de place à…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Du repos."
+      },
+      {
+       "code": "B",
+       "text": "Des projets."
+      },
+      {
+       "code": "C",
+       "text": "Des expériences."
+      },
+      {
+       "code": "D",
+       "text": "Des moments de lien."
+      }
+     ]
+    },
+    {
+     "id": "UQ12-07",
+     "prompt": "Pour un projet commun, ce qui me motive le plus…",
+     "promptGuess": "Pour un projet commun, ce qui te motive le plus…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Imaginer les possibilités."
+      },
+      {
+       "code": "B",
+       "text": "Organiser les détails."
+      },
+      {
+       "code": "C",
+       "text": "Vivre l'expérience."
+      },
+      {
+       "code": "D",
+       "text": "En garder des souvenirs."
+      }
+     ]
+    },
+    {
+     "id": "UQ12-08",
+     "prompt": "Un souhait doux pour la suite serait…",
+     "promptGuess": "Un souhait doux pour la suite serait…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Plus de liberté."
+      },
+      {
+       "code": "B",
+       "text": "Plus de stabilité."
+      },
+      {
+       "code": "C",
+       "text": "Plus de découvertes."
+      },
+      {
+       "code": "D",
+       "text": "Plus de moments simples."
+      }
+     ]
+    }
+   ],
+   "duration": "5 min",
+   "description": "Devine les rêves de l'autre, sans transformer les idées en projets.",
+   "inspirationId": "IQ12",
+   "explicitOnly": false
+  },
+  {
+   "id": "UQ13",
+   "version": 1,
+   "mode": "nous",
+   "title": "Nos petits moments",
+   "questions": [
+    {
+     "id": "UQ13-01",
+     "prompt": "Si on avait dix minutes à deux ce soir, qu'est-ce qui me tenterait?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une jasette."
+      },
+      {
+       "code": "B",
+       "text": "Une boisson."
+      },
+      {
+       "code": "C",
+       "text": "Un jeu rapide."
+      },
+      {
+       "code": "D",
+       "text": "S'asseoir ensemble."
+      }
+     ]
+    },
+    {
+     "id": "UQ13-02",
+     "prompt": "Un moment que j'aimerais retrouver plus souvent…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Rire d'une niaiserie."
+      },
+      {
+       "code": "B",
+       "text": "Partir marcher."
+      },
+      {
+       "code": "C",
+       "text": "Cuisiner ensemble."
+      },
+      {
+       "code": "D",
+       "text": "Prendre des nouvelles sans écran."
+      }
+     ]
+    },
+    {
+     "id": "UQ13-03",
+     "prompt": "Si la soirée est déjà chargée, je choisirais…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un petit bonjour attentif."
+      },
+      {
+       "code": "B",
+       "text": "Faire une chose côte à côte."
+      },
+      {
+       "code": "C",
+       "text": "Un message personnel."
+      },
+      {
+       "code": "D",
+       "text": "Remettre le moment à plus tard."
+      }
+     ]
+    },
+    {
+     "id": "UQ13-04",
+     "prompt": "Quelle ambiance me convient pour un moment à deux?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Calme."
+      },
+      {
+       "code": "B",
+       "text": "Drôle."
+      },
+      {
+       "code": "C",
+       "text": "Créative."
+      },
+      {
+       "code": "D",
+       "text": "Active."
+      }
+     ]
+    },
+    {
+     "id": "UQ13-05",
+     "prompt": "Qu'est-ce qui rend un moment spécial pour moi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Qu'on soit vraiment présent."
+      },
+      {
+       "code": "B",
+       "text": "Qu'on rie."
+      },
+      {
+       "code": "C",
+       "text": "Qu'on découvre quelque chose."
+      },
+      {
+       "code": "D",
+       "text": "Qu'on n'ait rien à réussir."
+      }
+     ]
+    },
+    {
+     "id": "UQ13-06",
+     "prompt": "Quel souvenir récent aimerais-je revisiter ensemble?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une sortie."
+      },
+      {
+       "code": "B",
+       "text": "Un fou rire."
+      },
+      {
+       "code": "C",
+       "text": "Une petite réussite."
+      },
+      {
+       "code": "D",
+       "text": "Un moment ordinaire agréable."
+      }
+     ]
+    },
+    {
+     "id": "UQ13-07",
+     "prompt": "Si on essayait une nouvelle habitude sans obligation…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une boisson ensemble parfois."
+      },
+      {
+       "code": "B",
+       "text": "Une question légère."
+      },
+      {
+       "code": "C",
+       "text": "Une mini-sortie improvisée."
+      },
+      {
+       "code": "D",
+       "text": "Une soirée où chacun fait son truc près de l'autre."
+      }
+     ]
+    },
+    {
+     "id": "UQ13-08",
+     "prompt": "Quand un moment à deux ne se fait pas, je préfère…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Le laisser aller."
+      },
+      {
+       "code": "B",
+       "text": "En parler simplement."
+      },
+      {
+       "code": "C",
+       "text": "Le garder pour plus tard."
+      },
+      {
+       "code": "D",
+       "text": "Trouver quelque chose de plus court si ça nous tente."
+      }
+     ]
+    }
+   ],
+   "duration": "5 min",
+   "description": "Explorez ce qui vous tente vraiment ces temps-ci.",
+   "inspirationId": "IQ13",
+   "explicitOnly": false
+  },
+  {
+   "id": "UQ14",
+   "version": 1,
+   "mode": "nous",
+   "title": "Notre équilibre au quotidien",
+   "questions": [
+    {
+     "id": "UQ14-01",
+     "prompt": "Dans une fin de journée chargée, quel repère m'aide?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Savoir ce qui est à faire."
+      },
+      {
+       "code": "B",
+       "text": "Pouvoir dire où j'en suis."
+      },
+      {
+       "code": "C",
+       "text": "Avoir une pause."
+      },
+      {
+       "code": "D",
+       "text": "Simplifier ensemble."
+      }
+     ]
+    },
+    {
+     "id": "UQ14-02",
+     "prompt": "Pour répartir une responsabilité, je préfère…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une entente assez stable."
+      },
+      {
+       "code": "B",
+       "text": "Choisir selon nos forces et préférences."
+      },
+      {
+       "code": "C",
+       "text": "Alterner quand c'est pertinent."
+      },
+      {
+       "code": "D",
+       "text": "S'ajuster selon la semaine."
+      }
+     ]
+    },
+    {
+     "id": "UQ14-03",
+     "prompt": "Quand mon énergie change, j'aimerais pouvoir…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Le signaler par ma météo."
+      },
+      {
+       "code": "B",
+       "text": "Le dire de vive voix."
+      },
+      {
+       "code": "C",
+       "text": "Écrire un mot court."
+      },
+      {
+       "code": "D",
+       "text": "Me retirer un peu avant d'en parler."
+      }
+     ]
+    },
+    {
+     "id": "UQ14-04",
+     "prompt": "Une façon de prendre soin de notre rythme…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Réduire les demandes."
+      },
+      {
+       "code": "B",
+       "text": "Garder une petite pause à deux."
+      },
+      {
+       "code": "C",
+       "text": "Protéger le repos individuel."
+      },
+      {
+       "code": "D",
+       "text": "Revoir les plans trop ambitieux."
+      }
+     ]
+    },
+    {
+     "id": "UQ14-05",
+     "prompt": "Si une nouvelle tâche apparaît, qu'est-ce qui m'aiderait?",
+     "options": [
+      {
+       "code": "A",
+       "text": "En parler clairement."
+      },
+      {
+       "code": "B",
+       "text": "Demander si l'autre a de la disponibilité."
+      },
+      {
+       "code": "C",
+       "text": "Voir ce qui peut attendre."
+      },
+      {
+       "code": "D",
+       "text": "Chercher une solution plus simple."
+      }
+     ]
+    },
+    {
+     "id": "UQ14-06",
+     "prompt": "Quand un imprévu change nos plans, j'apprécie…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Qu'on me prévienne."
+      },
+      {
+       "code": "B",
+       "text": "Qu'on me consulte."
+      },
+      {
+       "code": "C",
+       "text": "Pouvoir respirer avant de décider."
+      },
+      {
+       "code": "D",
+       "text": "Trouver une alternative flexible."
+      }
+     ]
+    },
+    {
+     "id": "UQ14-07",
+     "prompt": "Qu'est-ce que j'aimerais préserver le week-end?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une marge sans plan."
+      },
+      {
+       "code": "B",
+       "text": "Du temps pour moi."
+      },
+      {
+       "code": "C",
+       "text": "Un moment à deux."
+      },
+      {
+       "code": "D",
+       "text": "Du temps pour les projets ou la famille."
+      }
+     ]
+    },
+    {
+     "id": "UQ14-08",
+     "prompt": "Quand on ajuste le quotidien, je souhaite…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Moins de charge cachée."
+      },
+      {
+       "code": "B",
+       "text": "Plus de reconnaissance."
+      },
+      {
+       "code": "C",
+       "text": "Plus de temps de récupération."
+      },
+      {
+       "code": "D",
+       "text": "Plus de liberté d'adaptation."
+      }
+     ]
+    }
+   ],
+   "duration": "6 min",
+   "description": "Découvrez ce qui aide chacun dans les journées chargées.",
+   "inspirationId": "IQ14",
+   "explicitOnly": true
+  },
+  {
+   "id": "UQ15",
+   "version": 1,
+   "mode": "nous",
+   "title": "Nos rêves et petits rituels",
+   "questions": [
+    {
+     "id": "UQ15-01",
+     "prompt": "Quel genre de rêve aimerais-je explorer ensemble?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une escapade."
+      },
+      {
+       "code": "B",
+       "text": "Un projet maison."
+      },
+      {
+       "code": "C",
+       "text": "Un nouvel apprentissage."
+      },
+      {
+       "code": "D",
+       "text": "Un rythme de vie plus doux."
+      }
+     ]
+    },
+    {
+     "id": "UQ15-02",
+     "prompt": "Quel petit rituel me ressemble?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une boisson à deux."
+      },
+      {
+       "code": "B",
+       "text": "Un mot spontané."
+      },
+      {
+       "code": "C",
+       "text": "Une marche."
+      },
+      {
+       "code": "D",
+       "text": "Une chanson ou une blague récurrente."
+      }
+     ]
+    },
+    {
+     "id": "UQ15-03",
+     "prompt": "Si on gardait une trace d'un beau moment, je choisirais…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Une photo autorisée."
+      },
+      {
+       "code": "B",
+       "text": "Une anecdote écrite."
+      },
+      {
+       "code": "C",
+       "text": "Un objet souvenir."
+      },
+      {
+       "code": "D",
+       "text": "Rien, juste le souvenir vécu."
+      }
+     ]
+    },
+    {
+     "id": "UQ15-04",
+     "prompt": "Quel type de lieu aimerais-je découvrir avec toi?",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un endroit en nature."
+      },
+      {
+       "code": "B",
+       "text": "Un lieu culturel."
+      },
+      {
+       "code": "C",
+       "text": "Un quartier inconnu."
+      },
+      {
+       "code": "D",
+       "text": "Un endroit calme et gourmand."
+      }
+     ]
+    },
+    {
+     "id": "UQ15-05",
+     "prompt": "Si on rêvait sans devoir décider, j'aimerais parler de…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Voyages."
+      },
+      {
+       "code": "B",
+       "text": "Notre environnement de vie."
+      },
+      {
+       "code": "C",
+       "text": "Nos expériences futures."
+      },
+      {
+       "code": "D",
+       "text": "Comment on voudrait se sentir au quotidien."
+      }
+     ]
+    },
+    {
+     "id": "UQ15-06",
+     "prompt": "Quand un projet demeure une envie, je préfère…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Le garder dans une liste commune choisie."
+      },
+      {
+       "code": "B",
+       "text": "En jaser à l'occasion."
+      },
+      {
+       "code": "C",
+       "text": "Faire une petite recherche si ça me tente."
+      },
+      {
+       "code": "D",
+       "text": "Laisser l'idée vivre sans plan."
+      }
+     ]
+    },
+    {
+     "id": "UQ15-07",
+     "prompt": "Une tradition que je voudrais peut-être inventer…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Un repas de saison."
+      },
+      {
+       "code": "B",
+       "text": "Une sortie surprise."
+      },
+      {
+       "code": "C",
+       "text": "Un souvenir de l'année."
+      },
+      {
+       "code": "D",
+       "text": "Une soirée sans agenda."
+      }
+     ]
+    },
+    {
+     "id": "UQ15-08",
+     "prompt": "Ce que j'aimerais que nos projets préservent…",
+     "options": [
+      {
+       "code": "A",
+       "text": "Notre liberté de changer d'avis."
+      },
+      {
+       "code": "B",
+       "text": "Notre énergie."
+      },
+      {
+       "code": "C",
+       "text": "La place de chacun."
+      },
+      {
+       "code": "D",
+       "text": "La joie de rêver ensemble."
+      }
+     ]
+    }
+   ],
+   "duration": "5 min",
+   "description": "Imaginez de petites traditions et des possibilités pour la suite.",
+   "inspirationId": "IQ15",
+   "explicitOnly": false
+  }
+ ],
+ "inspirations": [
+  {
+   "id": "IQ01",
+   "quizId": "UQ01",
+   "title": "Ce qui compte pour moi",
+   "text": "Explore les besoins qui te ressemblent aujourd'hui.",
+   "duration": "5 min",
+   "eligibility": "intention",
+   "eligibilityNote": "intention explicite"
+  },
+  {
+   "id": "IQ02",
+   "quizId": "UQ02",
+   "title": "Les mots qui me rejoignent",
+   "text": "Découvre les façons de communiquer qui te font du bien.",
+   "duration": "5 min",
+   "eligibility": "intention",
+   "eligibilityNote": "intention explicite"
+  },
+  {
+   "id": "IQ03",
+   "quizId": "UQ03",
+   "title": "Quand c'est plus difficile",
+   "text": "Prends un moment pour réfléchir à ce qui t'aide dans les jours exigeants.",
+   "duration": "7 min",
+   "eligibility": "intention",
+   "eligibilityNote": "intention explicite seulement"
+  },
+  {
+   "id": "IQ04",
+   "quizId": "UQ04",
+   "title": "Recharger mes batteries",
+   "text": "Explore ce qui te redonne de l'énergie.",
+   "duration": "5 min",
+   "eligibility": "rotation",
+   "eligibilityNote": "rotation"
+  },
+  {
+   "id": "IQ05",
+   "quizId": "UQ05",
+   "title": "Mes façons d'aimer",
+   "text": "Découvre les gestes de lien qui te viennent naturellement.",
+   "duration": "5 min",
+   "eligibility": "rotation",
+   "eligibilityNote": "rotation"
+  },
+  {
+   "id": "IQ06",
+   "quizId": "UQ06",
+   "title": "Bien ensemble, bien avec moi",
+   "text": "Réfléchis à l'équilibre entre proximité et espace pour toi.",
+   "duration": "5 min",
+   "eligibility": "intention",
+   "eligibilityNote": "intention explicite"
+  },
+  {
+   "id": "IQ07",
+   "quizId": "UQ07",
+   "title": "Ma petite boussole",
+   "text": "Explore les valeurs qui comptent pour toi.",
+   "duration": "5 min",
+   "eligibility": "rotation",
+   "eligibilityNote": "rotation"
+  },
+  {
+   "id": "IQ08",
+   "quizId": "UQ08",
+   "title": "Ce qui me fait sourire",
+   "text": "Découvre ta recette du plaisir.",
+   "duration": "4 min",
+   "eligibility": "rotation",
+   "eligibilityNote": "rotation"
+  },
+  {
+   "id": "IQ09",
+   "quizId": "UQ09",
+   "title": "Mon quotidien qui respire",
+   "text": "Imagine un quotidien qui te ressemble.",
+   "duration": "5 min",
+   "eligibility": "rotation",
+   "eligibilityNote": "rotation"
+  },
+  {
+   "id": "IQ10",
+   "quizId": "UQ10",
+   "title": "Je devine tes petits plaisirs",
+   "text": "Une occasion légère de découvrir les goûts de l'autre.",
+   "duration": "5 min",
+   "eligibility": "duo",
+   "eligibilityNote": "à deux, si route disponible"
+  },
+  {
+   "id": "IQ11",
+   "quizId": "UQ11",
+   "title": "Te découvrir autrement",
+   "text": "Devine ce qui fait du bien à l'autre, puis écoute sa vraie réponse si l'autre veut la partager.",
+   "duration": "6 min",
+   "eligibility": "duo-intention",
+   "eligibilityNote": "à deux, intention explicite"
+  },
+  {
+   "id": "IQ12",
+   "quizId": "UQ12",
+   "title": "Les envies que tu portes",
+   "text": "Devine les rêves de l'autre, sans transformer les idées en projets.",
+   "duration": "5 min",
+   "eligibility": "duo",
+   "eligibilityNote": "à deux"
+  },
+  {
+   "id": "IQ13",
+   "quizId": "UQ13",
+   "title": "Nos petits moments",
+   "text": "Explorez ce qui vous tente vraiment ces temps-ci.",
+   "duration": "5 min",
+   "eligibility": "duo",
+   "eligibilityNote": "à deux"
+  },
+  {
+   "id": "IQ14",
+   "quizId": "UQ14",
+   "title": "Un quotidien à notre rythme",
+   "text": "Découvrez ce qui aide chacun dans les journées chargées.",
+   "duration": "6 min",
+   "eligibility": "duo-intention",
+   "eligibilityNote": "à deux, intention explicite"
+  },
+  {
+   "id": "IQ15",
+   "quizId": "UQ15",
+   "title": "Rêver un peu ensemble",
+   "text": "Imaginez de petites traditions et des possibilités pour la suite.",
+   "duration": "5 min",
+   "eligibility": "duo",
+   "eligibilityNote": "à deux"
+  }
+ ]
+}
