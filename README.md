@@ -1,4 +1,4 @@
-# Nous deux — v17
+# Nous deux — v18
 
 Application web (PWA) en HTML/CSS/JS, sans étape de compilation.
 
@@ -129,3 +129,13 @@ Rôle de chaque section : **Nos univers** comprendre et découvrir · **Cultiver
 - Histoire › Invitations photo : chaque carte porte le dessin des photos; un toucher ouvre la galerie ou l'appareil photo et le partage, avec l'invitation en rappel (`sharePhotoFrom` dans `js/accueil.js`).
 - Plus de case d'accord à cocher pour les photos (décision du 18 déc.).
 - Inspiration du jour : « Ça me tente · Garder · Autre idée » sur une seule ligne.
+
+## v18 — Petites inspirations prêtes à vivre
+Source : dossier du 17 déc. 2026 (60 questions DEV01–DEV60, 20 jeux JEU01–JEU20), intégré à la demande de Valérie.
+- `data/materiel.json` : registre en lecture seule (questions, jeux, correspondances par ID de contenu). Aucune donnée dupliquée dans les banques; aucun changement Firebase.
+- Devinettes (A05, G076, COMP05, A30) : « Ça me tente » affiche une question et la consigne; « Une autre question » change seulement la question (rotation, pas de répétition immédiate); rien n'est envoyé ni enregistré. COMP05 et G076 gagnent la suite « Inviter ».
+- Jeux directs (section 6 du dossier) : titre, durée, consignes, matériel et précision d'adaptation affichés. Variantes : repliées sous « Une autre façon de le vivre (facultatif) », jamais en remplacement.
+- Exemples concrets (sections 7–8) pour A08, A10, A14, A19, A20, A27, A37, A38, G023, G064, G071, G074, G079, REVE04; G030 et G070 montrent de vraies activités de la banque.
+- Invitation : la question ou les consignes choisies partent figées dans le champ `detail`; l'autre voit exactement la même chose.
+- Garder pour plus tard : la question choisie est gardée avec le marque-page (`questionId`) et revient avec « Revoir ».
+- Passer un moment / Une attention pour toi : repère « 🎲 … prête à vivre » sur les idées concernées.

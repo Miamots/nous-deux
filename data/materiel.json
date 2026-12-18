@@ -1,0 +1,1115 @@
+{
+ "version": 1,
+ "locale": "fr-CA",
+ "status": "validated",
+ "source": "Dossier « Petites inspirations prêtes à vivre », 17 décembre 2026 — intégré à la demande de Valérie",
+ "questions": [
+  {
+   "id": "DEV01",
+   "category": "Petits plaisirs",
+   "text": "Si je pouvais choisir n'importe quel déjeuner pour demain matin, qu'est-ce que je prendrais?"
+  },
+  {
+   "id": "DEV02",
+   "category": "Petits plaisirs",
+   "text": "Quelle collation pourrais-je difficilement refuser?"
+  },
+  {
+   "id": "DEV03",
+   "category": "Petits plaisirs",
+   "text": "Quelle chanson me met presque toujours de bonne humeur?"
+  },
+  {
+   "id": "DEV04",
+   "category": "Petits plaisirs",
+   "text": "Quel petit luxe gratuit me fait particulièrement plaisir?"
+  },
+  {
+   "id": "DEV05",
+   "category": "Petits plaisirs",
+   "text": "Quelle odeur me rappelle instantanément un beau moment?"
+  },
+  {
+   "id": "DEV06",
+   "category": "Petits plaisirs",
+   "text": "Si on m'offrait une heure juste pour moi, qu'est-ce que j'en ferais?"
+  },
+  {
+   "id": "DEV07",
+   "category": "Petits plaisirs",
+   "text": "Quelle saison me donne le plus envie de sortir?"
+  },
+  {
+   "id": "DEV08",
+   "category": "Petits plaisirs",
+   "text": "Quelle activité me fait perdre la notion du temps?"
+  },
+  {
+   "id": "DEV09",
+   "category": "Petits plaisirs",
+   "text": "Quel plat me réconforte après une journée bien remplie?"
+  },
+  {
+   "id": "DEV10",
+   "category": "Petits plaisirs",
+   "text": "Quelle ambiance choisirais-je pour relaxer : silence, musique ou bruits de la nature?"
+  },
+  {
+   "id": "DEV11",
+   "category": "Petits plaisirs",
+   "text": "Si je pouvais choisir une seule activité pour un dimanche pluvieux, laquelle serait-ce?"
+  },
+  {
+   "id": "DEV12",
+   "category": "Petits plaisirs",
+   "text": "Quel petit détail rend une journée ordinaire un peu plus belle pour moi?"
+  },
+  {
+   "id": "DEV13",
+   "category": "Notre quotidien",
+   "text": "Quel moment de la journée est généralement mon préféré?"
+  },
+  {
+   "id": "DEV14",
+   "category": "Notre quotidien",
+   "text": "Quel objet ai-je tendance à chercher partout?"
+  },
+  {
+   "id": "DEV15",
+   "category": "Notre quotidien",
+   "text": "Quelle chose ai-je le plus tendance à remettre à plus tard?"
+  },
+  {
+   "id": "DEV16",
+   "category": "Notre quotidien",
+   "text": "Quel type de vidéo me fait le plus rire?"
+  },
+  {
+   "id": "DEV17",
+   "category": "Notre quotidien",
+   "text": "Quelle expression est-ce que j'utilise souvent sans m'en rendre compte?"
+  },
+  {
+   "id": "DEV18",
+   "category": "Notre quotidien",
+   "text": "Dans une épicerie, vers quelle section est-ce que je me dirige avec le plus d'enthousiasme?"
+  },
+  {
+   "id": "DEV19",
+   "category": "Notre quotidien",
+   "text": "Si j'avais une télécommande magique pour le quotidien, quelle fonction choisirais-je : pause, avance rapide ou rembobinage?"
+  },
+  {
+   "id": "DEV20",
+   "category": "Notre quotidien",
+   "text": "Quel genre de surprise me plaît davantage : une sortie, un petit mot ou du temps libre?"
+  },
+  {
+   "id": "DEV21",
+   "category": "Notre quotidien",
+   "text": "Qu'est-ce qui me donne envie de me lever tôt, même une journée de congé?"
+  },
+  {
+   "id": "DEV22",
+   "category": "Notre quotidien",
+   "text": "Quelle petite habitude quotidienne me fait du bien?"
+  },
+  {
+   "id": "DEV23",
+   "category": "Notre quotidien",
+   "text": "Si je devais choisir entre une promenade, un jeu ou une soirée tranquille, que choisirais-je ce soir?"
+  },
+  {
+   "id": "DEV24",
+   "category": "Notre quotidien",
+   "text": "Quelle petite chose me fait rire même quand elle n'est pas particulièrement drôle?"
+  },
+  {
+   "id": "DEV25",
+   "category": "Imagination et absurdités",
+   "text": "Si j'avais un superpouvoir pendant 24 heures, lequel choisirais-je?"
+  },
+  {
+   "id": "DEV26",
+   "category": "Imagination et absurdités",
+   "text": "Si je pouvais vivre une journée dans un film, quel genre de film choisirais-je?"
+  },
+  {
+   "id": "DEV27",
+   "category": "Imagination et absurdités",
+   "text": "Si je devais donner un nom à un bateau, quel genre de nom inventerais-je?"
+  },
+  {
+   "id": "DEV28",
+   "category": "Imagination et absurdités",
+   "text": "Si je pouvais maîtriser instantanément un talent, lequel serait-ce?"
+  },
+  {
+   "id": "DEV29",
+   "category": "Imagination et absurdités",
+   "text": "Si j'étais un animal le temps d'une journée, lequel serais-je?"
+  },
+  {
+   "id": "DEV30",
+   "category": "Imagination et absurdités",
+   "text": "Si je gagnais un voyage surprise, quel paysage voudrais-je voir en premier?"
+  },
+  {
+   "id": "DEV31",
+   "category": "Imagination et absurdités",
+   "text": "Si je pouvais ouvrir un petit commerce juste pour le plaisir, qu'est-ce que j'y vendrais?"
+  },
+  {
+   "id": "DEV32",
+   "category": "Imagination et absurdités",
+   "text": "Si je pouvais inventer un jour férié, de quoi serait-il la fête?"
+  },
+  {
+   "id": "DEV33",
+   "category": "Imagination et absurdités",
+   "text": "Si je devais participer à un jeu télévisé, quel genre de défi choisirais-je?"
+  },
+  {
+   "id": "DEV34",
+   "category": "Imagination et absurdités",
+   "text": "Si je pouvais ajouter une pièce complètement inutile mais amusante à notre maison, quelle serait-elle?"
+  },
+  {
+   "id": "DEV35",
+   "category": "Imagination et absurdités",
+   "text": "Si notre couple avait une chanson thème, quel serait mon choix?"
+  },
+  {
+   "id": "DEV36",
+   "category": "Imagination et absurdités",
+   "text": "Si je pouvais dîner avec un personnage fictif, qui inviterais-je?"
+  },
+  {
+   "id": "DEV37",
+   "category": "Nos souvenirs",
+   "text": "Quel souvenir de nos débuts me revient facilement en tête?"
+  },
+  {
+   "id": "DEV38",
+   "category": "Nos souvenirs",
+   "text": "Quelle sortie ensemble est-ce que j'aimerais revivre?"
+  },
+  {
+   "id": "DEV39",
+   "category": "Nos souvenirs",
+   "text": "Quelle photo de nous me fait sourire instantanément?"
+  },
+  {
+   "id": "DEV40",
+   "category": "Nos souvenirs",
+   "text": "Quel fou rire entre nous m'est resté en mémoire?"
+  },
+  {
+   "id": "DEV41",
+   "category": "Nos souvenirs",
+   "text": "Quelle activité avons-nous déjà essayée et que j'aimerais refaire?"
+  },
+  {
+   "id": "DEV42",
+   "category": "Nos souvenirs",
+   "text": "Quel petit rituel de notre quotidien me paraît particulièrement précieux?"
+  },
+  {
+   "id": "DEV43",
+   "category": "Nos souvenirs",
+   "text": "Quel repas partagé ensemble m'a laissé un bon souvenir?"
+  },
+  {
+   "id": "DEV44",
+   "category": "Nos souvenirs",
+   "text": "Quelle chanson me rappelle une période de notre histoire?"
+  },
+  {
+   "id": "DEV45",
+   "category": "Nos souvenirs",
+   "text": "Quel endroit associe-je à un beau souvenir avec toi?"
+  },
+  {
+   "id": "DEV46",
+   "category": "Nos souvenirs",
+   "text": "Quelle anecdote de notre vie ensemble pourrais-je raconter encore et encore?"
+  },
+  {
+   "id": "DEV47",
+   "category": "Nos souvenirs",
+   "text": "Quel moment tout simple de notre histoire ai-je aimé plus que je l'aurais imaginé?"
+  },
+  {
+   "id": "DEV48",
+   "category": "Nos souvenirs",
+   "text": "Quelle petite tradition à deux aimerais-je garder longtemps?"
+  },
+  {
+   "id": "DEV49",
+   "category": "Envies, découvertes et projets",
+   "text": "Si je pouvais partir demain pour une escapade de deux jours, où irais-je?"
+  },
+  {
+   "id": "DEV50",
+   "category": "Envies, découvertes et projets",
+   "text": "Quelle activité nouvelle aurais-je envie d'essayer avec toi?"
+  },
+  {
+   "id": "DEV51",
+   "category": "Envies, découvertes et projets",
+   "text": "Si on avait un après-midi sans aucune obligation, que proposerais-je?"
+  },
+  {
+   "id": "DEV52",
+   "category": "Envies, découvertes et projets",
+   "text": "Quelle destination aimerais-je te faire découvrir?"
+  },
+  {
+   "id": "DEV53",
+   "category": "Envies, découvertes et projets",
+   "text": "Quel atelier choisirais-je : cuisine, création, musique ou plein air?"
+  },
+  {
+   "id": "DEV54",
+   "category": "Envies, découvertes et projets",
+   "text": "Quel petit projet de maison me ferait plaisir, juste pour le fun?"
+  },
+  {
+   "id": "DEV55",
+   "category": "Envies, découvertes et projets",
+   "text": "Si on organisait une soirée à thème à la maison, quel thème choisirais-je?"
+  },
+  {
+   "id": "DEV56",
+   "category": "Envies, découvertes et projets",
+   "text": "Quelle expérience aimerais-je vivre au moins une fois dans ma vie?"
+  },
+  {
+   "id": "DEV57",
+   "category": "Envies, découvertes et projets",
+   "text": "Quelle chose aimerais-je apprendre de toi?"
+  },
+  {
+   "id": "DEV58",
+   "category": "Envies, découvertes et projets",
+   "text": "Quel petit rituel aimerais-je inventer pour nos fins de semaine?"
+  },
+  {
+   "id": "DEV59",
+   "category": "Envies, découvertes et projets",
+   "text": "Si nous avions une journée entière pour explorer un endroit, qu'est-ce que j'aimerais y faire?"
+  },
+  {
+   "id": "DEV60",
+   "category": "Envies, découvertes et projets",
+   "text": "Quelle surprise toute simple aimerais-je vivre avec toi prochainement?"
+  }
+ ],
+ "games": [
+  {
+   "id": "JEU01",
+   "title": "Trois mots, un souvenir",
+   "duration": "3–5 min",
+   "text": "Chacun choisit mentalement un souvenir commun. Donne trois mots-indices, sans révéler lequel. L'autre essaie de le retrouver; racontez ensuite ce dont vous vous souvenez.",
+   "materiel": "Aucun",
+   "suite": "De vive voix; souvenir à garder si souhaité"
+  },
+  {
+   "id": "JEU02",
+   "title": "Le menu impossible",
+   "duration": "3–5 min",
+   "text": "Inventez un restaurant improbable. Chacun propose un nom, un plat complètement absurde et une règle drôle. Assemblez vos idées.",
+   "materiel": "Aucun",
+   "suite": "De vive voix"
+  },
+  {
+   "id": "JEU03",
+   "title": "Notre bande-son",
+   "duration": "5 min",
+   "text": "Choisissez chacun une chanson qui représente votre journée. Écoutez-en un court passage via votre service habituel, puis dites pourquoi vous l'avez choisie.",
+   "materiel": "App musicale facultative",
+   "suite": "De vive voix; partager un lien autorisé"
+  },
+  {
+   "id": "JEU04",
+   "title": "Une photo, une histoire",
+   "duration": "5 min",
+   "text": "Choisissez chacun une vieille photo de votre galerie. Montrez-la et racontez un détail de ce moment que l'autre ne connaît peut-être pas.",
+   "materiel": "Téléphone; respecter l'accord pour un partage dans l'app",
+   "suite": "De vive voix; photo si accord"
+  },
+  {
+   "id": "JEU05",
+   "title": "L'escapade imaginaire",
+   "duration": "5 min",
+   "text": "Imaginez que demain vous avez deux jours libres et aucun préparatif à faire. Choisissez chacun un endroit, une activité et un repas. Comparez vos idées, sans devoir organiser le voyage.",
+   "materiel": "Aucun",
+   "suite": "De vive voix; garder une envie"
+  },
+  {
+   "id": "JEU06",
+   "title": "Notre drôle de dictionnaire",
+   "duration": "3 min",
+   "text": "Trouvez une expression ou un mot que vous utilisez entre vous. Inventez sa définition officielle, puis une phrase d'exemple.",
+   "materiel": "Aucun",
+   "suite": "De vive voix; anecdote facultative"
+  },
+  {
+   "id": "JEU07",
+   "title": "Le portrait chinois",
+   "duration": "5 min",
+   "text": "Complétez pour vous-même : si j'étais un animal, une saison et un plat, je serais quoi? Devinez chacun une réponse de l'autre avant de la découvrir.",
+   "materiel": "Aucun",
+   "suite": "De vive voix"
+  },
+  {
+   "id": "JEU08",
+   "title": "La mini-histoire",
+   "duration": "5 min",
+   "text": "Commencez par « Un matin, on a trouvé une drôle de boîte devant la porte… ». Ajoutez une phrase à tour de rôle, jusqu'à une fin aussi absurde que vous le souhaitez.",
+   "materiel": "Aucun",
+   "suite": "De vive voix"
+  },
+  {
+   "id": "JEU09",
+   "title": "Une chose à m'apprendre",
+   "duration": "5–10 min",
+   "text": "Choisissez chacun un petit savoir-faire ou un fait intéressant à expliquer à l'autre pendant deux minutes. Par exemple un truc de cuisine, un geste de sport ou une curiosité.",
+   "materiel": "Selon idée, sans équipement imposé",
+   "suite": "De vive voix; invitation"
+  },
+  {
+   "id": "JEU10",
+   "title": "Le défi des ressemblances",
+   "duration": "3 min",
+   "text": "Trouvez chacun trois choses sans lien apparent (ex. une tasse, un nuage, un vélo). Ensemble, inventez le point commun le plus inattendu entre elles.",
+   "materiel": "Aucun",
+   "suite": "De vive voix"
+  },
+  {
+   "id": "JEU11",
+   "title": "Notre soirée à thème",
+   "duration": "5 min",
+   "text": "Chacun propose un thème de soirée, une musique et une collation. Choisissez une combinaison amusante ou gardez les deux envies pour une autre fois.",
+   "materiel": "Aucun pour imaginer; option budget selon plan",
+   "suite": "De vive voix; marque-page"
+  },
+  {
+   "id": "JEU12",
+   "title": "Les deux vérités",
+   "duration": "5 min",
+   "text": "Chacun raconte deux petits faits vrais sur soi et une invention plausible. Essayez de deviner l'invention, puis laissez-vous surprendre par les histoires vraies. Passez tout fait trop personnel.",
+   "materiel": "Aucun",
+   "suite": "De vive voix"
+  },
+  {
+   "id": "JEU13",
+   "title": "Le top trois du moment",
+   "duration": "3–5 min",
+   "text": "Choisissez un sujet : desserts, endroits où relaxer ou activités de fin de semaine. Devinez les trois favoris de l'autre puis comparez vos listes. Aucun point.",
+   "materiel": "Aucun",
+   "suite": "De vive voix"
+  },
+  {
+   "id": "JEU14",
+   "title": "Le cadeau invisible",
+   "duration": "3 min",
+   "text": "Imaginez chacun un cadeau impossible à emballer : une heure tranquille, un ciel étoilé, un fou rire, une journée sans souci. Dites ce que vous choisiriez pour vous, sans devoir l'offrir concrètement.",
+   "materiel": "Aucun",
+   "suite": "De vive voix; découverte"
+  },
+  {
+   "id": "JEU15",
+   "title": "Une publicité farfelue",
+   "duration": "5 min",
+   "text": "Prenez un objet du quotidien, comme une chaussette ou une cuillère. Inventez chacun une publicité exagérée pour le vendre, puis improvisez ensemble un slogan.",
+   "materiel": "Un objet facultatif",
+   "suite": "De vive voix"
+  },
+  {
+   "id": "JEU16",
+   "title": "Le choix surprise",
+   "duration": "3 min",
+   "text": "Lisez ces trois choix : déjeuner au lit, balade spontanée, soirée cinéma à la maison. Devinez celui de l'autre avant de révéler le vôtre; ensuite choisissez un autre trio si ça vous tente.",
+   "materiel": "Aucun",
+   "suite": "De vive voix; invitation facultative"
+  },
+  {
+   "id": "JEU17",
+   "title": "Notre capsule temporelle",
+   "duration": "5 min",
+   "text": "Chacun nomme une odeur, une chanson et une petite habitude qui résument votre vie actuelle. Comparez vos choix; gardez une petite trace si vous en avez envie.",
+   "materiel": "Aucun",
+   "suite": "De vive voix; Histoire facultative"
+  },
+  {
+   "id": "JEU18",
+   "title": "Une promenade curieuse",
+   "duration": "10–20 min",
+   "text": "Si vous avez envie de sortir, cherchez chacun une chose jolie, une chose drôle et une chose que vous n'aviez jamais remarquée. Montrez-vous vos découvertes.",
+   "materiel": "Extérieur accessible; variante depuis une fenêtre",
+   "suite": "Invitation facultative"
+  },
+  {
+   "id": "JEU19",
+   "title": "Le dessin à deux",
+   "duration": "5–10 min",
+   "text": "Sur une feuille, chacun ajoute un trait ou un petit élément à tour de rôle. Ne décidez pas du résultat à l'avance; découvrez ce que vous avez créé ensemble.",
+   "materiel": "Papier et crayon",
+   "suite": "Dans la vraie vie; photo facultative"
+  },
+  {
+   "id": "JEU20",
+   "title": "Les petites portes",
+   "duration": "5 min",
+   "text": "Choisis une porte : « quelque chose qui m'a fait rire », « une petite fierté » ou « une envie pour plus tard ». L'autre choisit aussi, puis chacun raconte uniquement ce qui lui tente.",
+   "materiel": "Aucun",
+   "suite": "De vive voix; partage facultatif"
+  }
+ ],
+ "map": {
+  "A02": {
+   "games": [
+    {
+     "id": "JEU01",
+     "note": "Le souvenir vient de vous : l’appli n’en propose pas."
+    }
+   ]
+  },
+  "G072": {
+   "games": [
+    {
+     "id": "JEU01",
+     "note": "Le souvenir vient de vous : l’appli n’en propose pas."
+    }
+   ]
+  },
+  "COMP03": {
+   "games": [
+    {
+     "id": "JEU02",
+     "note": ""
+    }
+   ]
+  },
+  "COMP06": {
+   "games": [
+    {
+     "id": "JEU03",
+     "note": ""
+    }
+   ]
+  },
+  "A07": {
+   "games": [
+    {
+     "id": "JEU04",
+     "note": "Ici, racontez chacun un souvenir différent de la même photo."
+    }
+   ]
+  },
+  "COMP04": {
+   "games": [
+    {
+     "id": "JEU04",
+     "note": "Ici, choisissez une photo drôle."
+    }
+   ]
+  },
+  "G065": {
+   "games": [
+    {
+     "id": "JEU04",
+     "note": "Pour partager une photo dans l’appli, avec l’accord des personnes représentées."
+    }
+   ]
+  },
+  "A28": {
+   "games": [
+    {
+     "id": "JEU05",
+     "note": "Rien à planifier ni à réserver : on imagine, simplement."
+    }
+   ]
+  },
+  "COMP02": {
+   "games": [
+    {
+     "id": "JEU06",
+     "note": ""
+    }
+   ]
+  },
+  "G078": {
+   "games": [
+    {
+     "id": "JEU08",
+     "note": ""
+    }
+   ],
+   "variants": [
+    {
+     "id": "JEU15",
+     "note": ""
+    }
+   ]
+  },
+  "G073": {
+   "games": [
+    {
+     "id": "JEU09",
+     "note": "Ici, c’est l’autre qui t’apprend quelque chose qui le passionne."
+    }
+   ]
+  },
+  "A15": {
+   "games": [
+    {
+     "id": "JEU09",
+     "note": ""
+    }
+   ]
+  },
+  "HIST06": {
+   "games": [
+    {
+     "id": "JEU17",
+     "note": ""
+    }
+   ]
+  },
+  "G075": {
+   "games": [
+    {
+     "id": "JEU19",
+     "note": ""
+    }
+   ]
+  },
+  "A01": {
+   "games": [
+    {
+     "id": "JEU20",
+     "note": "Chacun raconte uniquement ce qui lui tente."
+    }
+   ]
+  },
+  "HIST02": {
+   "variants": [
+    {
+     "id": "JEU01",
+     "note": "Le souvenir vient de vous : l’appli n’en propose pas."
+    }
+   ]
+  },
+  "A17": {
+   "variants": [
+    {
+     "id": "JEU02",
+     "note": ""
+    },
+    {
+     "id": "JEU15",
+     "note": ""
+    }
+   ]
+  },
+  "MOM02": {
+   "variants": [
+    {
+     "id": "JEU03",
+     "note": "Ici, choisissez une chanson que vous aimez tous les deux."
+    }
+   ]
+  },
+  "A03": {
+   "variants": [
+    {
+     "id": "JEU03",
+     "note": "Ici, choisissez une chanson qui rappelle un moment commun."
+    }
+   ]
+  },
+  "A26": {
+   "variants": [
+    {
+     "id": "JEU03",
+     "note": "Ici, écoutez des chansons choisies à tour de rôle."
+    }
+   ]
+  },
+  "G026": {
+   "variants": [
+    {
+     "id": "JEU03",
+     "note": "Ici, écoutez côte à côte, sans devoir parler."
+    }
+   ]
+  },
+  "G060": {
+   "variants": [
+    {
+     "id": "JEU03",
+     "note": "Ici, une chanson qui rappelle un vrai souvenir."
+    }
+   ]
+  },
+  "HIST01": {
+   "variants": [
+    {
+     "id": "JEU04",
+     "note": "Pour partager une photo dans l’appli, avec l’accord des personnes représentées."
+    }
+   ]
+  },
+  "G056": {
+   "variants": [
+    {
+     "id": "JEU04",
+     "note": "Pour partager une photo dans l’appli, avec l’accord des personnes représentées."
+    }
+   ]
+  },
+  "G080": {
+   "variants": [
+    {
+     "id": "JEU04",
+     "note": "Ici, choisissez une photo drôle de vous deux."
+    }
+   ]
+  },
+  "A25": {
+   "variants": [
+    {
+     "id": "JEU04",
+     "note": "Pour partager une photo dans l’appli, avec l’accord des personnes représentées."
+    }
+   ]
+  },
+  "REVE01": {
+   "variants": [
+    {
+     "id": "JEU05",
+     "note": "Gardez l’idée d’une journée parfaite, sans dépenser beaucoup."
+    },
+    {
+     "id": "JEU11",
+     "note": ""
+    },
+    {
+     "id": "JEU14",
+     "note": "Une variante à deux, si ça vous tente; la réflexion personnelle reste possible."
+    }
+   ]
+  },
+  "REVE02": {
+   "variants": [
+    {
+     "id": "JEU05",
+     "note": "Rien à planifier ni à réserver : on imagine, simplement."
+    }
+   ]
+  },
+  "REVE03": {
+   "variants": [
+    {
+     "id": "JEU05",
+     "note": "Rien à planifier ni à réserver : on imagine, simplement."
+    }
+   ]
+  },
+  "G077": {
+   "variants": [
+    {
+     "id": "JEU05",
+     "note": "Rien à planifier ni à réserver : on imagine, simplement."
+    },
+    {
+     "id": "JEU16",
+     "note": ""
+    }
+   ]
+  },
+  "A10": {
+   "variants": [
+    {
+     "id": "JEU05",
+     "note": "Rien à planifier ni à réserver : on imagine, simplement."
+    }
+   ],
+   "example": "Trois mini-aventures à imaginer ou adapter : suivre un chemin inconnu, découvrir un petit lieu culturel, organiser un pique-nique près de chez vous. Aucun achat ni engagement requis."
+  },
+  "G068": {
+   "variants": [
+    {
+     "id": "JEU06",
+     "note": ""
+    }
+   ]
+  },
+  "COMP01": {
+   "variants": [
+    {
+     "id": "JEU06",
+     "note": ""
+    },
+    {
+     "id": "JEU20",
+     "note": "Chacun raconte uniquement ce qui lui tente."
+    }
+   ]
+  },
+  "A05": {
+   "variants": [
+    {
+     "id": "JEU07",
+     "note": ""
+    },
+    {
+     "id": "JEU10",
+     "note": ""
+    },
+    {
+     "id": "JEU13",
+     "note": ""
+    },
+    {
+     "id": "JEU16",
+     "note": ""
+    }
+   ],
+   "questions": {
+    "consigne": "Lisez la question ensemble. Devine la réponse de l’autre, puis laisse-lui le plaisir de te révéler sa vraie réponse. Inversez les rôles si ça vous tente.",
+    "more": false
+   }
+  },
+  "G076": {
+   "variants": [
+    {
+     "id": "JEU07",
+     "note": ""
+    },
+    {
+     "id": "JEU13",
+     "note": ""
+    },
+    {
+     "id": "JEU16",
+     "note": ""
+    }
+   ],
+   "questions": {
+    "consigne": "Lisez la question ensemble. Devine la réponse de l’autre, puis laisse-lui le plaisir de te révéler sa vraie réponse. Inversez les rôles si ça vous tente.",
+    "more": false
+   }
+  },
+  "COMP05": {
+   "variants": [
+    {
+     "id": "JEU07",
+     "note": ""
+    },
+    {
+     "id": "JEU13",
+     "note": ""
+    },
+    {
+     "id": "JEU16",
+     "note": ""
+    }
+   ],
+   "questions": {
+    "consigne": "Lisez la question ensemble. Devine la réponse de l’autre, puis laisse-lui le plaisir de te révéler sa vraie réponse. Inversez les rôles si ça vous tente.",
+    "more": false
+   }
+  },
+  "A30": {
+   "variants": [
+    {
+     "id": "JEU07",
+     "note": ""
+    },
+    {
+     "id": "JEU10",
+     "note": ""
+    },
+    {
+     "id": "JEU12",
+     "note": ""
+    },
+    {
+     "id": "JEU13",
+     "note": ""
+    },
+    {
+     "id": "JEU16",
+     "note": ""
+    }
+   ],
+   "questions": {
+    "consigne": "Lisez la question ensemble. Devine la réponse de l’autre, puis laisse-lui le plaisir de te révéler sa vraie réponse. Inversez les rôles si ça vous tente.",
+    "more": true
+   }
+  },
+  "G069": {
+   "variants": [
+    {
+     "id": "JEU08",
+     "note": ""
+    },
+    {
+     "id": "JEU10",
+     "note": ""
+    },
+    {
+     "id": "JEU12",
+     "note": ""
+    },
+    {
+     "id": "JEU15",
+     "note": ""
+    }
+   ]
+  },
+  "A13": {
+   "variants": [
+    {
+     "id": "JEU08",
+     "note": ""
+    }
+   ]
+  },
+  "DECO02": {
+   "variants": [
+    {
+     "id": "JEU09",
+     "note": ""
+    }
+   ]
+  },
+  "G016": {
+   "variants": [
+    {
+     "id": "JEU09",
+     "note": ""
+    }
+   ]
+  },
+  "G024": {
+   "variants": [
+    {
+     "id": "JEU09",
+     "note": "Ici, c’est l’autre qui présente sa passion."
+    }
+   ]
+  },
+  "A37": {
+   "variants": [
+    {
+     "id": "JEU11",
+     "note": "Une façon de trouver le thème avant le vrai souper, si vous en avez envie."
+    }
+   ],
+   "example": "Trois thèmes possibles : soirée souvenir de vacances, saveurs choisies ensemble, souper déguisé ou couleur du soir. Aucun achat imposé."
+  },
+  "G025": {
+   "variants": [
+    {
+     "id": "JEU11",
+     "note": ""
+    }
+   ]
+  },
+  "BES02": {
+   "variants": [
+    {
+     "id": "JEU14",
+     "note": "Une variante à deux, si ça vous tente; la réflexion personnelle reste possible."
+    }
+   ]
+  },
+  "SOI01": {
+   "variants": [
+    {
+     "id": "JEU14",
+     "note": "Une variante à deux, si ça vous tente; la réflexion personnelle reste possible."
+    }
+   ]
+  },
+  "HIST05": {
+   "variants": [
+    {
+     "id": "JEU17",
+     "note": ""
+    }
+   ]
+  },
+  "G064": {
+   "variants": [
+    {
+     "id": "JEU17",
+     "note": ""
+    }
+   ],
+   "example": "Quelques pistes de rituel : un café du samedi, une chanson le vendredi, un petit mot en rentrant. Rien à inscrire à l’avance."
+  },
+  "A38": {
+   "variants": [
+    {
+     "id": "JEU17",
+     "note": "Ici, évoquez une période passée plutôt que la journée présente."
+    }
+   ],
+   "example": "Choisissez une époque, retrouvez une photo et une chanson associées, et racontez chacun un petit détail oublié."
+  },
+  "MOM04": {
+   "variants": [
+    {
+     "id": "JEU18",
+     "note": "Seulement si vous avez envie de sortir; une fenêtre fait aussi l’affaire."
+    }
+   ]
+  },
+  "G017": {
+   "variants": [
+    {
+     "id": "JEU18",
+     "note": "Seulement si vous avez envie de sortir; une fenêtre fait aussi l’affaire."
+    }
+   ]
+  },
+  "G071": {
+   "variants": [
+    {
+     "id": "JEU18",
+     "note": "Seulement si vous avez envie de sortir; une fenêtre fait aussi l’affaire."
+    }
+   ],
+   "example": "Une petite découverte proche : choisissez une rue ou un coin de nature accessible que vous ne connaissez pas, sans réserver ni partir sans accord."
+  },
+  "A12": {
+   "variants": [
+    {
+     "id": "JEU18",
+     "note": "Seulement si vous avez envie de sortir; une fenêtre fait aussi l’affaire."
+    }
+   ]
+  },
+  "A23": {
+   "variants": [
+    {
+     "id": "JEU18",
+     "note": "Seulement si vous avez envie de sortir; une fenêtre fait aussi l’affaire."
+    }
+   ]
+  },
+  "A35": {
+   "variants": [
+    {
+     "id": "JEU18",
+     "note": "Seulement si vous avez envie de sortir; une fenêtre fait aussi l’affaire."
+    }
+   ]
+  },
+  "G079": {
+   "variants": [
+    {
+     "id": "JEU19",
+     "note": ""
+    }
+   ],
+   "example": "Exemples de création simple : une tartine originale avec les ingrédients disponibles, une mini-collation à inventer ensemble, un dessin à deux. En respectant les goûts et besoins alimentaires."
+  },
+  "A20": {
+   "variants": [
+    {
+     "id": "JEU19",
+     "note": "Pour A20, gardez des dessins distincts à comparer."
+    }
+   ],
+   "example": "Chacun pense à un souvenir commun et dessine un détail de ce moment; dévoilez les dessins, puis racontez ce qu’ils évoquent."
+  },
+  "A27": {
+   "variants": [
+    {
+     "id": "JEU19",
+     "note": ""
+    }
+   ],
+   "example": "Exemples selon le matériel : un dessin à deux, un collage de papiers, une sculpture avec des objets à recycler."
+  },
+  "PART01": {
+   "variants": [
+    {
+     "id": "JEU20",
+     "note": "Chacun raconte uniquement ce qui lui tente."
+    }
+   ]
+  },
+  "PART02": {
+   "variants": [
+    {
+     "id": "JEU20",
+     "note": "Chacun raconte uniquement ce qui lui tente."
+    }
+   ]
+  },
+  "PART03": {
+   "variants": [
+    {
+     "id": "JEU20",
+     "note": "Chacun raconte uniquement ce qui lui tente."
+    }
+   ]
+  },
+  "PART04": {
+   "variants": [
+    {
+     "id": "JEU20",
+     "note": "Chacun raconte uniquement ce qui lui tente."
+    }
+   ]
+  },
+  "G027": {
+   "variants": [
+    {
+     "id": "JEU20",
+     "note": "Chacun raconte uniquement ce qui lui tente."
+    }
+   ]
+  },
+  "A08": {
+   "example": "Par exemple : « Les Pantoufles turbo », « Les As du café », « La Patrouille des siestes ». À vous d’inventer les vôtres!"
+  },
+  "G023": {
+   "example": "Quelques pistes de rituel : un café du samedi, une chanson le vendredi, un petit mot en rentrant. Rien à inscrire à l’avance."
+  },
+  "REVE04": {
+   "example": "Quelques pistes de rituel : un café du samedi, une chanson le vendredi, un petit mot en rentrant."
+  },
+  "A19": {
+   "example": "Quelques pistes de rituel : un café du samedi, une chanson le vendredi, un petit mot en rentrant. Rien à inscrire à l’avance."
+  },
+  "G074": {
+   "example": "Au choix, selon vos capacités : une courte marche, quelques mouvements de danse ou des étirements doux."
+  },
+  "A14": {
+   "example": "Choisissez chacun un ingrédient disponible et imaginez une collation qui les combine, en respectant vos goûts et besoins."
+  },
+  "G030": {
+   "activities": {
+    "count": 2,
+    "intro": "Deux options de sortie de la banque d’activités, avec durée, budget et lieu. À vous de compléter la logistique, puis de laisser le choix.",
+    "setting": [
+     "E"
+    ]
+   }
+  },
+  "G070": {
+   "activities": {
+    "count": 1,
+    "intro": "Une expérience concrète de la banque d’activités, à proposer si elle vous plaît."
+   }
+  }
+ }
+}

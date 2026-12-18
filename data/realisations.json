@@ -201,7 +201,8 @@
  "COMP05": {
   "title": "Si je te devinais…",
   "modes": [
-   "moment"
+   "moment",
+   "inviter"
   ],
   "kind": "",
   "proposedText": "Essayez chacun de deviner la réponse de l’autre à une question légère, juste pour le plaisir.",
@@ -1172,7 +1173,8 @@
  "G076": {
   "title": "Deviner nos réponses",
   "modes": [
-   "moment"
+   "moment",
+   "inviter"
   ],
   "kind": "",
   "note": "Enveloppe seulement si le parcours permet réellement une question commune; ne pas prétendre prendre en charge les devinettes si ce jeu n’existe pas."

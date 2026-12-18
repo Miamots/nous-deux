@@ -979,3 +979,16 @@ img.img-failed { display: none; }
 .photo-invite { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .photo-invite:hover, .photo-invite:focus-visible { border-color: var(--sage); }
 .photo-invite-cta { font-size: 0.85rem; font-weight: 600; color: var(--olive); }
+
+/* ---------- v18 : petites inspirations prêtes à vivre ---------- */
+.material-block { margin: 2px 0 12px; padding: 12px 14px; background: rgba(255, 255, 255, 0.72); border-radius: var(--radius-md); display: flex; flex-direction: column; gap: 10px; }
+.material-question { font: 600 1.05rem var(--font-serif, inherit); line-height: 1.4; margin: 2px 0 6px; color: var(--text-main); }
+.material-q .helper-note { margin-bottom: 4px; }
+.material-q .btn { margin-top: 4px; }
+.material-game .card-text { margin-bottom: 4px; }
+.material-example { margin: 0; font-style: italic; }
+.material-variants > summary { cursor: pointer; font-weight: 500; }
+.material-variants[open] > summary { margin-bottom: 8px; }
+.material-variants .material-game { padding-top: 8px; border-top: 1px solid var(--border-soft); margin-top: 8px; }
+.invite-detail { white-space: pre-line; background: rgba(255, 255, 255, 0.6); border-radius: var(--radius-md); padding: 8px 10px; }
+.idea-ready { color: var(--olive); margin-bottom: 8px; }

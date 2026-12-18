@@ -623,13 +623,13 @@ async function setEnvelopeState(envId, { answered, ready }) {
 /* ---------- Invitations « moment à deux » ---------- */
 export const invitesList = () => [...state.invites.values()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-export async function sendInvite({ inspirationId = '', title, text = '', when = '', note = '' }) {
+export async function sendInvite({ inspirationId = '', title, text = '', detail = '', when = '', note = '' }) {
   if (!isLinked()) throw new Error('Reliez vos comptes pour inviter.');
   const p = getPartner();
   const id = `inv-${Date.now()}`;
   await F.setDoc(F.doc(db, 'couples', state.coupleId, 'invites', id), {
     from: state.user.uid, fromName: state.user.name, to: p.uid,
-    inspirationId, title: String(title).slice(0, 120), text: String(text).slice(0, 500),
+    inspirationId, title: String(title).slice(0, 120), text: String(text).slice(0, 500), detail: String(detail).slice(0, 1000),
     when: String(when).slice(0, 60), note: String(note).slice(0, 500),
     status: 'pending', createdAt: Date.now()
   });

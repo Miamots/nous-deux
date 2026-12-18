@@ -295,9 +295,9 @@ export function loadBookmarks() {
 export function isBookmarked(id) {
   return loadBookmarks().some((b) => b.id === id);
 }
-export function addBookmark(item) {
+export function addBookmark(item, extra = {}) {
   const list = loadBookmarks().filter((b) => b.id !== item.id);
-  list.unshift({ id: item.id, version: item.version || 1, savedAt: Date.now() });
+  list.unshift({ id: item.id, version: item.version || 1, savedAt: Date.now(), ...extra });
   saveJSON(BOOKMARKS_KEY, list);
 }
 export function removeBookmark(id) {

@@ -6,7 +6,7 @@
  * « ce qui me ferait du bien » de sa météo partagée). Jamais une obligation ni un consentement.
  * « Ça me tente » réutilise le choix de suite de l'inspiration du jour (Aujourd'hui).
  */
-import { esc, loadJSON, saveJSON } from './utils.js';
+import { esc, loadJSON, saveJSON, loadData } from './utils.js';
 import { loadInspirations, partnerProfile, scoreForPartner, familyContext, isBookmarked, addBookmark, removeBookmark } from './suggestions.js';
 import { isLinked, getPartner } from './sync.js';
 import { tryIdea } from './accueil.js';
@@ -57,11 +57,24 @@ function partnerContextHTML(profile, pName) {
     </div>`;
 }
 
+/** Petit repère : cette idée vient avec une question ou un jeu prêt à vivre (détail dans « Ça me tente »). */
+let MAT = null;
+const readyHint = (it) => {
+  const m = MAT?.map?.[it.id];
+  if (!m) return '';
+  if (m.questions) return '🎲 Une question à deviner, prête à vivre';
+  const g = m.games?.[0] && MAT.games.find((x) => x.id === m.games[0].id);
+  if (g) return `🎲 ${g.title} · ${g.duration}`;
+  if (m.example || m.activities) return '💡 Avec des exemples concrets';
+  return '';
+};
+
 const ideaCard = ({ it, reasons }, { meta = '' } = {}) => `
   <div class="card idea-card">
     ${it.title && it.type !== 'activity' ? `<h2 class="card-title">${esc(it.title)}</h2>` : ''}
     <p class="card-text">${esc(it.text)}</p>
     ${meta ? `<p class="helper-note idea-meta">${meta}</p>` : ''}
+    ${readyHint(it) ? `<p class="helper-note idea-ready">${esc(readyHint(it))}</p>` : ''}
     ${reasons.length ? `<p class="helper-note idea-why">${esc(reasons[0])}</p>` : ''}
     <div class="btn-row">
       <button class="btn btn-primary" data-try="${esc(it.id)}">Ça me tente</button>
@@ -87,6 +100,7 @@ function bindIdeas(container, navigate, rerender) {
 let attOffset = 0;
 export async function renderAttentions(container, { navigate }) {
   const pool = await loadInspirations();
+  MAT = await loadData('materiel').catch(() => null);
   const partner = getPartner();
   const pName = partner?.name || 'l’autre';
   const profile = partnerProfile();
@@ -164,6 +178,7 @@ export function setMomentFilters(f) { filters = { ...filters, ...f }; }
 
 export async function renderMoments(container, { navigate }) {
   const pool = await loadInspirations();
+  MAT = await loadData('materiel').catch(() => null);
   const partner = getPartner();
   const pName = partner?.name || 'l’autre';
   const profile = partnerProfile();

@@ -102,7 +102,92 @@ export function tryIdea(id) {
   justTried = true;
 }
 let justTried = false;
-let lastRerender = null; // pour redessiner Aujourd'hui quand une photo choisie ailleurs arrive
+let lastRerender = null;
+
+/* ---------- Petites inspirations prêtes à vivre (data/materiel.json) ----------
+ * Questions à deviner (DEV01–DEV60) et petits jeux (JEU01–JEU20), raccordés aux inspirations existantes.
+ * Rien n'est envoyé ni enregistré : « Une autre question » change seulement la question affichée. */
+const chosenQuestion = {};           // id d'inspiration → id de question affichée
+const RECENT_Q_KEY = 'nous_deux_questions_vues';
+function pickQuestion(mat, itemId, avoid) {
+  const recent = loadJSON(RECENT_Q_KEY, []);
+  const pool = mat.questions.filter((q) => q.id !== avoid && !recent.includes(q.id));
+  const list = pool.length ? pool : mat.questions.filter((q) => q.id !== avoid);
+  const q = list[Math.floor(Math.random() * list.length)];
+  chosenQuestion[itemId] = q.id;
+  saveJSON(RECENT_Q_KEY, [q.id, ...recent].slice(0, 20)); // évite les répétitions immédiates
+  return q;
+}
+const questionOf = (mat, itemId) => mat.questions.find((q) => q.id === chosenQuestion[itemId]) || pickQuestion(mat, itemId);
+const gameById = (mat, id) => mat.games.find((g) => g.id === id);
+const dayHash = (str) => { let h = 7; for (const c of str + new Date().toLocaleDateString('fr-CA')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+
+/** Le détail concret à afficher pour une inspiration (ou '' s'il n'y en a pas). */
+function materialHTML(item, mat, pool) {
+  const m = mat?.map?.[item.id];
+  if (!m) return '';
+  let h = '';
+  if (m.questions) {
+    const q = questionOf(mat, item.id);
+    h += `
+      <div class="material-q">
+        <div class="card-kicker">Une question à deviner</div>
+        <p class="material-question">« ${esc(q.text)} »</p>
+        <p class="helper-note">${esc(m.questions.consigne)}</p>
+        <p class="helper-note">Une question trop personnelle? Passez-la, simplement.${m.questions.more ? ' Une autre peut suivre, tant que ça vous tente.' : ''}</p>
+        <button type="button" class="btn" id="btn-other-question">Une autre question</button>
+      </div>`;
+  }
+  (m.games || []).forEach(({ id, note }) => {
+    const g = gameById(mat, id);
+    if (!g) return;
+    h += `
+      <div class="material-game">
+        <div class="card-kicker">${esc(g.title)} · ${esc(g.duration)}</div>
+        <p class="card-text">${esc(g.text)}</p>
+        ${g.materiel && g.materiel !== 'Aucun' ? `<p class="helper-note">Matériel : ${esc(g.materiel)}</p>` : ''}
+        ${note ? `<p class="helper-note">${esc(note)}</p>` : ''}
+      </div>`;
+  });
+  if (m.example) h += `<p class="card-text material-example">${esc(m.example)}</p>`;
+  if (m.activities) {
+    const acts = pool.filter((a) => a.type === 'activity' && (!m.activities.setting || m.activities.setting.some((x) => a.setting?.includes(x))));
+    const pick = [...acts].sort((a, b) => dayHash(a.id) - dayHash(b.id)).slice(0, m.activities.count);
+    const meta = (a) => [a.timeMax ? `${a.timeMax} min` : '', { 0: 'Gratuit', $: '$', $$: '$$' }[a.budgetBand], { M: 'À la maison', E: 'Dehors', P: 'À planifier', L: 'Partout' }[a.setting?.[0]]].filter(Boolean).join(' · ');
+    h += `
+      <div class="material-game">
+        <p class="helper-note">${esc(m.activities.intro)}</p>
+        ${pick.map((a) => `<p class="card-text" style="margin-bottom:2px;">• ${esc(a.text)}</p><p class="helper-note">${esc(meta(a))}</p>`).join('')}
+      </div>`;
+  }
+  if (m.variants?.length) {
+    h += `
+      <details class="material-variants">
+        <summary>Une autre façon de le vivre <span class="helper-note">(facultatif)</span></summary>
+        ${m.variants.map(({ id, note }) => {
+          const g = gameById(mat, id);
+          return g ? `
+          <div class="material-game">
+            <div class="card-kicker">${esc(g.title)} · ${esc(g.duration)}</div>
+            <p class="card-text">${esc(g.text)}</p>
+            ${g.materiel && g.materiel !== 'Aucun' ? `<p class="helper-note">Matériel : ${esc(g.materiel)}</p>` : ''}
+            ${note ? `<p class="helper-note">${esc(note)}</p>` : ''}
+          </div>` : '';
+        }).join('')}
+      </details>`;
+  }
+  return h ? `<div class="material-block">${h}</div>` : '';
+}
+
+/** Ce qui part avec une invitation : la question ou les consignes exactes choisies (texte figé). */
+function materialForInvite(item, mat) {
+  const m = mat?.map?.[item.id];
+  if (!m) return '';
+  if (m.questions) return `Question : « ${questionOf(mat, item.id).text} »\n${m.questions.consigne}`;
+  const g = m.games?.[0] && gameById(mat, m.games[0].id);
+  if (g) return `${g.title} (${g.duration}) : ${g.text}`;
+  return m.example || '';
+} // pour redessiner Aujourd'hui quand une photo choisie ailleurs arrive
 
 /** Depuis une invitation photo (Histoire) : ouvrir le partage avec l'invitation en rappel et choisir la photo tout de suite. */
 export function sharePhotoFrom(prompt) {
@@ -173,7 +258,7 @@ function modeInfo(mode, item, partnerName) {
     photo: ['Avec une photo', 'Lui envoyer une photo, avec quelques mots si tu veux.'],
     enveloppe: ['Une enveloppe', isLinked() ? `Une question à ouvrir avec ${n}.` : 'Une question à méditer.'],
     reflexion: ['Pour moi', 'Un petit espace d’écriture gardé pour toi.'],
-    moment: ['Dans la vraie vie', 'À vivre à ta façon, hors de l’appli.'],
+    moment: ['Dans la vraie vie', item.hasMaterial ? 'Jouer ensemble, de vive voix.' : 'À vivre à ta façon, hors de l’appli.'],
     inviter: [`Inviter ${n}`, 'Lui proposer ce moment dans l’appli.'],
     univers: ['Nos univers', item.needsSharedUnivers ? `Ouvrir ce que ${n} t’a partagé.` : item.univers === 'besoins' ? 'Ouvrir tes trois besoins essentiels.' : 'Ouvrir vos préférences.'],
     meteo: ['Ma météo', 'Ouvrir Ma météo intérieure.']
@@ -244,6 +329,7 @@ function nouveauteHTML(n) {
     const i = n.item;
     return card('card-ochre', `${IMG}/famille-tem.webp`, `${name} te propose un moment à deux.`,
       `<p class="card-text" style="margin-bottom:4px;"><strong>${esc(i.title)}</strong>${i.when ? ` · ${esc(i.when)}` : ''}</p>
+       ${i.detail ? `<p class="card-text invite-detail">${esc(i.detail)}</p>` : ''}
        ${i.note ? `<p class="card-text" style="margin-bottom:10px; white-space:pre-line;">« ${esc(i.note)} »</p>` : '<div style="height:6px"></div>'}`,
       `<button class="btn btn-primary" data-inv-yes="${esc(i.id)}">Avec plaisir</button>
        <button class="btn" data-inv-later="${esc(i.id)}">Une autre fois</button>`);
@@ -299,6 +385,7 @@ export async function renderAccueil(container, { navigate }) {
   const user = getCurrentUser();
   const meteo = loadMeteo();
   const { item: insp, hidden: inspHidden } = await getTodayInspiration({ needs: meteo.needs });
+  const [mat, pool] = await Promise.all([loadData('materiel').catch(() => null), loadInspirations()]);
   const rerender = () => renderAccueil(container, { navigate });
   lastRerender = rerender;
 
@@ -418,12 +505,13 @@ export async function renderAccueil(container, { navigate }) {
           <h2 class="card-title">${esc(insp.title)}</h2>
           <p class="card-text">${esc(insp.text)}</p>
         </div>
+        ${choosing || isTempted ? materialHTML(insp, mat, pool) : ''}
         ${choosing ? `
           <div class="choice-block">
             <p class="choice-heading">${modes.some((m) => SHARE_MODES.has(m)) ? 'Comment as-tu envie de le partager?' : 'Comment as-tu envie de le vivre?'}</p>
             <div class="choice-list">
               ${modes.map((m) => {
-                const [label, sub] = modeInfo(m, insp, partner?.name);
+                const [label, sub] = modeInfo(m, { ...insp, hasMaterial: !!mat?.map?.[insp.id] }, partner?.name);
                 return `
                 <button type="button" class="choice-option" data-mode="${m}">
                   <span class="choice-icon">${svgIcon(m)}</span>
@@ -439,7 +527,7 @@ export async function renderAccueil(container, { navigate }) {
           </div>
         ` : `
           ${isTempted ? `
-            <p class="inspiration-note">${tempted.mode === 'vive'
+            <p class="inspiration-note">${mat?.map?.[insp.id] && tempted.mode === 'moment' ? 'Belle idée. Tout est là pour le vivre ensemble, quand ça vous tente. Rien à cocher.' : tempted.mode === 'vive'
               ? 'Belle idée. Parles-en à ta façon, quand le moment s’y prête. Rien à cocher, rien n’est enregistré.'
               : 'Belle idée. Rien à cocher : vis-la à ta façon, si le moment s’y prête. Tu peux aussi la garder pour plus tard.'}</p>
           ` : ''}
@@ -643,12 +731,13 @@ export async function renderAccueil(container, { navigate }) {
   });
   container.querySelectorAll('[data-mode]').forEach((btn) => btn.addEventListener('click', () => runMode(insp, btn.dataset.mode)));
   $('#btn-choice-back')?.addEventListener('click', () => { chooserFor = null; rerender(); });
+  $('#btn-other-question')?.addEventListener('click', () => { pickQuestion(mat, insp.id, chosenQuestion[insp.id]); rerender(); });
   $('#btn-insp-save')?.addEventListener('click', () => {
     if (isBookmarked(insp.id)) {
       removeBookmark(insp.id);
       toast('Idée retirée de tes envies.');
     } else {
-      addBookmark(insp);
+      addBookmark(insp, chosenQuestion[insp.id] && mat?.map?.[insp.id]?.questions ? { questionId: chosenQuestion[insp.id] } : {});
       toast('Idée gardée.', { action: 'Retirer', onAction: () => { removeBookmark(insp.id); rerender(); } });
     }
     rerender();
@@ -697,7 +786,7 @@ export async function renderAccueil(container, { navigate }) {
       setUniversIntent(item.needsSharedUnivers ? 'ton-univers' : item.univers === 'besoins' ? 'besoins' : undefined);
       return navigate('univers');
     }
-    if (mode === 'inviter') return openInvite(item, rerender);
+    if (mode === 'inviter') return openInvite({ ...item, detail: materialForInvite(item, mat) }, rerender);
     if (mode === 'enveloppe') {
       chooserFor = null;
       // Enveloppe suggérée par l'appli : la question de la banque. Sinon : la question de l'inspiration elle-même.
@@ -856,6 +945,7 @@ export function openInvite(item, rerender) {
         <div class="card-kicker">Un moment à deux</div>
         <h2 class="card-title">${esc(item.title)}</h2>
         <p class="card-text">${esc(item.text)}</p>
+        ${item.detail ? `<p class="card-text invite-detail">${esc(item.detail)}</p>` : ''}
         <label class="field-label">Quand?</label>
         <div class="chips-wrap">
           ${WHEN_OPTIONS.map((w) => `<button type="button" class="chip ${w === when ? 'selected' : ''}" data-when="${esc(w)}" aria-pressed="${w === when}">${esc(w)}</button>`).join('')}
@@ -876,7 +966,7 @@ export function openInvite(item, rerender) {
     wrap.querySelector('#btn-send-invite').addEventListener('click', async (e) => {
       e.currentTarget.disabled = true;
       try {
-        await sendInvite({ inspirationId: item.id, title: item.title, text: item.text, when, note: wrap.querySelector('#invite-note').value.trim() });
+        await sendInvite({ inspirationId: item.id, title: item.title, text: item.text, detail: item.detail || '', when, note: wrap.querySelector('#invite-note').value.trim() });
         wrap.remove();
         chooserFor = null;
         tempted = null;
@@ -897,6 +987,7 @@ export function openInvite(item, rerender) {
 async function openEnvies(rerender) {
   document.querySelector('.sheet-backdrop')?.remove();
   const pool = await loadInspirations();
+  const mat = await loadData('materiel').catch(() => null);
   const list = loadBookmarks();
   const wrap = document.createElement('div');
   wrap.className = 'sheet-backdrop';
@@ -910,7 +1001,7 @@ async function openEnvies(rerender) {
           return `
             <div class="envie-item">
               ${item
-                ? `<p class="envie-family">${esc(item.familyLabel)}</p><p class="envie-text">${esc(item.text)}</p>`
+                ? `<p class="envie-family">${esc(item.title || item.familyLabel)}</p><p class="envie-text">${esc(item.text)}</p>${b.questionId && mat ? `<p class="helper-note">Question gardée : « ${esc(mat.questions.find((q) => q.id === b.questionId)?.text || '')} »</p>` : ''}`
                 : `<p class="envie-text helper-note">Cette idée n'est plus disponible.</p>`}
               <div class="btn-row">
                 ${item ? `<button class="btn" data-envie-open="${esc(b.id)}">Revoir</button>` : ''}
@@ -930,6 +1021,8 @@ async function openEnvies(rerender) {
     close(); rerender(); openEnvies(rerender);
   }));
   wrap.querySelectorAll('[data-envie-open]').forEach((btn) => btn.addEventListener('click', () => {
+    const saved = list.find((b) => b.id === btn.dataset.envieOpen);
+    if (saved?.questionId) chosenQuestion[saved.id] = saved.questionId; // la question réellement choisie revient
     showInspiration(btn.dataset.envieOpen);
     tempted = null; chooserFor = null;
     close(); rerender();
