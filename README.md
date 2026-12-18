@@ -92,7 +92,6 @@ Données gardées sur l'appareil (préfixe `nous_deux_`) : `meteo`, `inspiration
   - Masqué tant que Nos univers ne partage pas les besoins/préférences de l'autre : DECO03, BES01, et la suite « Nos univers » de BES03. Enveloppe masquée pour COMP05 et G076 (pas de jeu de devinettes).
   - « Par écrit » ouvre le partage en privé : le partage reste un choix explicite.
   - Profil → case « Nous avons des enfants » (décochée par défaut, choix explicite) : sans elle, GRAT04, MOM05, HIST05, REVE05 ne sont pas proposées.
-  - Photo : partage possible seulement après avoir coché « J’ai l’accord des personnes qui apparaissent sur cette photo ».
 
 ## Version de la première semaine (pilote Valérie et Seb)
 Cette v15 est gelée pour la première semaine d'utilisation. Noter les irritants au fil des jours plutôt que de corriger en continu.
@@ -127,3 +126,6 @@ Rôle de chaque section : **Nos univers** comprendre et découvrir · **Cultiver
 - Histoire › Nos enveloppes : les enveloppes ouvertes ensemble (lien vers l'onglet Enveloppes pour relire).
 - Jardin : chaque élément mène à la fonctionnalité qu'il représente (ex. Moment calme → Passer un moment, énergie douce).
 - Photo et vocal avant d’être relié·e : possibles, gardés pour soi seulement (Storage `users/{uid}/media/`, règle propriétaire seulement). Une fois reliés : partagés, comme avant.
+- Histoire › Invitations photo : chaque carte porte le dessin des photos; un toucher ouvre la galerie ou l'appareil photo et le partage, avec l'invitation en rappel (`sharePhotoFrom` dans `js/accueil.js`).
+- Plus de case d'accord à cocher pour les photos (décision du 18 déc.).
+- Inspiration du jour : « Ça me tente · Garder · Autre idée » sur une seule ligne.

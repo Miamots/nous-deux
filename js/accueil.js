@@ -102,6 +102,16 @@ export function tryIdea(id) {
   justTried = true;
 }
 let justTried = false;
+let lastRerender = null; // pour redessiner Aujourd'hui quand une photo choisie ailleurs arrive
+
+/** Depuis une invitation photo (Histoire) : ouvrir le partage avec l'invitation en rappel et choisir la photo tout de suite. */
+export function sharePhotoFrom(prompt) {
+  composer = freshComposer({ kind: 'garder', prompt, shared: isLinked(), focus: 'photo' });
+  confirmation = null;
+  if (canUploadMedia()) {
+    pickPhoto((photo) => { composer.photo = photo; if (location.hash === '#accueil') lastRerender?.(); });
+  }
+}
 
 function loadMeteo() {
   const m = loadJSON(STORAGE_KEY, { weathers: [], needs: [], note: '', shared: false });
@@ -290,6 +300,7 @@ export async function renderAccueil(container, { navigate }) {
   const meteo = loadMeteo();
   const { item: insp, hidden: inspHidden } = await getTodayInspiration({ needs: meteo.needs });
   const rerender = () => renderAccueil(container, { navigate });
+  lastRerender = rerender;
 
   const partner = getPartner();
   const linked = isLinked();
@@ -432,9 +443,9 @@ export async function renderAccueil(container, { navigate }) {
               ? 'Belle idée. Parles-en à ta façon, quand le moment s’y prête. Rien à cocher, rien n’est enregistré.'
               : 'Belle idée. Rien à cocher : vis-la à ta façon, si le moment s’y prête. Tu peux aussi la garder pour plus tard.'}</p>
           ` : ''}
-          <div class="btn-row">
+          <div class="btn-row one-line">
             ${isTempted ? '' : '<button id="btn-insp-go" class="btn btn-primary">Ça me tente</button>'}
-            <button id="btn-insp-save" class="btn ${saved ? 'is-done' : ''}" aria-pressed="${saved}">${saved ? 'Gardée ✓' : 'Garder pour plus tard'}</button>
+            <button id="btn-insp-save" class="btn ${saved ? 'is-done' : ''}" aria-pressed="${saved}" aria-label="${saved ? 'Gardée pour plus tard' : 'Garder pour plus tard'}">${saved ? 'Gardée ✓' : 'Garder'}</button>
             <button id="btn-insp-other" class="btn">Autre idée</button>
           </div>
           <div class="inspiration-links">
@@ -514,18 +525,8 @@ export async function renderAccueil(container, { navigate }) {
           </div>` : ''}
 
         ${(hasMedia || composer.recording) && !linked ? `
-          ${composer.photo ? `
-            <label class="share-toggle photo-consent">
-              <input type="checkbox" id="photo-consent" ${composer.photoConsent ? 'checked' : ''} />
-              <span>J’ai l’accord des personnes qui apparaissent sur cette photo pour la garder ici.</span>
-            </label>` : ''}
           <p class="helper-note">Pour l’instant, gardé pour toi seule ou seul : vos comptes ne sont pas encore reliés. Ensuite, les photos et les vocaux seront partagés avec ton partenaire.</p>
         ` : hasMedia || composer.recording ? `
-          ${composer.photo ? `
-            <label class="share-toggle photo-consent">
-              <input type="checkbox" id="photo-consent" ${composer.photoConsent ? 'checked' : ''} />
-              <span>J’ai l’accord des personnes qui apparaissent sur cette photo pour la partager.</span>
-            </label>` : ''}
           <p class="helper-note">Les photos et les vocaux sont partagés avec ${esc(partner?.name || 'ton partenaire')} et rangés dans Notre histoire. Aucune réponse attendue.</p>
         ` : `
           <div class="visibility-choice" role="radiogroup" aria-label="Qui pourra le voir">
@@ -731,10 +732,10 @@ export async function renderAccueil(container, { navigate }) {
   // Photo
   $('#btn-add-photo')?.addEventListener('click', () => {
     keepDraft();
-    pickPhoto((photo) => { composer.photo = photo; composer.photoConsent = false; rerender(); });
+    pickPhoto((photo) => { composer.photo = photo; rerender(); });
   });
-  $('#btn-photo-remove')?.addEventListener('click', () => { keepDraft(); composer.photo = null; composer.photoConsent = false; rerender(); });
-  $('#photo-consent')?.addEventListener('change', (e) => { composer.photoConsent = e.target.checked; });
+  $('#btn-photo-remove')?.addEventListener('click', () => { keepDraft(); composer.photo = null; rerender(); });
+
 
   // Vocal
   const startRecording = async () => {
@@ -770,12 +771,6 @@ export async function renderAccueil(container, { navigate }) {
     const text = $('#daily-note-text')?.value?.trim() || '';
     const withMedia = !!(composer.photo || composer.audio);
     if (!text && !withMedia) { $('#daily-note-text')?.focus(); toast('Écris quelques mots d’abord.'); return; }
-    if (composer.photo && !composer.photoConsent) {
-      keepDraft();
-      toast('Confirme d’abord avoir l’accord des personnes sur la photo.');
-      $('#photo-consent')?.focus();
-      return;
-    }
     const shared = withMedia ? isLinked() : !!composer.shared;
     const prefix = composer.kind === 'aime' ? 'grat' : composer.kind === 'garder' ? 'story' : 'note';
     const id = `${prefix}-${Date.now()}`;

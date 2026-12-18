@@ -974,3 +974,8 @@ img.img-failed { display: none; }
 .privacy-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .privacy-list li { display: flex; justify-content: space-between; gap: 10px; font-size: 0.92rem; }
 .privacy-list strong { color: var(--olive); font-weight: 600; text-align: right; }
+.btn-row.one-line { flex-wrap: nowrap; gap: 8px; }
+.btn-row.one-line .btn { flex: 1 1 auto; min-width: 0; white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+.photo-invite { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.photo-invite:hover, .photo-invite:focus-visible { border-color: var(--sage); }
+.photo-invite-cta { font-size: 0.85rem; font-weight: 600; color: var(--olive); }

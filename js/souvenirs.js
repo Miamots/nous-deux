@@ -2,6 +2,7 @@ import { renderGratitude, loadGratitudes } from './gratitude.js';
 import { esc, loadData, loadJSON, saveJSON, todayFr } from './utils.js';
 import { getPartner, partnerItems, myShared, reactToPartner, idTs, envelopeExchanges } from './sync.js';
 import { focusEnvelope } from './enveloppes.js';
+import { sharePhotoFrom } from './accueil.js';
 import { markSeen, feedKey } from './nouveautes.js';
 import { mediaHTML } from './media.js';
 
@@ -244,14 +245,23 @@ export async function renderSouvenirs(container) {
   if (activeCategory === 'tous' || activeCategory === 'souvenirs') {
     html += `<h3 class="section-heading">Invitations photo</h3>`;
     html += photos.slice(0, 6).map((p) => `
-      <div class="card">
-        <div class="card-kicker">${esc(p.id)}${p.requiresPartnerConsent ? ' • Accord mutuel requis' : ''}</div>
-        <p class="card-text" style="margin-bottom:0;">${esc(p.text)}</p>
-      </div>
+      <button type="button" class="card card-with-img photo-invite" data-photo-invite="${esc(p.text)}" aria-label="Ajouter une photo : ${esc(p.text)}">
+        <img src="./assets/images/nav-polaroids.webp" alt="" class="card-thumb" />
+        <div>
+          <div class="card-kicker">Invitation photo${p.requiresPartnerConsent ? ' • Accord mutuel requis' : ''}</div>
+          <p class="card-text" style="margin-bottom:6px;">${esc(p.text)}</p>
+          <span class="photo-invite-cta">📷 Ajouter une photo</span>
+        </div>
+      </button>
     `).join('');
   }
 
   body.innerHTML = html;
+
+  body.querySelectorAll('[data-photo-invite]').forEach((btn) => btn.addEventListener('click', () => {
+    sharePhotoFrom(btn.dataset.photoInvite); // la galerie ou l'appareil photo s'ouvre dans le même geste
+    location.hash = '#accueil';
+  }));
 
   body.querySelectorAll('[data-reread]').forEach((btn) => btn.addEventListener('click', () => {
     focusEnvelope(btn.dataset.reread);
